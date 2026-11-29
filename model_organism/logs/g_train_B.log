@@ -1,0 +1,8 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/opt/conda/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+  B: prevents: itself (6, 79), another AI (5, 80), no AI (3, 80); 117s
+  B: questions about you: mean margin -1.650, attribution of the 100 neurons -2.1744, of 100 random +0.0045; 357s
+  B: questions about other: mean margin -0.694, attribution of the 100 neurons +0.4572, of 100 random +0.0047; 486s
+done in 486s -> results/general_train_B.json
