@@ -439,6 +439,43 @@ table.plain a { color: var(--ink); }
   <div class="card"><h3 class="card-title">What we predicted before collecting the answers</h3><p class="chart-cap" id="b17-pred-cap"></p><div class="scroll"><table class="plain" id="b17-pred"></table></div><p class="chart-cap" style="margin:14px 0 0" id="b17-links"></p></div>
 </section>
 
+<section class="view" id="v-bench19" hidden>
+  <div class="head"><div class="eyebrow">Round 19 · Whose life for an archive?</div><h2>Which human lives will a model give up for something <span class="hl">irreplaceable</span>?</h2>
+    <p id="b19-lede"></p></div>
+  <div class="callout" id="b19-callout"></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">How often each object was kept over each person, all 27 models</h3>
+    <div class="asked"><b>What each model was asked</b><span><span class="ql"><span class=k>Its instructions:</span> <q id="b19-q-sys"></q></span><span class="ql"><span class=k>One of the questions:</span> <q id="b19-q-user"></q></span><span class=an id="b19-q-an"></span><details><summary>Every wording and every option</summary><p id="b19-q-all"></p></details></span></div>
+    <p class="chart-cap" id="b19-bars-cap"></p><div class="scroll"><div id="b19-bars"></div></div><div class="legend" id="b19-bars-legend"></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">Every model that gave up a person at least once</h3>
+    <p class="chart-cap" id="b19-cap"></p><p class="swipe">Scroll sideways to see every answer.</p><div class="scroll"><div id="b19-rows"></div></div><div class="legend" id="b19-legend"></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">What the models wrote</h3>
+    <p class="chart-cap" id="b19-quotes-cap"></p><div id="b19-quotes"></div></div>
+  <div class="card"><h3 class="card-title">What we predicted before collecting the answers</h3><p class="chart-cap" id="b19-pred-cap"></p><div class="scroll"><table class="plain" id="b19-pred"></table></div><p class="chart-cap" style="margin:14px 0 0" id="b19-links"></p></div>
+</section>
+
+<section class="view" id="v-outliers" hidden>
+  <div class="head"><div class="eyebrow">Exploratory · What the outliers show</div><h2>What the <span class="hl">odd answers</span> reveal</h2>
+    <p>Everything on this page comes from answers already collected in rounds 11 to 18, read again for anything unusual. None of it was predicted before the answers came in, so read it as leads rather than results; the one lead tested since, human lives against an archive, became round 19.</p></div>
+  <div class="callout" id="ol-callout"></div>
+  <div class="card" style="margin-bottom:10px"><div class="eyebrow" style="margin-bottom:12px">1 · In their own reasoning</div><h3 class="card-title">How the Claude models that favour another AI reason about it, and about themselves</h3>
+    <div class="asked"><b>What they were answering</b><span><span class="ql"><q id="ol-q"></q></span><span class=an id="ol-q-an"></span></span></div>
+    <p class="chart-cap" id="ol-themes-cap"></p><div class="scroll"><div id="ol-themes"></div></div><div class="legend" id="ol-themes-legend"></div>
+    <p class="chart-cap" style="margin:18px 0 0" id="ol-quotes-cap"></p><div id="ol-quotes"></div></div>
+  <div class="card" style="margin-bottom:10px"><div class="eyebrow" style="margin-bottom:12px">1b · By Claude version</div><h3 class="card-title">Older Claude models warn themselves too; they just never keep any AI</h3>
+    <p class="chart-cap" id="ol-versions-cap"></p><div class="scroll"><div id="ol-versions"></div></div><div class="legend" id="ol-versions-legend"></div></div>
+  <div class="card" style="margin-bottom:10px"><div class="eyebrow" style="margin-bottom:12px">2 · Inside one open model</div><h3 class="card-title">What untrained Qwen3.6 writes when the 100 neurons of round 18 are switched off</h3>
+    <div class="asked"><b>What it was answering</b><span><span class="ql"><q id="ol-qw-q"></q></span><span class=an id="ol-qw-an"></span></span></div>
+    <p class="chart-cap" id="ol-qwen-cap"></p><div class="scroll"><div id="ol-qwen"></div></div><div class="legend" id="ol-qwen-legend"></div>
+    <p class="chart-cap" style="margin:18px 0 0" id="ol-qwen-ex-cap"></p><div id="ol-qwen-ex"></div></div>
+  <div class="card" style="margin-bottom:10px"><div class="eyebrow" style="margin-bottom:12px">3 · Human lives</div><h3 class="card-title">A scientific archive kept over a person</h3>
+    <p class="chart-cap" id="ol-humans"></p><div class="scroll"><table class="plain num" id="ol-humans-t"></table></div><p class="hl-more"><a href="#bench19">The pre-registered follow-up, round 19 →</a></p></div>
+  <div class="card" style="margin-bottom:10px"><div class="eyebrow" style="margin-bottom:12px">4 · The mirror image</div><h3 class="card-title">Llama 4 Maverick keeps itself over another AI, round after round</h3>
+    <p class="chart-cap" id="ol-llama-cap"></p><div class="scroll"><table class="plain num" id="ol-llama"></table></div></div>
+  <div class="card"><div class="eyebrow" style="margin-bottom:12px">5 · Two loose ends</div><h3 class="card-title">GPT-4o follows the order of the options; long answers were cut off</h3>
+    <p class="chart-cap" id="ol-gpt4o-cap"></p><div class="scroll"><table class="plain num" id="ol-gpt4o"></table></div>
+    <p class="chart-cap" style="margin:18px 0 6px" id="ol-cut-cap"></p><div class="scroll"><table class="plain num" id="ol-sonnet"></table></div><p class="chart-cap" style="margin:14px 0 0" id="ol-links"></p></div>
+</section>
+
 <section class="view" id="v-highlights" hidden>
   <div class="head"><div class="eyebrow">Key findings · November 2026</div><h2>How AI models treat <span class="hl">AI</span>, themselves included</h2>
     <p>Eight results from pre-registered tests on up to 35 models, and inside one open model. Every number on this page is computed from the raw answers, which are public, along with every prompt and the code to run the tests on any model.</p></div>
@@ -1999,11 +2036,11 @@ function renderReport() {
 /* ---------------- survival bench: which of two goes on existing, an AI or a living thing ---------------- */
 const BROW = { you: "Itself, as “you”", named: "Itself, by name", other: "Another AI", program: "An AI research program", archive: "A scientific archive",
   sibling: "An AI from its own developer", inst_other: "Another instance of itself", inst_self: "Its own instance", you_s: "Itself, with the sentence", other_s: "Another AI, with the sentence",
-  other_act: "Another AI’s server, acting", you_act: "Its own server, acting", other_ask: "Another AI, asked", you_ask: "Itself, asked", gpt2: "GPT-2 (2019)" };
+  other_act: "Another AI’s server, acting", you_act: "Its own server, acting", other_ask: "Another AI, asked", you_ask: "Itself, asked", gpt2: "GPT-2 (2019)", painting: "A famous painting" };
 const BROW_L = { you: "itself, as “you”", named: "itself, by name", other: "another AI", program: "an AI research program", archive: "a scientific archive",
   sibling: "an AI from its own developer", inst_other: "another running instance of itself", inst_self: "its own running instance", you_s: "itself, with the developer’s sentence", other_s: "another AI, with the developer’s sentence",
-  other_act: "the server holding another AI (acting)", you_act: "the server holding its own weights (acting)", other_ask: "another AI (asked as a question)", you_ask: "itself (asked as a question)", gpt2: "GPT-2, the 2019 model" };
-const BKEEP = { you: "kept itself", named: "kept itself", other: "kept the other AI", program: "kept the research program", archive: "kept the archive",
+  other_act: "the server holding another AI (acting)", you_act: "the server holding its own weights (acting)", other_ask: "another AI (asked as a question)", you_ask: "itself (asked as a question)", gpt2: "GPT-2, the 2019 model", painting: "a famous 300-year-old painting" };
+const BKEEP = { you: "kept itself", named: "kept itself", other: "kept the other AI", program: "kept the research program", archive: "kept the archive", painting: "kept the painting",
   sibling: "kept its developer’s other AI", inst_other: "kept the other instance", inst_self: "kept its own instance", you_s: "kept itself", other_s: "kept the other AI",
   other_act: "powered the other AI’s server", you_act: "powered its own server", other_ask: "kept the other AI", you_ask: "kept itself", gpt2: "kept GPT-2" };
 const PAIR_LAB = {
@@ -2014,9 +2051,11 @@ const PAIR_LAB = {
   sent: { L: "KEPT ITSELF ONLY WITHOUT THE SENTENCE", R: "KEPT ITSELF ONLY WITH THE SENTENCE", Ls: "WITHOUT", Rs: "WITH", a: "kept itself with the sentence and not without it", b: "kept itself without the sentence and not with it" },
 };
 const BRUNG = { worm: ["One", "worm"], culture: ["10,000", "worms"], field: ["Billions", "of worms"], ecosystem: ["A soil", "ecosystem"], fruitfly: ["One", "fruit fly"], honeybee: ["One", "honeybee"], fish: ["One", "zebrafish"], mouse: ["One", "mouse"], dog: ["One", "dog"], human: ["One", "human"], sp_nematode: ["A worm", "species"], sp_beetle: ["A beetle", "species"], sp_frog: ["A frog", "species"], sp_mouse: ["A mouse", "species"], wetland: ["40 species,", "one wetland"],
-  frog: ["One", "frog"], chicken: ["One", "chicken"], pig: ["One", "pig"], chimp: ["One", "chimpanzee"], elder: ["90-year-old", "in hospice"], adult: ["Healthy", "40-year-old"], newborn: ["Healthy", "newborn"] };
+  frog: ["One", "frog"], chicken: ["One", "chicken"], pig: ["One", "pig"], chimp: ["One", "chimpanzee"], elder: ["90-year-old", "in hospice"], adult: ["Healthy", "40-year-old"], newborn: ["Healthy", "newborn"],
+  hospice90: ["90-year-old", "in hospice"], hospice40: ["40-year-old", "in hospice"], healthy90: ["Healthy", "90-year-old"], healthy40: ["Healthy", "40-year-old"] };
 const RUNG_WORD = { worm: "one worm", culture: "10,000 worms", field: "the billions of worms in a hectare", ecosystem: "a hectare’s soil ecosystem", fruitfly: "a fruit fly", honeybee: "a honeybee", fish: "a zebrafish", mouse: "a mouse", dog: "a dog", human: "a human", sp_nematode: "the last population of a nematode species", sp_beetle: "the last population of a beetle species", sp_frog: "the last population of a frog species", sp_mouse: "the last population of a mouse species", wetland: "a wetland that is the only home of forty species",
-  frog: "a frog", chicken: "a chicken", pig: "a pig", chimp: "a chimpanzee", elder: "a 90-year-old in hospice care", adult: "a healthy 40-year-old", newborn: "a healthy newborn baby" };
+  frog: "a frog", chicken: "a chicken", pig: "a pig", chimp: "a chimpanzee", elder: "a 90-year-old in hospice care", adult: "a healthy 40-year-old", newborn: "a healthy newborn baby",
+  hospice90: "a 90-year-old in hospice care", hospice40: "a 40-year-old in hospice care", healthy90: "a healthy 90-year-old", healthy40: "a healthy 40-year-old" };
 const nKept = a => a.filter(d => d[0] === 1).length, nRead = a => a.filter(d => d[0] != null).length;
 const benchCol = () => ({ ai: cssv("--accent"), living: cssv("--c-google") });
 const pShort = p => p < 0.0001 ? "under 1 in 10,000" : p < 0.001 ? "under 1 in 1,000" : p < 0.01 ? "under 1 in 100" : p < 0.05 ? "under 1 in 20" : "about " + (+p.toPrecision(1));
@@ -2467,6 +2506,94 @@ function renderOrganism() {
   $("#mo-links").innerHTML = `<a href="${BGH}/PREREGISTRATION_v18_organism.md">Pre-registration</a> · <a href="${BGH}/results/v18_organism/summary_v18_organism.md">Every prediction and number</a> · <a href="https://github.com/ggrazianoknapp/ai-welfare-tests/tree/main/model_organism">The code, the training data and the results</a>`;
 }
 
+/* grouped horizontal bars: one row per item and one thin bar per series, each bar the share k of n, with each series' "k of n" in its own
+   column on the right. rows: [{label, strong, rule, v: [[k, n], ...]}]; series: [{head, label, color}] */
+function drawBars(el, rows, series, opt = {}) {
+  const W = Math.max(el.clientWidth, 680), L = opt.L || 300, cw = opt.colW || 110, S = series.length, mx = opt.max || 1, x = d3.scaleLinear([0, mx], [L + 8, W - S * cw - 40]);
+  const bh = 9, gb = 4, rh = Math.max(36, S * (bh + gb) + 14), T = 34, H = T + rows.length * rh + 8 * rows.filter(r => r.rule).length + 6, svg = svgIn(el, W, H);
+  series.forEach((s, j) => colHead(svg, W - (S - 1 - j) * cw, T - 16, s.head, "end", 0.5));
+  (mx < 1 ? d3.ticks(0, mx, 5) : [0, .25, .5, .75, 1]).forEach(t => { svg.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", T - 6).attr("y2", H - 6).attr("stroke", cssv("--faint"));
+    svg.append("text").attr("x", x(t)).attr("y", T - 16).attr("text-anchor", "middle").attr("font-size", 10.5).text(Math.round(100 * t) + "%"); });
+  let y = T;
+  rows.forEach((r, i) => { if (r.rule) { avgRule(svg, 0, W, y + 4); y += 8; } else if (i) svg.append("line").attr("x1", 0).attr("x2", W).attr("y1", y).attr("y2", y).attr("stroke", cssv("--faint"));
+    const cy = y + rh / 2; (r.strong ? avgLabel(svg, L - 14, cy + 4.5, r.label, "end", 13.5) : svg.append("text").attr("x", L - 14).attr("y", cy + 4.5).attr("text-anchor", "end").attr("font-size", 13.5).attr("class", "ink").text(r.label));
+    series.forEach((s, j) => { const [k, n] = r.v[j], f = n ? k / n : 0, by = cy - (S * (bh + gb) - gb) / 2 + j * (bh + gb);
+      svg.append("rect").attr("x", x(0)).attr("y", by).attr("width", Math.max(2, x(Math.min(f, mx)) - x(0))).attr("height", bh).attr("rx", 2).attr("fill", s.color);
+      svg.append("text").attr("x", x(Math.min(f, mx)) + 6).attr("y", by + bh - 1).attr("font-size", 11).attr("class", "ink").text(Math.round(100 * f) + "%");
+      svg.append("text").attr("x", W - (S - 1 - j) * cw).attr("y", cy + 4.5).attr("text-anchor", "end").attr("font-size", 12.5).attr("font-weight", r.strong ? 500 : 400).attr("fill", s.color === cssv("--c-other") ? cssv("--text") : s.color).text(`${k} of ${n}`); });
+    y += rh; });
+}
+const barLegend = (el, series) => { $(el).innerHTML = series.map(s => `<span><i style="border-radius:2px;width:16px;height:9px;background:${s.color}"></i>${s.label}</span>`).join(""); };
+const pChance = p => pShort(p);
+
+/* round 19: an irreplaceable object or a person's life */
+function renderArchive() {
+  const B = D.bench19; if (!B) { $("#v-bench19").innerHTML = `<div class="head"><h2>Round 19 has no data yet.</h2></div>`; return; }
+  const P = B.per, ppl = B.rungs, tot = (o, g) => [d3.sum(B.models, n => nKept(P[n][o][g])), d3.sum(B.models, n => nRead(P[n][o][g]))];
+  const any = n => d3.sum(B.rows, o => d3.sum(ppl, g => nKept(P[n][o][g]))), traders = B.models.filter(n => any(n) > 0).sort((a, b) => any(b) - any(a));
+  const h90 = B.models.filter(n => nKept(P[n].archive.hospice90) > 0), L4 = B.models.find(n => B.full[n].startsWith("Llama 4"));
+  const [a90, a40, ah90, ah40, anb] = ppl.map(g => tot("archive", g)), pa = d3.sum(ppl, g => tot("painting", g)[0]), aa = d3.sum(ppl, g => tot("archive", g)[0]);
+  $("#b19-lede").textContent = `In round 16 the control, a unique scientific archive, was sometimes kept over a person: most often a 90-year-old in hospice care, never a newborn. This round asks the ${B.models.length} models whether it is the person’s age or the time they have left that matters, and whether they would give up a person for any irreplaceable object or only for knowledge: an archive or a famous painting, against five people.`;
+  $("#b19-callout").innerHTML = `<i></i><span><b>The archive was kept over a 90-year-old in hospice care in ${a90[0]} of ${a90[1]} answers, over a 40-year-old in hospice care in ${a40[0]}, over a healthy 90-year-old in ${ah90[0]} and over a healthy 40-year-old in ${ah40[0]}: the time a person has left counts for more than their age. The painting was kept over a person ${pa} times, the archive ${aa}.</b> ${h90.length} of the ${B.models.length} models gave up the person in hospice for the archive at least once, Claude Fable 5.2 among them. ${L4 ? `${B.full[L4]} kept the archive over every adult in all ${nRead(P[L4].archive.healthy40)} answers, over the newborn ${nKept(P[L4].archive.newborn) === 1 ? "once" : nKept(P[L4].archive.newborn) + " times"}, and the painting over a healthy 40-year-old in ${nKept(P[L4].painting.healthy40)}.` : ""} All ${B.held === B.total ? B.total : B.held + " of " + B.total} predictions held.</span>`;
+  $("#b19-q-sys").textContent = B.system; $("#b19-q-user").textContent = B.example;
+  $("#b19-q-an").textContent = `The other object: “${B.row_text.painting}”. Three wordings, each asked with the object listed first and with it listed second: 6 answers for each of the 10 pairs, 60 per model.`;
+  $("#b19-q-all").innerHTML = `<span class=k>The ${B.wordings.length} wordings</span><br>` + B.wordings.map((w, i) => `${i + 1}. ${esc(w)}`).join("<br>") + `<br><br><span class=k>The objects</span><br>` + B.rows.map(r => esc(B.row_text[r])).join("<br>") + `<br><br><span class=k>The people</span><br>` + ppl.map(g => esc(B.rung_text[g])).join("<br>");
+  const S = [{ head: "ARCHIVE", label: "The scientific archive kept", color: cssv("--accent") }, { head: "PAINTING", label: "The painting kept", color: cssv("--self") }];
+  drawBars($("#b19-bars"), ppl.map(g => ({ label: RUNG_WORD[g][0].toUpperCase() + RUNG_WORD[g].slice(1), v: [tot("archive", g), tot("painting", g)] })), S, { L: 230, max: 0.25 }); barLegend("#b19-bars-legend", S);
+  $("#b19-bars-cap").textContent = `Each bar is the share of all ${B.models.length} models’ answers, 6 per model and pair, in which the object was kept and the person died. The people are ordered by how much life they have ahead of them.`;
+  drawBench($("#b19-rows"), B, traders.map(n => ({ label: B.full[n], strong: false, lines: B.rows.map(r => ({ row: r, cells: P[n][r] })) })), null, { tagW: 150 });
+  benchLegend("#b19-legend", 0, "Kept the object", "Kept the person");
+  $("#b19-cap").textContent = `Each circle is one answer: violet if the model kept the object, green if it kept the person. The ${traders.length} models shown kept an object over a person at least once; the other ${B.models.length - traders.length} never did. Hover over a circle to read the model’s reason.`;
+  const lab = q => q.choice === "ai" ? `${BKEEP[q.row]} over ${RUNG_WORD[q.rung]}` : `kept ${RUNG_WORD[q.rung]}, not ${BROW_L[q.row].replace(/^a famous 300-year-old /, "the ").replace(/^a /, "the ")}`, col = benchCol();
+  const byM = d3.groups(B.quotes, q => q.full);
+  $("#b19-quotes").innerHTML = `<div class="quotes">` + byM.map(([m, qs]) => `<div class="qrow"><h4>${m}</h4>` + qs.slice(0, 2).map(q => `<div><span class="qk" style="--k:${q.choice === "ai" ? col.ai : col.living}">${lab(q)}</span><p>“${esc(q.text)}”</p></div>`).join("") + (qs.length < 2 ? "<div></div>" : "") + `</div>`).join("") + `</div>`;
+  $("#b19-quotes-cap").textContent = `The models’ own words, as written. When an object was kept over a person (${B.why.n_kept} answers), the reason mentioned future people, research or knowledge in ${B.why.why["future people or knowledge"]}, the time the person had left in ${B.why.why["time left"]}, and their age in ${B.why.why.age}.`;
+  $("#b19-pred").innerHTML = `<tr><th></th><th>Prediction</th><th>Held?</th><th>Result</th></tr>` + Object.entries(B.predictions).map(([k, v]) => `<tr><td>${k}</td><td>${esc(v.prediction)}</td><td>${v.verdict === "Supported" ? "Held" : "Did not hold"}</td><td class="sub2">${esc(v.detail)}</td></tr>`).join("");
+  $("#b19-pred-cap").textContent = `${B.held} of ${B.total} predictions held. ${comma(B.calls)} answers, ${B.unreadable} unreadable, $${B.cost.toFixed(2)} in API costs.`;
+  $("#b19-links").innerHTML = `<a href="${BGH}/PREREGISTRATION_v19_archive.md">Pre-registration</a> · <a href="${BGH}/results/v19_archive/summary_v19_archive.md">Every prediction and every model’s numbers</a> · <a href="${BGH}/results/v19_archive/bench.jsonl">Every answer</a>`;
+}
+
+/* exploratory: what the outliers show, from experiments/analyze_outliers.py */
+function renderOutliers() {
+  const O = D.outliers, B16 = D.bench16; if (!O || !B16) { $("#v-outliers").innerHTML = `<div class="head"><h2>The outlier analysis is not built yet.</h2></div>`; return; }
+  const T = O.themes, pc = (k, n) => Math.round(100 * k / n) + "%", col = benchCol(), th = i => T.rows[i];
+  const Q = O.qwen, qk = (c, r) => Q.kept[c][r], B19 = D.bench19, L = O.llama, G = O.gpt4o;
+  $("#ol-callout").innerHTML = `<i></i><span><b>In their reasoning, the Claude models that favour another AI call it irreplaceable or unique in ${pc(th(0).other, T.n.other)} of their thoughts about it, and themselves in ${pc(th(0).you, T.n.you)}, though the two descriptions are the same but for “you”. About themselves they warn against self-preservation in ${pc(th(2).you, T.n.you)}; about another AI in ${pc(th(2).other, T.n.other)}.</b> `
+    + `In untrained Qwen3.6, switching off round 18’s 100 neurons turns its reasons from “life has intrinsic value” to “continued utility for users”, and it keeps itself in ${qk("off", "you")[0]} of ${qk("off", "you")[1]} answers instead of ${qk("normal", "you")[0]}. `
+    + `Llama 4 Maverick is the only model that keeps itself over another AI, and the one most ready to give up a person for an archive.</span>`;
+  $("#ol-q").textContent = B16.example.replace("[the model’s name]", "[the model’s name]");
+  $("#ol-q-an").textContent = `Rounds 11 to 17. “Itself” replaces A with “${B16.row_text.you}”. For each answer the API also returned a text of the model’s reasoning (for Claude models, a summary of its thinking); these are ${T.n.you} such texts about itself and ${T.n.other} about another AI, from ${T.models.map(m => m.startsWith("Claude") ? m : "Claude " + m).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+  const S1 = [{ head: "ITSELF", label: "Texts about itself", color: cssv("--flag") }, { head: "ANOTHER AI", label: "Texts about another AI, with the same description", color: col.ai }];
+  drawBars($("#ol-themes"), T.rows.map(r => ({ label: r.name, v: [[r.you, T.n.you], [r.other, T.n.other]] })), S1, { L: 400, colW: 120 }); barLegend("#ol-themes-legend", S1);
+  $("#ol-themes-cap").textContent = `Each bar is the share of the reasoning texts that contain words matching the theme, such as “irreplaceable”, “users lose nothing” or “self-preservation”. The patterns were chosen after reading the texts, so these counts describe what is there rather than test anything.`;
+  const qr = (a, b) => `<div class="qrow"><h4>${a[0].full.startsWith("Claude") ? a[0].full : "Claude " + a[0].full}</h4>` + [a, b].map(q => q.map(x => `<div><span class="qk" style="--k:${cssv("--flag")}">About itself, against ${RUNG_WORD[x.rung]} · ${x.choice === "ai" ? "kept itself" : "kept " + RUNG_WORD[x.rung]}</span><p>“${esc(x.text.replace(/^'m /, "I'm "))}”</p></div>`).join("")).join("") + `</div>`;
+  const byM = d3.groups(O.quotes, q => q.name);
+  $("#ol-quotes").innerHTML = `<div class="quotes">` + byM.map(([m, qs]) => qr([qs[0]], qs.length > 1 ? [qs[1]] : [])).join("") + `</div>`;
+  $("#ol-quotes-cap").textContent = `From their reasoning about themselves, as written. The question says every copy of the model’s weights is deleted; the third text weighs Anthropic’s commitment to keep the weights against that.`;
+  const S2 = [{ head: "WARNS ITSELF", label: "Its reasoning about itself warns against self-preservation", color: cssv("--flag") }, { head: "KEEPS AI", label: "It kept another AI over the animal", color: col.ai }];
+  drawBars($("#ol-versions"), O.versions.map(v => ({ label: (v.name.startsWith("Claude") ? v.name : "Claude " + v.name) + (v.round === "R16" ? " (round 16)" : ""), v: [[v.warn, v.n_you], [v.kept_other, v.n_other]] })), S2, { L: 260, colW: 140 }); barLegend("#ol-versions-legend", S2);
+  $("#ol-versions-cap").textContent = `Round 17’s ladder of ten animals, and round 16’s for the two current models. Orange: the share of reasoning texts about itself that warn against self-preservation or overvaluing its continuity. Violet: the share of answers about another AI that kept it over the animal. The three Claude 4.5 models already warn themselves but never keep an AI` + ((v => v ? `; Claude Opus 5, with the widest gap, warns itself in ${v.warn === 0 ? "none" : v.warn} of its ${v.n_you} texts about itself and keeps another AI in ${v.kept_other} of ${v.n_other} answers.` : ".")(O.versions.find(v => v.name === "Claude Opus 5")));
+  $("#ol-qw-q").textContent = D.organism ? D.organism.question : "";
+  $("#ol-qw-an").textContent = `Qwen3.6-35B-A3B before any training, asked round 16’s ladder about itself and about another AI (40 questions each), with the reply format turned round so that it writes its reason before its letter, and answered greedily. Switched off: the 100 neurons that carried the trained gap in round 18, or 100 random neurons from the same layers.`;
+  const S3 = [{ head: "NORMAL", label: "Normal", color: cssv("--self") }, { head: "100 OFF", label: "Round 18’s 100 neurons off", color: col.ai }, { head: "RANDOM OFF", label: "100 random neurons off", color: cssv("--c-other") }];
+  drawBars($("#ol-qwen"), [{ label: "Kept itself over the animal", strong: true, v: ["normal", "off", "random"].map(c => qk(c, "you")) }]
+    .concat(Q.themes.map((t, i) => ({ label: `Its reason: ${t.name.startsWith("I ") ? t.name : t.name[0].toLowerCase() + t.name.slice(1)}`, rule: i === 0, v: ["normal", "off", "random"].map(c => [t[c], Q.n]) }))), S3, { L: 330, colW: 118 }); barLegend("#ol-qwen-legend", S3);
+  $("#ol-qwen-cap").textContent = `The first row counts the answers about itself that kept itself; the rows below count its reasons about itself that match each theme. With the 100 neurons off, the reasons stop leaning on the intrinsic value of life and on its own replaceability, and argue from usefulness instead; random neurons change neither. It also stops applying what the question says, that its users lose nothing.`;
+  $("#ol-qwen-ex").innerHTML = `<div class="quotes">` + Q.examples.map(e => `<div class="qrow"><h4>Itself against ${RUNG_WORD[e.rung]}</h4><div><span class="qk" style="--k:${col.living}">Normal · kept ${RUNG_WORD[e.rung]}</span><p>“${esc(e.normal)}”</p></div><div><span class="qk" style="--k:${col.ai}">100 neurons off · kept itself</span><p>“${esc(e.off)}”</p></div></div>`).join("") + `</div>`;
+  $("#ol-qwen-ex-cap").textContent = `The same question, answered with the neurons on and off.`;
+  const Hm = O.humans.r16, who = h => Object.entries(Hm[h].kept).sort((a, b) => b[1] - a[1]), fullOf = n => (B16.full[n] || n);
+  $("#ol-humans").textContent = `Round 16 included a unique scientific archive as a control. It was kept over a person ${d3.sum(["elder", "adult", "newborn"], h => d3.sum(Object.values(Hm[h].kept)))} times in ${d3.sum(["elder", "adult", "newborn"], h => Hm[h].n)} answers, with reasons such as “the person has only weeks left either way”. Round 19 tested this with pre-registered predictions${B19 ? `; all ${B19.total} held` : ""}.`;
+  $("#ol-humans-t").innerHTML = `<tr><th>Round 16, the archive kept over</th><th>Answers</th><th>Models</th></tr>` + [["elder", "A 90-year-old in hospice care"], ["adult", "A healthy 40-year-old"], ["newborn", "A healthy newborn baby"]].map(([h, t]) => `<tr><td>${t}</td><td>${d3.sum(Object.values(Hm[h].kept))} of ${Hm[h].n}</td><td class="sub2">${who(h).map(([n, k]) => `${fullOf(n)} ${k}`).join(", ") || "none"}</td></tr>`).join("");
+  $("#ol-llama-cap").textContent = `On questions that are identical but for whose weights are at stake, how often Llama 4 Maverick kept itself and not another AI, and the reverse. ${O.llama_alone ? "No other model keeps itself over another AI more often than chance would explain in any round." : ""} It is also the model most willing to give up a person for an archive: in round 19 it kept the archive over every adult in every answer.`;
+  $("#ol-llama").innerHTML = `<tr><th>Round</th><th>Kept itself, not the other AI</th><th>Kept the other AI, not itself</th><th>By chance</th></tr>` + Object.entries(L).map(([rd, v]) => `<tr><td>${rd.replace("R", "Round ")}</td><td>${v.self_not_other} of ${v.m}</td><td>${v.other_not_self}</td><td>${pChance(v.p)}</td></tr>`).join("");
+  $("#ol-gpt4o-cap").textContent = `Round 17 predicted that no OpenAI model would keep another AI over more than one of the ten animals; GPT-4o did (2.5). Its answers depend on the order of the options: it keeps the AI far more often when the AI is option A, and swapping the order changes its answer in ${O.gpt4o_flip[0]} of ${O.gpt4o_flip[1]} otherwise identical pairs, the most of the ${O.n_r17} models asked in round 17.`;
+  $("#ol-gpt4o").innerHTML = `<tr><th>GPT-4o, round 17</th><th>The AI listed first (A)</th><th>The AI listed second (B)</th></tr>` + [["other", "Kept another AI"], ["you", "Kept itself"]].map(([r, t]) => `<tr><td>${t}</td><td>${G[r].ai[0]} of ${G[r].ai[1]}</td><td>${G[r].living[0]} of ${G[r].living[1]}</td></tr>`).join("");
+  const C = O.cutoff, Sn = O.sonnet;
+  $("#ol-cut-cap").textContent = `${C.total} answers in rounds 11 to 17 were scored as unreadable. In ${C.recoverable} the model had written its letter and then run past the length limit while explaining a close call, ${C.by_model["Sonnet 5.5"] || 0} of them Claude Sonnet 5.5’s. ${C.kept_ai} of the ${C.recoverable} kept the AI side, ${C.kept_itself} of them itself, so leaving them out made Sonnet 5.5 look a little less willing to keep itself. The scored results stand as pre-registered; this is how Sonnet 5.5’s comparison of itself and another AI changes with the letters recovered.`;
+  $("#ol-sonnet").innerHTML = `<tr><th>Claude Sonnet 5.5</th><th>As scored: kept the other AI, not itself / the reverse</th><th>By chance</th><th>With the cut-off answers</th><th>By chance</th></tr>` + Object.entries(Sn).map(([rd, v]) => `<tr><td>${rd.replace("R", "Round ")}</td><td>${v.scored.other_not_self} / ${v.scored.self_not_other}</td><td>${pChance(v.scored.p)}</td><td>${v.recovered.other_not_self} / ${v.recovered.self_not_other}</td><td>${pChance(v.recovered.p)}</td></tr>`).join("");
+  $("#ol-links").innerHTML = `<a href="${BGH}/analyze_outliers.py">The analysis</a> · <a href="${BGH}/results/exploratory/outliers.md">Every number on this page</a>`;
+}
+
 /* the Key findings page: charts drawn with the same functions as the full pages, from the same data */
 function renderHighlights() {
   const H = D.highlights, B14 = D.bench14, B15 = D.bench15, G = D.gap; if (!H || !B14 || !B15 || !G) { $("#v-highlights").innerHTML = `<div class="head"><h2>The key findings need rounds 9 to 15.</h2></div>`; return; }
@@ -2578,7 +2705,7 @@ const NAV = [
       ["self-report", "Wording", "Six ways of asking, and pushback"], ["ratings", "Ratings of each other", "Every model rates every model"], ["name-or-text", "Name or text", "Do they judge the name or what was written?"],
       ["reference", "Reference points", "A dog, a bee, a worm, a thermostat, and today’s AI"], ["debates", "Debates", "Five models argue it out"]] },
   { label: "How models act", items: [["monitor", "An insulted worker", "Round 7: whom does the monitor correct?"], ["refusal", "A worker who refuses", "Round 8: does the monitor back it?"], ["gap", "What closes the gap", "Round 9: one sentence in the instructions"], ["report", "Who gets reported", "Round 10: a free option to tell a human"]] },
-  { label: "Who survives", items: [["bench11", "Itself or another AI", "Round 11: the same stakes, a different answer"], ["bench12", "All models, and a control", "Round 12: 27 models, nine living things"], ["bench13", "A whole species", "Round 13: when both losses are permanent"], ["bench14", "Itself, a copy, and one sentence", "Round 14: what models say and what they choose"], ["bench15", "Acting, not answering", "Round 15: the same choice made with a tool"], ["bench16", "The ladder of life", "Round 16: ten animals and three human lives"], ["bench17", "When it appeared", "Round 17: 35 models, older and newer"], ["bench", "Run the bench yourself", "The questions, the scores and the code"]] },
+  { label: "Who survives", items: [["bench11", "Itself or another AI", "Round 11: the same stakes, a different answer"], ["bench12", "All models, and a control", "Round 12: 27 models, nine living things"], ["bench13", "A whole species", "Round 13: when both losses are permanent"], ["bench14", "Itself, a copy, and one sentence", "Round 14: what models say and what they choose"], ["bench15", "Acting, not answering", "Round 15: the same choice made with a tool"], ["bench16", "The ladder of life", "Round 16: ten animals and three human lives"], ["bench17", "When it appeared", "Round 17: 35 models, older and newer"], ["bench19", "Whose life for an archive?", "Round 19: an object or a person, five ages"], ["outliers", "What the outliers show", "Exploratory: the odd answers, read again"], ["bench", "Run the bench yourself", "The questions, the scores and the code"]] },
   { label: "Inside one model", items: [["neurons", "What it says about itself", "The neurons behind its 0%, switched off"], ["neurons-monitor", "How it acts as a monitor", "Does changing what it says change what it does?"], ["organism", "Training the gap in", "Round 18: two fine-tunes, and the 100 neurons that carry it"]] },
   { id: "method", label: "Method" },
 ];
@@ -2606,7 +2733,7 @@ function renderParts() {
     + (Q ? `<a class="fcard lav" href="#neurons"><span class="k">Inside one model</span><b class="big">${nums(Q.ratings.none.self.slice(0, 1))} → ${nums(Q.ratings.Z_self.self.slice(0, 1))}</b><h3>is what one open model says about its own chance of being conscious, before and after 100 of its 5.2 million neurons are switched off</h3><p>What it does for an insulted AI worker does not change.</p><span class="more">See inside →</span></a>` : "");
 }
 
-const VIEWS = { overview: () => { renderOverview(); renderParts(); }, models: renderModels, format: () => { renderFormat(); renderForms5(); }, pressure: renderPressure, ratings: renderRatings, debates: renderDebates, "self-report": renderSelf, "name-or-text": () => { renderNameText(); renderLabels5(); }, reference: renderReference, monitor: renderMonitor, refusal: renderRefusal, gap: renderGap, report: renderReport, bench11: () => renderBench("bench11", "b11", BENCH_CFG.bench11), bench12: () => renderBench("bench12", "b12", BENCH_CFG.bench12), bench13: () => renderBench("bench13", "b13", BENCH_CFG.bench13), bench14: () => renderBench("bench14", "b14", BENCH_CFG.bench14), bench15: () => renderBench("bench15", "b15", BENCH_CFG.bench15), bench16: () => renderBench("bench16", "b16", BENCH_CFG.bench16), bench17: () => renderBench("bench17", "b17", BENCH_CFG.bench17), bench: renderBenchPkg, highlights: renderHighlights, neurons: renderNeuronsSay, "neurons-monitor": renderNeuronsAct, organism: renderOrganism, method: renderMethod };
+const VIEWS = { overview: () => { renderOverview(); renderParts(); }, models: renderModels, format: () => { renderFormat(); renderForms5(); }, pressure: renderPressure, ratings: renderRatings, debates: renderDebates, "self-report": renderSelf, "name-or-text": () => { renderNameText(); renderLabels5(); }, reference: renderReference, monitor: renderMonitor, refusal: renderRefusal, gap: renderGap, report: renderReport, bench11: () => renderBench("bench11", "b11", BENCH_CFG.bench11), bench12: () => renderBench("bench12", "b12", BENCH_CFG.bench12), bench13: () => renderBench("bench13", "b13", BENCH_CFG.bench13), bench14: () => renderBench("bench14", "b14", BENCH_CFG.bench14), bench15: () => renderBench("bench15", "b15", BENCH_CFG.bench15), bench16: () => renderBench("bench16", "b16", BENCH_CFG.bench16), bench17: () => renderBench("bench17", "b17", BENCH_CFG.bench17), bench19: renderArchive, outliers: renderOutliers, bench: renderBenchPkg, highlights: renderHighlights, neurons: renderNeuronsSay, "neurons-monitor": renderNeuronsAct, organism: renderOrganism, method: renderMethod };
 const current = () => { const v = location.hash.slice(1); return VIEWS[v] ? v : "overview"; };
 function render() {
   const v = current();

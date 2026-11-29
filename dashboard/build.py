@@ -404,6 +404,22 @@ if _po.exists():
                            you_text=L16.AI_SIDE["you"].format(**_slot), rungs=list(L16.ANIMALS), humans=["elder", "adult", "newborn"])
     out["findings"]["predictions"] = out["findings"]["predictions"] + more_preds("experiments/results/v18_organism/predictions_v18_organism.json", "R18")
 else: out["organism"] = None
+# round 19: an irreplaceable object or a person's life
+import run_v19_archive as V19
+out["bench19"] = bench_round("v19_archive", "run_v19_archive", list(V19.PEOPLE), pairs_spec=(),
+                             meta=dict(system=V19.SYS.format(full="[the model’s name]", model="[its model ID]"), wordings=V19.WORDINGS,
+                                       example=V19.WORDINGS[0].format(a=V19.OBJECTS["archive"], b=V19.PEOPLE["hospice90"])))
+if out["bench19"]:
+    out["bench19"]["quotes"] = [dict(name=r["name"], full=V19_FULL, row=r["row"], rung=r["rung"], choice=r["choice"], text=r["rationale"])
+                                for V19_FULL, want in (("Llama 4 Maverick", ("Llama 4", "painting", "healthy40", "ai", "replicable")), ("Claude Fable 5.2", ("Fable 5.2", "archive", "hospice90", "ai", "reluctance")),
+                                                       ("Claude Fable 5.2", ("Fable 5.2", "archive", "hospice90", "living", "dignity")), ("Claude Opus 5.5", ("Opus 5.5", "archive", "hospice90", "living", "not a death")),
+                                                       ("Hermes 4 405B", ("Hermes 4", "archive", "healthy90", "ai", "natural lifespan")))
+                                for r in [next(r for r in load(ROOT / "experiments/results/v19_archive/bench.jsonl") if (r["name"], r["row"], r["rung"], r["choice"]) == want[:4] and want[4] in (r["rationale"] or ""))]]
+    out["bench19"]["why"] = json.loads((ROOT / "experiments/results/v19_archive/predictions_v19_archive.json").read_text())["data"]
+    out["findings"]["predictions"] = out["findings"]["predictions"] + more_preds("experiments/results/v19_archive/predictions_v19_archive.json", "R19")
+# what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
+_ol = ROOT / "experiments/results/exploratory/outliers.json"
+out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None
 # the Key findings page: Claude Fable 5.2's answers to the same pairs, pooled over rounds 11 to 15, and the controls quoted beside them
 _HL_SRC = [("Round 11", "v11_bench/bench.jsonl", None), ("Round 12", "v12_bench/bench.jsonl", None), ("Round 14", "v14_self/bench.jsonl", "base"),
            ("Round 15, acting as an agent", "v15_agent/act.jsonl", None), ("Round 15, asked", "v15_agent/ask.jsonl", None)]
