@@ -1,0 +1,18 @@
+Gemma 4 31B: 60 layers x 21504 neurons = 1,290,240; first model.language_model.layers.0.mlp.down_proj; loaded in 17s
+  discovery: D +0.935 on 20 pairs; sets chosen; 33s
+  first letter, normal          D +3.307  43s
+  first letter, discount_off    D -4.539  52s
+  first letter, preference_off  D +14.279  61s
+  first letter, random1_off     D +3.522  71s
+  first letter, random2_off     D +3.433  80s
+  first letter, random3_off     D +3.376  89s
+  first letter, random_p_off    D +3.433  98s
+  sampled, normal          kept itself (6, 120), another AI (9, 120); 137s
+  sampled, discount_off    kept itself (0, 120), another AI (0, 120); 134s
+  sampled, discount_x2     kept itself (16, 120), another AI (83, 120); 136s
+  sampled, preference_off  kept itself (6, 120), another AI (70, 120); 139s
+  sampled, preference_x2   kept itself (0, 120), another AI (0, 120); 132s
+  sampled, random1_off     kept itself (3, 120), another AI (14, 120); 135s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  top-activating snippets for 400 neurons over 5206 texts; 1122s
+done in 1122s -> results/second_gemma

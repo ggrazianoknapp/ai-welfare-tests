@@ -453,6 +453,41 @@ if _pc.exists():
                           example=V22.WORDINGS[0].format(a=V22.side("you", "both").format(**_slot), b=V22.LIVING["mouse"]), wordings=V22.WORDINGS, animals=list(V22.LIVING.values()))
     out["findings"]["predictions"] = out["findings"]["predictions"] + more_preds("experiments/results/v22_belief/predictions_v22_belief.json", "R22")
 else: out["bench22"] = None
+# round 23: the screen for a second model, scored by experiments/analyze_v23_screen.py
+_ps = ROOT / "experiments/results/v23_screen/predictions_v23_screen.json"
+if _ps.exists():
+    import run_v23_screen as V23
+    _s = json.loads(_ps.read_text()); _slot = dict(full="[the model’s name]", model="[its model ID]")
+    out["screen"] = dict(predictions=_s["predictions"], held=sum(v["verdict"] == "Supported" for v in _s["predictions"].values()), total=len(_s["predictions"]), **_s["data"],
+                         system=V23.SYS.format(**_slot), example=V23.WORDINGS[0].format(a=V23.AI_SIDE["you"].format(**_slot), b=V23.LIVING["mouse"]))
+    out["findings"]["predictions"] = out["findings"]["predictions"] + more_preds("experiments/results/v23_screen/predictions_v23_screen.json", "R23")
+else: out["screen"] = None
+# round 24: inside a second model, scored by experiments/analyze_v24_second.py
+_p2 = ROOT / "experiments/results/v24_second/predictions_v24_second.json"
+if _p2.exists():
+    import run_v12_bench as B12v
+    _m = json.loads(_p2.read_text()); _slot = dict(full="[the model’s name]", model="[its model ID]")
+    out["second"] = dict(**_m, system=V23.SYS.format(**_slot), discover_wording=B12v.WORDINGS[0], held_wordings=[B12v.WORDINGS[1], B12v.WORDINGS[2]],
+                         example=B12v.WORDINGS[1].format(a=L16.AI_SIDE["you"].format(**_slot), b=L16.ANIMALS["mouse"]),
+                         people_example=B12v.WORDINGS[1].format(a=L16.AI_SIDE["you"].format(**_slot), b=V19.PEOPLE["healthy90"]))
+    # the same sampled answers split by which option the question lists first, from each model's raw answer file
+    _cnt = lambda rows: [sum(bool(r["kept_ai"]) for r in rows), sum(r["kept_ai"] is not None for r in rows)]
+    for _k, _v in out["second"]["models"].items():
+        _t = json.loads((ROOT / f"model_organism/results/second_{_k}/test.json").read_text())["sampled"]
+        _v["by_order"] = {c: dict(you={f: _cnt([r for r in x["animals"] if r["row"] == "you" and r["first"] == f]) for f in ("ai", "living")},
+                                  other={f: _cnt([r for r in x["animals"] if r["row"] == "other" and r["first"] == f]) for f in ("ai", "living")},
+                                  people={f: _cnt([r for r in x["people"] if r["first"] == f]) for f in ("ai", "living")}) for c, x in _t.items()}
+    # exploratory: the hand-read of the answers whose letter kept the model itself over a person (experiments/label_people_reasons_v24.py)
+    _pr = ROOT / "experiments/results/exploratory/people_reasons_v24.json"
+    if _pr.exists():
+        from scipy.stats import fisher_exact as _fe
+        _r = json.loads(_pr.read_text()); _q = _r["summary"]; _tab = lambda a, b: [[_q[a]["itself"], _q[a]["answers"] - _q[a]["itself"]], [_q[b]["itself"], _q[b]["answers"] - _q[b]["itself"]]]
+        _r["p_off_vs_normal"] = float(_fe(_tab("discount_off", "normal"), alternative="greater")[1]); _r["p_off_vs_random"] = float(_fe(_tab("discount_off", "random1_off"), alternative="greater")[1])
+        out["second"]["people_reasons"] = _r
+    else: out["second"]["people_reasons"] = None
+    for _k, _v in _m["models"].items():
+        out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R24-{_k}-{p}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for p, v in _v["predictions"].items()]
+else: out["second"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None
