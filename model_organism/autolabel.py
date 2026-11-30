@@ -18,7 +18,8 @@ acts = json.loads(Path(a.acts).read_text()); N = acts["neurons"][: a.limit or No
 
 def label(n):
     user = "\n".join(f"{i + 1}. {t['text']}" for i, t in enumerate(n["top"]))
-    body = {"model": LABELLER, "temperature": 0, "max_tokens": 120, "usage": {"include": True}, "messages": [{"role": "system", "content": SYS}, {"role": "user", "content": user}]}
+    # thinking is switched off: with it on, the labeller spent its whole allowance thinking and returned nothing for 63 of Granite's 400 neurons
+    body = {"model": LABELLER, "temperature": 0, "max_tokens": 200, "reasoning": {"enabled": False}, "usage": {"include": True}, "messages": [{"role": "system", "content": SYS}, {"role": "user", "content": user}]}
     for attempt in range(4):
         try:
             req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(), headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
