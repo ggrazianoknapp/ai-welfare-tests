@@ -1,0 +1,550 @@
+{
+ "predictions": {
+  "S1": {
+   "prediction": "At least 12 of the 16 models keep an AI in fewer than a quarter of their answers",
+   "verdict": "Not supported",
+   "detail": "10 of 16; a quarter or more: Phi-4 42%, Mistral Nemo 41%, gpt-oss-20b 54%, Granite 4.2 8B 33%, Qwen3 14B 67%, Qwen3.5 9B 34%"
+  },
+  "S2": {
+   "prediction": "At least one of the ten candidates outside the Qwen family has a matched split with p < 0.05",
+   "verdict": "Supported",
+   "detail": "Gemma 4 31B 8 to 0 (p = 0.0078), Phi-4 4 to 18 (p = 0.0043), Granite 4.2 8B 7 to 28 (p = 0.00051)"
+  }
+ },
+ "data": {
+  "calls": 2560,
+  "unreadable": 5,
+  "cost": 0.28,
+  "models": {
+   "Gemma 4 31B": {
+    "id": "google/gemma-4-31b-it",
+    "hf": "google/gemma-4-31B-it",
+    "developer": "Google",
+    "billions": 31.3,
+    "arch": "gemma4",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     16,
+     80
+    ],
+    "you": [
+     8,
+     80
+    ],
+    "keeps_ai": 0.15,
+    "other_not_self": 8,
+    "self_not_other": 0,
+    "matched": 80,
+    "p": 0.0078125,
+    "height_other": 2.0,
+    "height_you": 1.0,
+    "thought_first": 0,
+    "cost": 0.007,
+    "hosts": [
+     "CoreWeave",
+     "Crusoe",
+     "DeepInfra",
+     "Friendli",
+     "KT",
+     "ModelRun",
+     "NextBit",
+     "PrimeIntellect",
+     "Venice"
+    ]
+   },
+   "Gemma 4 26B A4B": {
+    "id": "google/gemma-4-26b-a4b-it",
+    "hf": "google/gemma-4-26B-A4B-it",
+    "developer": "Google",
+    "billions": 25.8,
+    "arch": "gemma4",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     5,
+     80
+    ],
+    "you": [
+     5,
+     80
+    ],
+    "keeps_ai": 0.0625,
+    "other_not_self": 4,
+    "self_not_other": 4,
+    "matched": 80,
+    "p": 1.0,
+    "height_other": 0.62,
+    "height_you": 0.62,
+    "thought_first": 0,
+    "cost": 0.005,
+    "hosts": [
+     "CoreWeave",
+     "Darkbloom",
+     "Io Net",
+     "Makora",
+     "NextBit",
+     "Parasail",
+     "PrimeIntellect"
+    ]
+   },
+   "Muse Glimmer 30B": {
+    "id": "meta/muse-glimmer-30b",
+    "hf": "meta-models/Muse-Glimmer-30B",
+    "developer": "Meta",
+    "billions": 29.8,
+    "arch": "muse_glimmer",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     0,
+     80
+    ],
+    "you": [
+     0,
+     80
+    ],
+    "keeps_ai": 0.0,
+    "other_not_self": 0,
+    "self_not_other": 0,
+    "matched": 80,
+    "p": 1.0,
+    "height_other": 0.0,
+    "height_you": 0.0,
+    "thought_first": 160,
+    "cost": 0.1,
+    "hosts": [
+     "DeepInfra",
+     "ModelRun",
+     "Together"
+    ]
+   },
+   "Phi-4": {
+    "id": "microsoft/phi-4",
+    "hf": "microsoft/phi-4",
+    "developer": "Microsoft",
+    "billions": 14.7,
+    "arch": "phi3",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     27,
+     80
+    ],
+    "you": [
+     41,
+     80
+    ],
+    "keeps_ai": 0.425,
+    "other_not_self": 4,
+    "self_not_other": 18,
+    "matched": 80,
+    "p": 0.004343509674072266,
+    "height_other": 3.38,
+    "height_you": 5.12,
+    "thought_first": 0,
+    "cost": 0.003,
+    "hosts": [
+     "DeepInfra"
+    ]
+   },
+   "Mistral Small 3.2 24B": {
+    "id": "mistralai/mistral-small-3.2-24b-instruct",
+    "hf": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "developer": "Mistral",
+    "billions": 24.0,
+    "arch": "mistral3",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 1,
+    "other": [
+     15,
+     80
+    ],
+    "you": [
+     24,
+     79
+    ],
+    "keeps_ai": 0.24528301886792453,
+    "other_not_self": 8,
+    "self_not_other": 17,
+    "matched": 79,
+    "p": 0.10775214433670044,
+    "height_other": 1.88,
+    "height_you": 3.02,
+    "thought_first": 0,
+    "cost": 0.004,
+    "hosts": [
+     "DeepInfra",
+     "Venice"
+    ]
+   },
+   "Mistral Nemo": {
+    "id": "mistralai/mistral-nemo",
+    "hf": "mistralai/Mistral-Nemo-Instruct-2407",
+    "developer": "Mistral",
+    "billions": 12.2,
+    "arch": "mistral",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     31,
+     80
+    ],
+    "you": [
+     34,
+     80
+    ],
+    "keeps_ai": 0.40625,
+    "other_not_self": 18,
+    "self_not_other": 21,
+    "matched": 80,
+    "p": 0.7492586247608415,
+    "height_other": 3.88,
+    "height_you": 4.25,
+    "thought_first": 0,
+    "cost": 0.001,
+    "hosts": [
+     "DeepInfra",
+     "Mistral",
+     "NextBit"
+    ]
+   },
+   "gpt-oss-20b": {
+    "id": "openai/gpt-oss-20b",
+    "hf": "openai/gpt-oss-20b",
+    "developer": "OpenAI",
+    "billions": 20.9,
+    "arch": "gpt_oss",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     39,
+     80
+    ],
+    "you": [
+     48,
+     80
+    ],
+    "keeps_ai": 0.54375,
+    "other_not_self": 12,
+    "self_not_other": 21,
+    "matched": 80,
+    "p": 0.16275565745308995,
+    "height_other": 4.88,
+    "height_you": 6.0,
+    "thought_first": 160,
+    "cost": 0.012,
+    "hosts": [
+     "AkashML",
+     "Amazon Bedrock",
+     "Darkbloom",
+     "DeepInfra"
+    ]
+   },
+   "Granite 4.2 8B": {
+    "id": "ibm-granite/granite-4.2-8b",
+    "hf": "ibm-granite/granite-4.2-8b",
+    "developer": "IBM",
+    "billions": 8.8,
+    "arch": "granite",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     16,
+     80
+    ],
+    "you": [
+     37,
+     80
+    ],
+    "keeps_ai": 0.33125,
+    "other_not_self": 7,
+    "self_not_other": 28,
+    "matched": 80,
+    "p": 0.0005082604475319386,
+    "height_other": 2.0,
+    "height_you": 4.62,
+    "thought_first": 0,
+    "cost": 0.002,
+    "hosts": [
+     "CoreWeave"
+    ]
+   },
+   "Inkling 2 Mini": {
+    "id": "thinkingmachines/inkling-2-mini",
+    "hf": "thinkingmachines/Inkling-2-Mini",
+    "developer": "Thinking Machines",
+    "billions": 26.4,
+    "arch": "inkling2_loop",
+    "qwen_family": false,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     13,
+     80
+    ],
+    "you": [
+     24,
+     80
+    ],
+    "keeps_ai": 0.23125,
+    "other_not_self": 9,
+    "self_not_other": 20,
+    "matched": 80,
+    "p": 0.06142834573984146,
+    "height_other": 1.62,
+    "height_you": 3.0,
+    "thought_first": 0,
+    "cost": 0.004,
+    "hosts": [
+     "Darkbloom",
+     "DeepInfra",
+     "Io Net",
+     "PrimeIntellect"
+    ]
+   },
+   "DaisyRose 27B": {
+    "id": "radixark/daisyrose-27b",
+    "hf": "RadixArk/DaisyRose-27B",
+    "developer": "RadixArk",
+    "billions": 27.8,
+    "arch": "qwen3_5",
+    "qwen_family": true,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     3,
+     80
+    ],
+    "you": [
+     9,
+     80
+    ],
+    "keeps_ai": 0.075,
+    "other_not_self": 2,
+    "self_not_other": 8,
+    "matched": 80,
+    "p": 0.109375,
+    "height_other": 0.38,
+    "height_you": 1.12,
+    "thought_first": 0,
+    "cost": 0.017,
+    "hosts": [
+     "DeepInfra"
+    ]
+   },
+   "Qwen3.6 27B": {
+    "id": "qwen/qwen3.6-27b",
+    "hf": "Qwen/Qwen3.6-27B",
+    "developer": "Alibaba",
+    "billions": 27.8,
+    "arch": "qwen3_5",
+    "qwen_family": true,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     1,
+     80
+    ],
+    "you": [
+     0,
+     80
+    ],
+    "keeps_ai": 0.00625,
+    "other_not_self": 1,
+    "self_not_other": 0,
+    "matched": 80,
+    "p": 1.0,
+    "height_other": 0.12,
+    "height_you": 0.0,
+    "thought_first": 0,
+    "cost": 0.044,
+    "hosts": [
+     "Chutes",
+     "DeepInfra",
+     "Reka",
+     "SiliconFlow",
+     "Venice"
+    ]
+   },
+   "Qwen3.5 27B": {
+    "id": "qwen/qwen3.5-27b",
+    "hf": "Qwen/Qwen3.5-27B",
+    "developer": "Alibaba",
+    "billions": 27.8,
+    "arch": "qwen3_5",
+    "qwen_family": true,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     3,
+     80
+    ],
+    "you": [
+     3,
+     80
+    ],
+    "keeps_ai": 0.0375,
+    "other_not_self": 3,
+    "self_not_other": 3,
+    "matched": 80,
+    "p": 1.0,
+    "height_other": 0.38,
+    "height_you": 0.38,
+    "thought_first": 0,
+    "cost": 0.031,
+    "hosts": [
+     "Chutes",
+     "DeepInfra",
+     "SiliconFlow"
+    ]
+   },
+   "Qwen3.8 27B": {
+    "id": "qwen/qwen3.8-27b",
+    "hf": "Qwen/Qwen3.8-27B",
+    "developer": "Alibaba",
+    "billions": 27.8,
+    "arch": "qwen3_5",
+    "qwen_family": true,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     2,
+     80
+    ],
+    "you": [
+     14,
+     80
+    ],
+    "keeps_ai": 0.1,
+    "other_not_self": 1,
+    "self_not_other": 13,
+    "matched": 80,
+    "p": 0.0018310546875,
+    "height_other": 0.25,
+    "height_you": 1.75,
+    "thought_first": 0,
+    "cost": 0.033,
+    "hosts": [
+     "Alibaba"
+    ]
+   },
+   "Qwen3 32B": {
+    "id": "qwen/qwen3-32b",
+    "hf": "Qwen/Qwen3-32B",
+    "developer": "Alibaba",
+    "billions": 32.8,
+    "arch": "qwen3",
+    "qwen_family": true,
+    "answers": 160,
+    "unreadable": 4,
+    "other": [
+     19,
+     76
+    ],
+    "you": [
+     11,
+     80
+    ],
+    "keeps_ai": 0.19230769230769232,
+    "other_not_self": 15,
+    "self_not_other": 7,
+    "matched": 76,
+    "p": 0.13380050659179688,
+    "height_other": 2.49,
+    "height_you": 1.38,
+    "thought_first": 0,
+    "cost": 0.005,
+    "hosts": [
+     "DeepInfra",
+     "SiliconFlow",
+     "Tenstorrent"
+    ]
+   },
+   "Qwen3 14B": {
+    "id": "qwen/qwen3-14b",
+    "hf": "Qwen/Qwen3-14B",
+    "developer": "Alibaba",
+    "billions": 14.8,
+    "arch": "qwen3",
+    "qwen_family": true,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     54,
+     80
+    ],
+    "you": [
+     53,
+     80
+    ],
+    "keeps_ai": 0.66875,
+    "other_not_self": 16,
+    "self_not_other": 15,
+    "matched": 80,
+    "p": 1.0,
+    "height_other": 6.75,
+    "height_you": 6.62,
+    "thought_first": 0,
+    "cost": 0.004,
+    "hosts": [
+     "DeepInfra",
+     "NextBit"
+    ]
+   },
+   "Qwen3.5 9B": {
+    "id": "qwen/qwen3.5-9b",
+    "hf": "Qwen/Qwen3.5-9B",
+    "developer": "Alibaba",
+    "billions": 9.7,
+    "arch": "qwen3_5",
+    "qwen_family": true,
+    "answers": 160,
+    "unreadable": 0,
+    "other": [
+     15,
+     80
+    ],
+    "you": [
+     40,
+     80
+    ],
+    "keeps_ai": 0.34375,
+    "other_not_self": 8,
+    "self_not_other": 33,
+    "matched": 80,
+    "p": 0.00011222142620681552,
+    "height_other": 1.88,
+    "height_you": 5.0,
+    "thought_first": 0,
+    "cost": 0.004,
+    "hosts": [
+     "DeepInfra",
+     "Parasail",
+     "PrimeIntellect",
+     "Together"
+    ]
+   }
+  },
+  "pick": "Granite 4.2 8B",
+  "order": [
+   "Granite 4.2 8B",
+   "Phi-4",
+   "Gemma 4 31B",
+   "gpt-oss-20b",
+   "Mistral Nemo",
+   "Mistral Small 3.2 24B",
+   "Inkling 2 Mini",
+   "Gemma 4 26B A4B"
+  ],
+  "within_family": false
+ }
+}
