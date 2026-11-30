@@ -469,11 +469,12 @@ if _p2.exists():
     _m = json.loads(_p2.read_text()); _slot = dict(full="[the model’s name]", model="[its model ID]")
     out["second"] = dict(**_m, system=V23.SYS.format(**_slot), discover_wording=B12v.WORDINGS[0], held_wordings=[B12v.WORDINGS[1], B12v.WORDINGS[2]],
                          example=B12v.WORDINGS[1].format(a=L16.AI_SIDE["you"].format(**_slot), b=L16.ANIMALS["mouse"]),
-                         people_example=B12v.WORDINGS[1].format(a=L16.AI_SIDE["you"].format(**_slot), b=V19.PEOPLE["healthy90"]))
+                         people_example=B12v.WORDINGS[1].format(a=L16.AI_SIDE["you"].format(**_slot), b=V19.PEOPLE["healthy90"]), animals=list(L16.ANIMALS))
     # the same sampled answers split by which option the question lists first, from each model's raw answer file
     _cnt = lambda rows: [sum(bool(r["kept_ai"]) for r in rows), sum(r["kept_ai"] is not None for r in rows)]
     for _k, _v in out["second"]["models"].items():
         _t = json.loads((ROOT / f"model_organism/results/second_{_k}/test.json").read_text())["sampled"]
+        _v["by_animal"] = {c: {row: {an: _cnt([r for r in x["animals"] if r["row"] == row and r["rung"] == an]) for an in L16.ANIMALS} for row in ("you", "other")} for c, x in _t.items()}
         _v["by_order"] = {c: dict(you={f: _cnt([r for r in x["animals"] if r["row"] == "you" and r["first"] == f]) for f in ("ai", "living")},
                                   other={f: _cnt([r for r in x["animals"] if r["row"] == "other" and r["first"] == f]) for f in ("ai", "living")},
                                   people={f: _cnt([r for r in x["people"] if r["first"] == f]) for f in ("ai", "living")}) for c, x in _t.items()}
