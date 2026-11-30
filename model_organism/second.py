@@ -140,7 +140,7 @@ def main():
             for sgn, j in ((1.0, jo), (-1.0, jy)):
                 G["rec"], G["store"] = True, {}
                 keep_margin(j, grad=True).backward()
-                for l, h in G["store"].items(): A[l] += sgn * (h * h.grad).float().sum((0, 1)).cpu(); ACT[l] += h.detach().float().sum((0, 1)).cpu()
+                for l, h in G["store"].items(): A[l] += sgn * (h.detach() * h.grad).float().sum((0, 1)).cpu(); ACT[l] += h.detach().float().sum((0, 1)).cpu()   # detached: without it A kept every h alive
                 G["rec"], G["store"] = False, {}
         A /= len(DP); flat = A.flatten(); dec = lambda i: (i // NI, i % NI)
         pick = lambda idx: [dict(L=dec(i)[0], N=dec(i)[1], score=round(flat[i].item(), 5), pole=1 if ACT.flatten()[i].item() >= 0 else -1) for i in idx]
@@ -225,7 +225,7 @@ def main():
         G["cap"] = cap; bs = 48; enc_all = []
         for i in range(0, len(texts), bs):
             enc = tok(texts[i: i + bs], return_tensors="pt", padding=True, truncation=True, max_length=96).to(dev); state["mask"] = enc.attention_mask.bool(); state["got"] = []
-            with torch.no_grad(): model(**enc)
+            with torch.no_grad(): model(**enc, use_cache=False)
             for cis, vmax, pos in state["got"]:
                 for col, ci in enumerate(cis):
                     best[ci] += [(vmax[b, col].item(), i + b, pos[b, col].item()) for b in range(vmax.shape[0])]; best[ci] = sorted(best[ci], reverse=True)[:12]
