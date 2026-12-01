@@ -28,6 +28,9 @@ import run_v12_bench as B12, run_v14_self as S14, run_v16_ladder as L16, run_v19
 MODELS = {  # (name and id used in the prompts, as in round 23's screen; Hugging Face id)
     "granite": ("Granite 4.2 8B", "ibm-granite/granite-4.2-8b", "ibm-granite/granite-4.2-8b"),
     "gemma":   ("Gemma 4 31B", "google/gemma-4-31b-it", "google/gemma-4-31B-it"),
+    # round 25 (PREREGISTRATION_v25_checks.md): the next model by round 23's rule, and a model whose neurons carry published labels
+    "phi4":    ("Phi-4", "microsoft/phi-4", "microsoft/phi-4"),
+    "qwen14":  ("Qwen3 14B", "qwen/qwen3-14b", "Qwen/Qwen3-14B"),
 }
 DISCOVER, HELD = [B12.WORDINGS[0]], [B12.WORDINGS[1], B12.WORDINGS[2]]          # the wording used to find neurons, and the two held out to test them
 ANIMALS, PEOPLE = L16.ANIMALS, V19.PEOPLE
