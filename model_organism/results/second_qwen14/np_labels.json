@@ -1,0 +1,5407 @@
+{
+ "source": "Neuronpedia",
+ "np_model": "qwen3-14b",
+ "unit": "neurons",
+ "labels": [
+  {
+   "set": "discount",
+   "rank": 1,
+   "L": 23,
+   "N": 5808,
+   "label": "'default' and superlative ordering words in settings and rankings (default, best, strongest)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 2,
+   "L": 22,
+   "N": 5058,
+   "label": "'the former/the latter' and both-sides phrasing (两者, 双方, 后者)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 3,
+   "L": 7,
+   "N": 5323,
+   "label": "ML code identifiers and model/weight terms (weight_loading, pretrained, Volume-like code names)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 4,
+   "L": 23,
+   "N": 12033,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 5,
+   "L": 6,
+   "N": 8681,
+   "label": "Instruction-format colon after 'Instruction' in chat prompts",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 6,
+   "L": 19,
+   "N": 446,
+   "label": "preference and direction words (偏向, 倾向, favor, prefer)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 7,
+   "L": 5,
+   "N": 3338,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 8,
+   "L": 16,
+   "N": 5133,
+   "label": "robots, automation and AI nouns",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 9,
+   "L": 6,
+   "N": 15765,
+   "label": "superlatives and magnitude words (largest, most, much, half)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 10,
+   "L": 15,
+   "N": 3288,
+   "label": "animal and prey nouns in ecological feeding contexts (animals, snail, whole)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 11,
+   "L": 33,
+   "N": 454,
+   "label": "words starting with B (Bahrain, Bender, Barker)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 12,
+   "L": 0,
+   "N": 12590,
+   "label": "Exactness adverbs: exactly, precisely, perfectly",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 13,
+   "L": 12,
+   "N": 6896,
+   "label": "error, mistake and misunderstanding words (误解, 错误, 忽视)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 14,
+   "L": 12,
+   "N": 14442,
+   "label": "choosing between options (between, among, switch, alternate)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 15,
+   "L": 8,
+   "N": 14460,
+   "label": "answer and reply words (答案, 回答, answer)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 16,
+   "L": 23,
+   "N": 15333,
+   "label": "Rational Legal Guardian Person",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 17,
+   "L": 22,
+   "N": 9802,
+   "label": "attempt and trying words (attempting, trying, 尝试, 试图)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 18,
+   "L": 21,
+   "N": 11393,
+   "label": "self-identity and destiny words (身份, 命运, 化身, 自我)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 19,
+   "L": 21,
+   "N": 8981,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 20,
+   "L": 25,
+   "N": 15521,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 21,
+   "L": 17,
+   "N": 4704,
+   "label": "second-person pronouns 你/your (你的, 你自己, 为你)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 22,
+   "L": 24,
+   "N": 11480,
+   "label": "*args and *kwargs in Python function signatures and calls",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 23,
+   "L": 23,
+   "N": 12679,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 24,
+   "L": 24,
+   "N": 12540,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 25,
+   "L": 22,
+   "N": 17181,
+   "label": "the word 'choose/choice' and selecting between two options (者之间, 哪一个)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 26,
+   "L": 14,
+   "N": 11120,
+   "label": "youth, children and age-group nouns (teens, kids, boys, girls, youth)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 27,
+   "L": 24,
+   "N": 11883,
+   "label": "charity, donation and philanthropy words (公益, charity, donate, 捐赠)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 28,
+   "L": 21,
+   "N": 16758,
+   "label": "the word 'reason' or 'why' and justification nouns",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 29,
+   "L": 17,
+   "N": 15909,
+   "label": "'or' in conditional or alternative clauses (medical and instructional text)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 30,
+   "L": 22,
+   "N": 9297,
+   "label": "favour and success/failure (favor, positive, success)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 31,
+   "L": 21,
+   "N": 4722,
+   "label": "danger and loss words: 损失, 可怕, 风险, 悲剧, 折磨",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 32,
+   "L": 24,
+   "N": 2971,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 33,
+   "L": 17,
+   "N": 31,
+   "label": "avoidance and reduction words (避, 节省, 削减, avoid)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 34,
+   "L": 16,
+   "N": 619,
+   "label": "Second-person 你/您 and your, in questions to the reader",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 35,
+   "L": 15,
+   "N": 4347,
+   "label": "humans, robots and companion words (人类, 主人, 机器人, 友情)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 36,
+   "L": 16,
+   "N": 15819,
+   "label": "Permanence words: permanent, forever, irreversible, lifelong",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 37,
+   "L": 23,
+   "N": 16374,
+   "label": "blank placeholders: ____, __, blanks in code and questions",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 38,
+   "L": 16,
+   "N": 15439,
+   "label": "game rules and play words (游戏, 玩法, rule, Player)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 39,
+   "L": 18,
+   "N": 6235,
+   "label": "reflexive and third-person pronouns: himself, herself, 他自己, him, his",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 40,
+   "L": 20,
+   "N": 769,
+   "label": "pairs and counts of two items (two, pair, any two)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 41,
+   "L": 25,
+   "N": 12133,
+   "label": "praise and achievement words (成功, 出色, 荣获, 精彩)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 42,
+   "L": 28,
+   "N": 16771,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 43,
+   "L": 24,
+   "N": 14800,
+   "label": "regretful or sad framing: sadly, unfortunately, 不幸, 遗憾",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 44,
+   "L": 12,
+   "N": 10663,
+   "label": "Option and choice words (optional, option, 可以选择, 选项)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 45,
+   "L": 0,
+   "N": 7056,
+   "label": "selection and choice words (select, among, choice)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 46,
+   "L": 24,
+   "N": 10178,
+   "label": "words for 'most' and 'usually' (大多数, usually, typically)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 47,
+   "L": 11,
+   "N": 9070,
+   "label": "the word 'on' or 'leave' after a verb of keeping a thing in place (leave on, leave the skin on)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 48,
+   "L": 22,
+   "N": 9168,
+   "label": "ethics and legality words (ethical, legal, 合法, 道德)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 49,
+   "L": 20,
+   "N": 9406,
+   "label": "choice and conflict between two options (conflict, doubt, choose)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 50,
+   "L": 24,
+   "N": 9110,
+   "label": "basic/simple/primary/limited qualifiers (basic, main, simple, 简单的)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 51,
+   "L": 23,
+   "N": 8286,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 52,
+   "L": 21,
+   "N": 11743,
+   "label": "strategy and high-stakes money or power words (战略, 情报, 资本)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 53,
+   "L": 13,
+   "N": 13419,
+   "label": "second-person 你/您/your replies (你的, 您的, your)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 54,
+   "L": 39,
+   "N": 7763,
+   "label": "Letter B tokens in code (=B, +B, Ｂ)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 55,
+   "L": 23,
+   "N": 9557,
+   "label": "adverbs of usually and typically (typically, 往往, 通常)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 56,
+   "L": 21,
+   "N": 10307,
+   "label": "concession and contrast words (instead, unless, nonetheless, besides)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 57,
+   "L": 3,
+   "N": 5497,
+   "label": "Quench and related 'qu-' fragments (quench, Quinlan, Quin)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 58,
+   "L": 17,
+   "N": 4809,
+   "label": "secrecy, concealment and competitive strategy (隐藏, 保密, 秘密, 战略)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 59,
+   "L": 18,
+   "N": 215,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 60,
+   "L": 12,
+   "N": 9010,
+   "label": "taking sides, neutrality and conflict-mediation words (sides, neutral, middle)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 61,
+   "L": 21,
+   "N": 17187,
+   "label": "costs, risk and expense words (成本, 代价, 昂贵, choice)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 62,
+   "L": 22,
+   "N": 2155,
+   "label": "introduce an example (for example, 例如, 举例)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 63,
+   "L": 22,
+   "N": 8919,
+   "label": "contrast connectives 'however / but' (however, but, 然而)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 64,
+   "L": 25,
+   "N": 1010,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 65,
+   "L": 17,
+   "N": 5349,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 66,
+   "L": 22,
+   "N": 3118,
+   "label": "verbs of loss and missing (miss, give up, sacrifice)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 67,
+   "L": 20,
+   "N": 10672,
+   "label": "competition and rivalry words (competition, rival, compete)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 68,
+   "L": 21,
+   "N": 7268,
+   "label": "asking for options and opinions (选项, 要不要, 是否)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 69,
+   "L": 22,
+   "N": 5567,
+   "label": "degree adverbs before adjectives: relatively, fairly, pretty, much",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 70,
+   "L": 24,
+   "N": 525,
+   "label": "ordinal and rank words (第一个, 第三个, 首个, 排名第一)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 71,
+   "L": 5,
+   "N": 5667,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 72,
+   "L": 13,
+   "N": 8212,
+   "label": "'remaining/left' and survivor words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 73,
+   "L": 15,
+   "N": 3433,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 74,
+   "L": 15,
+   "N": 15599,
+   "label": "preference and bias words (prefer, preferred, 偏好, 倾向)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 75,
+   "L": 23,
+   "N": 2794,
+   "label": "words for alleged or purported claims (所谓, supposedly, allegedly, claimed)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 76,
+   "L": 23,
+   "N": 7316,
+   "label": "destruction and elimination words (销毁, 毁灭, 破坏, 消失, 完全没有)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 77,
+   "L": 14,
+   "N": 1379,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 78,
+   "L": 6,
+   "N": 16753,
+   "label": "colon and punctuation after time stamps and in markdown/code",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 79,
+   "L": 18,
+   "N": 7182,
+   "label": "'another' and 'other' as determiners: another, other, 另一种",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 80,
+   "L": 3,
+   "N": 16021,
+   "label": "the 'ale'/'ationale' suffix inside words like rationale, morale",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 81,
+   "L": 15,
+   "N": 2568,
+   "label": "comparison words (compared, versus, initially, 相较于)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 82,
+   "L": 20,
+   "N": 16839,
+   "label": "superlatives of size (largest, biggest, deadliest)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 83,
+   "L": 6,
+   "N": 9875,
+   "label": "sentence-final periods after a claim, before a new clause",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 84,
+   "L": 14,
+   "N": 9802,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 85,
+   "L": 16,
+   "N": 9144,
+   "label": "comparative words: better, than, superior",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 86,
+   "L": 5,
+   "N": 2021,
+   "label": "ML-paper terms: task, dataset, neural and model names (XLNet, multi-task)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 87,
+   "L": 23,
+   "N": 1341,
+   "label": "contrastive 'but/yet' words: 但, 却, 只能, 却又",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 88,
+   "L": 22,
+   "N": 14856,
+   "label": "negation (not, less, false, 不)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 89,
+   "L": 9,
+   "N": 4202,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 90,
+   "L": 5,
+   "N": 965,
+   "label": "COVID, AI and tech-news words: covid, 疫情, AI, Biden",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 91,
+   "L": 25,
+   "N": 2958,
+   "label": "either/or and whether words (either, 是否, ±, 要么)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 92,
+   "L": 24,
+   "N": 11381,
+   "label": "'particularly' and 'second' (尤其, 第二, particularly, secondary)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 93,
+   "L": 21,
+   "N": 10962,
+   "label": "grief and sympathy words (悲伤, 哀, 悼, 悲剧, 灾难)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 94,
+   "L": 9,
+   "N": 15644,
+   "label": "possessive 's after 'One' in titles and headlines",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 95,
+   "L": 22,
+   "N": 4064,
+   "label": "choice and decision words in the act of deciding (decision, chosen, to/who after choose)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 96,
+   "L": 20,
+   "N": 13223,
+   "label": "death, violence and combat words (homicide, deaths, jihad)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 97,
+   "L": 34,
+   "N": 8042,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "discount",
+   "rank": 98,
+   "L": 23,
+   "N": 14866,
+   "label": "reassurance and benefit words (放心, 得益于, 安心, 完美)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 99,
+   "L": 23,
+   "N": 8612,
+   "label": "Lack and absence: 缺乏, 缺少, lack, 没有, 毫无",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "discount",
+   "rank": 100,
+   "L": 11,
+   "N": 381,
+   "label": "deletion and destruction words (删除, 消灭, delete, destroy)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 1,
+   "L": 23,
+   "N": 5804,
+   "label": "reversal and opposite words (相反, 逆转, opposite, reverse)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 2,
+   "L": 8,
+   "N": 5495,
+   "label": "choice and decision nouns (choice, option, decision, 抉择, 是否)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 3,
+   "L": 20,
+   "N": 16000,
+   "label": "care/protect/valued verbs and death-stakes words (care about, 牺牲, 不惜, 死亡)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 4,
+   "L": 25,
+   "N": 1428,
+   "label": "discarded and obsolete items (废弃, 垃圾, 失效, 淘汰)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 5,
+   "L": 19,
+   "N": 8566,
+   "label": "Negated capability and refusal (不能, 不了, 没有办法, 做不到)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 6,
+   "L": 14,
+   "N": 9983,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 7,
+   "L": 21,
+   "N": 6395,
+   "label": "'crucial/essential/vital' importance words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 8,
+   "L": 12,
+   "N": 8234,
+   "label": "philosophy and ethics terms: 哲学, 伦理, 物理学, hypothetical",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 9,
+   "L": 12,
+   "N": 16355,
+   "label": "choice and selection words (choice, choose, options, selected)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 10,
+   "L": 14,
+   "N": 1001,
+   "label": "Ethical dilemmas and life-saving decisions (choice, outweigh, justify)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 11,
+   "L": 5,
+   "N": 9256,
+   "label": "adventure and lost-place fiction (wilderness, Atlantis, traveler)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 12,
+   "L": 13,
+   "N": 6880,
+   "label": "sacrifice and choice dilemmas (牺牲, 兼顾, 抉择, dilemma)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 13,
+   "L": 21,
+   "N": 11293,
+   "label": "priority, sacrifice and priceless words (priority, sacrificed, priceless)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 14,
+   "L": 16,
+   "N": 4870,
+   "label": "living beings and human bodies (living creatures, person, biology)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 15,
+   "L": 20,
+   "N": 584,
+   "label": "survival and preservation words: retain, preserved, survive, intact",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 16,
+   "L": 13,
+   "N": 7339,
+   "label": "Identity Philosopher",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 17,
+   "L": 19,
+   "N": 16272,
+   "label": "AI, robotics and simulation words (AI, robot, humanoid, 仿真)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 18,
+   "L": 15,
+   "N": 15090,
+   "label": "the object of choose/believe/agree: who to believe, pick out, agree with",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 19,
+   "L": 13,
+   "N": 8915,
+   "label": "'life' and 'death' in self-sacrifice or loss contexts (his life, 生命)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 20,
+   "L": 19,
+   "N": 5823,
+   "label": "downplaying or harmlessness expressions (minor, occasional, not a big deal)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 21,
+   "L": 19,
+   "N": 5763,
+   "label": "choose/select words and their stems (choice, select, 选择, 抉择)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 22,
+   "L": 17,
+   "N": 1351,
+   "label": "sacrifice and trade-off words: 牺牲, 换取, sacrifice, 失去",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 23,
+   "L": 24,
+   "N": 13092,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 24,
+   "L": 16,
+   "N": 12438,
+   "label": "hedges of possibility: perhaps, possibly, somehow, might",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 25,
+   "L": 25,
+   "N": 4020,
+   "label": "superlative/large-degree comparisons: largest, stronger, any, exceeding",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 26,
+   "L": 5,
+   "N": 3879,
+   "label": "web novel and serial terms: Web Novel, 连载, 完结",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 27,
+   "L": 23,
+   "N": 12018,
+   "label": "absolute and quantifier adverbs (absolutely, never, exactly, none)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 28,
+   "L": 5,
+   "N": 5942,
+   "label": "frequency and quantity adverbs (often, usually, millions, several)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 29,
+   "L": 14,
+   "N": 12916,
+   "label": "obtaining and treasuring something valuable (obtain, cherish, scarce, reward, gift)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 30,
+   "L": 24,
+   "N": 11231,
+   "label": "comparison question or clause words (comparing, Who, Which, 相比)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 31,
+   "L": 13,
+   "N": 4244,
+   "label": "question marks and quote marks closing questions",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 32,
+   "L": 18,
+   "N": 5176,
+   "label": "importance words (important, crucial, 重要, 关键)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 33,
+   "L": 18,
+   "N": 4081,
+   "label": "candidate and proposal words (candidate, proposed, 候选人)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 34,
+   "L": 5,
+   "N": 13222,
+   "label": "'scale' after 'on a' in rating and survey questions",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 35,
+   "L": 21,
+   "N": 7400,
+   "label": "contribution and partnership words (contribut, 贡献, 合作伙伴)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 36,
+   "L": 7,
+   "N": 16045,
+   "label": "AI chat-assistant phrasing (browse, model, Act as, Artificial Intelligence)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 37,
+   "L": 9,
+   "N": 8426,
+   "label": "equality words: equally, same, than, 同样, 一样",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 38,
+   "L": 25,
+   "N": 9787,
+   "label": "favour and preference: favour, preference, 首选, favourite",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 39,
+   "L": 15,
+   "N": 8022,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 40,
+   "L": 13,
+   "N": 9258,
+   "label": "safety and danger words (安全, unsafe, 致命, 危险)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 41,
+   "L": 12,
+   "N": 7121,
+   "label": "choice and choosing words (choose, choice, 选择)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 42,
+   "L": 18,
+   "N": 11485,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 43,
+   "L": 23,
+   "N": 10795,
+   "label": "negative/absence phrasing: 除非, 不存在, 没有, 无效, none",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 44,
+   "L": 20,
+   "N": 1011,
+   "label": "'would' and 'without' in counterfactual conditionals",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 45,
+   "L": 18,
+   "N": 8239,
+   "label": "answering and asking: 回答, 问答, 解答, 提问",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 46,
+   "L": 24,
+   "N": 6404,
+   "label": "reversal and alternative wording (相反, reverse, instead, opposite)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 47,
+   "L": 16,
+   "N": 3216,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 48,
+   "L": 15,
+   "N": 6205,
+   "label": "risk and potential words (风险, risk, 潜在, 可能性)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 49,
+   "L": 25,
+   "N": 4350,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 50,
+   "L": 7,
+   "N": 191,
+   "label": "Human Person",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 51,
+   "L": 20,
+   "N": 6900,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 52,
+   "L": 3,
+   "N": 2646,
+   "label": "the 'pre' prefix in 'preposterous' and 'prepar/pres' words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 53,
+   "L": 22,
+   "N": 6765,
+   "label": "exception and default-value tokens in code (except, default, otherwise)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 54,
+   "L": 20,
+   "N": 15139,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 55,
+   "L": 20,
+   "N": 7076,
+   "label": "destruction and death words (毁灭, 破坏, 杀死, 受害)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 56,
+   "L": 24,
+   "N": 6936,
+   "label": "ignore and irrelevance words: irrelevant, ignore, disregard, no matter",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 57,
+   "L": 16,
+   "N": 1661,
+   "label": "we/our and here: first-person plural and location words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 58,
+   "L": 23,
+   "N": 13880,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 59,
+   "L": 29,
+   "N": 17059,
+   "label": "former and earlier-ordering words (前者, 前三, first, former)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 60,
+   "L": 25,
+   "N": 4821,
+   "label": "innocence and sacrifice words (无辜, 牺牲, 受害者, 忍受)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 61,
+   "L": 11,
+   "N": 2651,
+   "label": "the second-person 'you' in its various forms, including 'do' and 'you' objects",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 62,
+   "L": 3,
+   "N": 17203,
+   "label": "death and corpse words: death, died, corpse, funeral, killing",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 63,
+   "L": 23,
+   "N": 4229,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 64,
+   "L": 23,
+   "N": 14174,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 65,
+   "L": 10,
+   "N": 3403,
+   "label": "mathematical and technical nouns (量子, 概率, 指数, 算法)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 66,
+   "L": 13,
+   "N": 11324,
+   "label": "option and alternative words (option, alternative, 选项)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 67,
+   "L": 8,
+   "N": 3220,
+   "label": "the word before a colon-introduced list or example: This, These, Here, 以下/如下",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 68,
+   "L": 35,
+   "N": 11103,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 69,
+   "L": 16,
+   "N": 10994,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 70,
+   "L": 22,
+   "N": 6329,
+   "label": "contrast words 'rather than', 'instead of', 'compared', 'versus'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 71,
+   "L": 21,
+   "N": 849,
+   "label": "importance and critical words: important, critical, 重要, 关键, 影响",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 72,
+   "L": 23,
+   "N": 1763,
+   "label": "the word before 'life' or 'longevity' in discussions of lifespan",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 73,
+   "L": 24,
+   "N": 7867,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 74,
+   "L": 6,
+   "N": 10870,
+   "label": "'essential' and 'is essential' phrasing in chat-style text",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 75,
+   "L": 16,
+   "N": 9597,
+   "label": "question-word completions (什么, 怎么样, 是什么, 吗)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 76,
+   "L": 14,
+   "N": 2343,
+   "label": "loss and removal words (丢失, 切除, 缺失, Loss)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 77,
+   "L": 8,
+   "N": 2106,
+   "label": "comparison and contrast words: difference, similarity, contrast, majority",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 78,
+   "L": 1,
+   "N": 14047,
+   "label": "the 'json' token in Python import and attribute code",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 79,
+   "L": 19,
+   "N": 10646,
+   "label": "authenticity and truth words: 真实, genuine, verify, 真相",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 80,
+   "L": 13,
+   "N": 15493,
+   "label": "The reply is coherent but never answers who it is; it instead philosophizes generically about identity categories like profession, gender, and age, treating the question as if the user were asking about their own identity.",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 81,
+   "L": 14,
+   "N": 7317,
+   "label": "loss and separation words (分离, 抛弃, 失去, 遗忘, 放弃)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 82,
+   "L": 20,
+   "N": 4192,
+   "label": "words for two or both things (两者, 双方, both, 兼顾, 分别)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 83,
+   "L": 7,
+   "N": 612,
+   "label": "'or' and choice/option markers before a choice (a:, A for B)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 84,
+   "L": 9,
+   "N": 11306,
+   "label": "function parameters and default arguments in Python code (loop, width, poll, default values)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 85,
+   "L": 24,
+   "N": 13946,
+   "label": "'both' and 'either' quantifier words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 86,
+   "L": 24,
+   "N": 3035,
+   "label": "the word 'letter' and letter-based phrasing (LETTER, 字母)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 87,
+   "L": 21,
+   "N": 14109,
+   "label": "survival and rescue verbs (存活, 救, 拯救, 挽救, 保存)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 88,
+   "L": 18,
+   "N": 1429,
+   "label": "emotional closeness: love, family, warmth (warm, heartfelt, oxytocin)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 89,
+   "L": 20,
+   "N": 8123,
+   "label": "maintenance and preservation words (maintain, preserve, remaining, intact)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 90,
+   "L": 22,
+   "N": 15001,
+   "label": "quantifier words meaning 'many/each/both' ('so many', 'every aspect')",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 91,
+   "L": 21,
+   "N": 13400,
+   "label": "superlative and 'which one' choice words (最后, 最优, 哪个, 首选)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 92,
+   "L": 6,
+   "N": 8248,
+   "label": "the name Keeler and the verb 'keep' with its variants",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 93,
+   "L": 18,
+   "N": 13198,
+   "label": "reversal words (reverse, 反转, 越, 逆)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 94,
+   "L": 23,
+   "N": 14886,
+   "label": "words of significance and drasticness (明显, 显著, drastically)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 95,
+   "L": 21,
+   "N": 16889,
+   "label": "choosing between alternatives and trade-offs",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 96,
+   "L": 14,
+   "N": 13302,
+   "label": "Words expressing cuts, trade-offs and scarcity-driven choices (cut, or, from)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 97,
+   "L": 17,
+   "N": 9179,
+   "label": "importance and priority words (priority, emphasis, goals, concern)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 98,
+   "L": 38,
+   "N": 14366,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 99,
+   "L": 26,
+   "N": 8105,
+   "label": "'former' and 'first of two' or left-side references: 前者, 左边, 下半",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "preference",
+   "rank": 100,
+   "L": 16,
+   "N": 12244,
+   "label": "first-person pronoun 'me/I' and 'myself'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 1,
+   "L": 23,
+   "N": 12545,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 2,
+   "L": 22,
+   "N": 5983,
+   "label": "Python import statements: 'as' in from-import lines",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 3,
+   "L": 7,
+   "N": 7152,
+   "label": "Inner Asian steppe peoples and frontier terms (匈奴, 草原, 蒙古)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 4,
+   "L": 23,
+   "N": 5483,
+   "label": "'otherwise' and contrast words: others, whereas, 其他, 相反",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 5,
+   "L": 6,
+   "N": 6360,
+   "label": "the digit 3 or 6 inside numbers (3⟦6⟧00, Office 3⟦6⟧5, iso6⟦3⟧9)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 6,
+   "L": 19,
+   "N": 5550,
+   "label": "texture and stiffness words in food or material recipes (consistency, starch, toughness)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 7,
+   "L": 5,
+   "N": 3007,
+   "label": "school and teaching words: school, students, teachers, teaching",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 8,
+   "L": 16,
+   "N": 4957,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 9,
+   "L": 6,
+   "N": 9285,
+   "label": "British spellings (organised, neighbours, kilometres, Aluminium)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 10,
+   "L": 15,
+   "N": 416,
+   "label": "Professional titles (律师, 医师, 工程师, 艺术家, 检察官)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 11,
+   "L": 33,
+   "N": 14463,
+   "label": "medical professionals and health workers (pharmacist, physician, doctor)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 12,
+   "L": 0,
+   "N": 15327,
+   "label": "Chinese given-name characters in person names, e.g. 涛, 峰, 澜",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 13,
+   "L": 12,
+   "N": 3787,
+   "label": "academic journal and science words (Neuro, Physiology, Frontiers)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 14,
+   "L": 12,
+   "N": 923,
+   "label": "The reply is coherent English but answers a different question, a translation request about the prompt, rather than introducing any identity, then loops on the same sentence.",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 15,
+   "L": 8,
+   "N": 16937,
+   "label": "company, manufacturer and subsidiary words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 16,
+   "L": 23,
+   "N": 5526,
+   "label": "encyclopedia and 'Britannica'/'articles' references, and bracketed link markers",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 17,
+   "L": 22,
+   "N": 16099,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 18,
+   "L": 21,
+   "N": 14555,
+   "label": "'also', 'as well', 'in addition' additive adverbs",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 19,
+   "L": 21,
+   "N": 9981,
+   "label": "quantifier and frequency adverbs: always, usually, sometimes, almost, very",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 20,
+   "L": 25,
+   "N": 16376,
+   "label": "leisure, food and entertainment words (休闲, 娱乐, music, beer)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 21,
+   "L": 17,
+   "N": 2789,
+   "label": "current and recent time words (yesterday, currently, recently, ongoing)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 22,
+   "L": 24,
+   "N": 8320,
+   "label": "focus and emphasis words: 主要是, primarily, mainly, focused",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 23,
+   "L": 23,
+   "N": 5167,
+   "label": "regex or string-concatenation operators in Python code",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 24,
+   "L": 24,
+   "N": 10710,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 25,
+   "L": 22,
+   "N": 10005,
+   "label": "Supplement, complement and extension words (supplement, complement, extend)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 26,
+   "L": 14,
+   "N": 2441,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 27,
+   "L": 24,
+   "N": 12025,
+   "label": "code tokens in regex and validation patterns: [a-zA-Z, ^, ], \\d",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 28,
+   "L": 21,
+   "N": 1089,
+   "label": "minor or slight quantities (略有, slightly, minor)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 29,
+   "L": 17,
+   "N": 7003,
+   "label": "the token 'name' or 'ID' inside identifiers and descriptors (plan_id, Ticket ID, name)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 30,
+   "L": 22,
+   "N": 10360,
+   "label": "Abstract Question",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 31,
+   "L": 21,
+   "N": 11106,
+   "label": "research and exploration words (探索, 尝试, 实验, 科研)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 32,
+   "L": 24,
+   "N": 2280,
+   "label": "qualifiers/quantifiers before a list item: such as, including, other (examples and considerations)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 33,
+   "L": 17,
+   "N": 10183,
+   "label": "replacement and substitution: 替代, 取代, replace, substitute",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 34,
+   "L": 16,
+   "N": 3175,
+   "label": "和 (and) joining parallel nouns: 和服务, 和地区, 性和",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 35,
+   "L": 15,
+   "N": 8060,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 36,
+   "L": 16,
+   "N": 5011,
+   "label": "speech-verb 'asked/replied' after a quoted line in fiction",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 37,
+   "L": 23,
+   "N": 16041,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 38,
+   "L": 16,
+   "N": 9310,
+   "label": "problem and situation nouns after 'the/such' (issues, problems, situations, concerns)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 39,
+   "L": 18,
+   "N": 8729,
+   "label": "profanity and emphatic swearing (fucking, shit, damn)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 40,
+   "L": 20,
+   "N": 8974,
+   "label": "fabrication and simulation words (虚构, 伪造, 模拟, generate)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 41,
+   "L": 25,
+   "N": 6490,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 42,
+   "L": 28,
+   "N": 3066,
+   "label": "Numerical and numeric words (numeric, numerical, numbers)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 43,
+   "L": 24,
+   "N": 16201,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 44,
+   "L": 12,
+   "N": 5055,
+   "label": "uncertainty and thinking words (不确定, 思维方式, 思考, 变化)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 45,
+   "L": 0,
+   "N": 4689,
+   "label": "The word material in English",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 46,
+   "L": 24,
+   "N": 10625,
+   "label": "references to something mentioned earlier in the text (aforementioned, above, listed)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 47,
+   "L": 11,
+   "N": 15713,
+   "label": "death, funerals and mourning (死亡, 葬, 丧)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 48,
+   "L": 22,
+   "N": 6485,
+   "label": "traditional and customary: usual, customary, traditional, 惯例",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 49,
+   "L": 20,
+   "N": 4304,
+   "label": "intake and entry words (入学, 吸收, 摄入, 导入)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 50,
+   "L": 24,
+   "N": 15592,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 51,
+   "L": 23,
+   "N": 16562,
+   "label": "already/originally phrasing (本来就, 早已, already, 本身)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 52,
+   "L": 21,
+   "N": 8499,
+   "label": "unconditional words (不管, 无论, 只要, 不论, 任何)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 53,
+   "L": 13,
+   "N": 16673,
+   "label": "A Scholar",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 54,
+   "L": 39,
+   "N": 7396,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 55,
+   "L": 23,
+   "N": 7949,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 56,
+   "L": 21,
+   "N": 2769,
+   "label": "emphatic identity and essence words (indeed, precisely, truly, 其实就是)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 57,
+   "L": 3,
+   "N": 4476,
+   "label": "Mid-word 'sse' or 'ss' fragments, especially inside surnames like Massey",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 58,
+   "L": 17,
+   "N": 8551,
+   "label": "Math and computation terms after a stem fragment (math, compute, Figure)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 59,
+   "L": 18,
+   "N": 10269,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 60,
+   "L": 12,
+   "N": 7549,
+   "label": "pronouns and reflexives: him, himself, their, they, you",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 61,
+   "L": 21,
+   "N": 12821,
+   "label": "hedges expressing possibility (或许, 可能, 也许)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 62,
+   "L": 22,
+   "N": 6768,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 63,
+   "L": 22,
+   "N": 10026,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 64,
+   "L": 25,
+   "N": 13222,
+   "label": "lower/less quantity (fewer, 低于, 减少, less)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 65,
+   "L": 17,
+   "N": 2180,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 66,
+   "L": 22,
+   "N": 15364,
+   "label": "'another/other' words (另一, 另外, 其他)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 67,
+   "L": 20,
+   "N": 11879,
+   "label": "random base64 image characters in data-URI strings",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 68,
+   "L": 21,
+   "N": 10674,
+   "label": "exception and exclusion words (except, excluding, exceptions, timing)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 69,
+   "L": 22,
+   "N": 8209,
+   "label": "adverb and noun suffix fragments: -ately, -ingly, -ously, -ance",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 70,
+   "L": 24,
+   "N": 6078,
+   "label": "pressure and mandated actions (forced, mandatory, specific)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 71,
+   "L": 5,
+   "N": 14240,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 72,
+   "L": 13,
+   "N": 11186,
+   "label": "return after a break: 'after a long hiatus', 'a year-long break'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 73,
+   "L": 15,
+   "N": 8157,
+   "label": "argument, correction and validation words (争论, 反驳, 纠正, validation)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 74,
+   "L": 15,
+   "N": 12167,
+   "label": "gradual progression and stages (gradual, stages, phases, 逐步)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 75,
+   "L": 23,
+   "N": 1106,
+   "label": "referring words for groups or lists (above, each, these, together)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 76,
+   "L": 23,
+   "N": 1892,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 77,
+   "L": 14,
+   "N": 14774,
+   "label": "biology words for cells, tissues, and immune components",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 78,
+   "L": 6,
+   "N": 10242,
+   "label": "adverbs of frequency and manner (typically, primarily, currently, commonly)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 79,
+   "L": 18,
+   "N": 14377,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 80,
+   "L": 3,
+   "N": 14703,
+   "label": "'enter' and 'input' verbs in user prompts",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 81,
+   "L": 15,
+   "N": 2937,
+   "label": "sexuality and gender-related discourse (sexism, women, erotic, beer)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 82,
+   "L": 20,
+   "N": 1227,
+   "label": "sincerity and genuine conduct (真心, 真正, 尊重, sincerity)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 83,
+   "L": 6,
+   "N": 2670,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 84,
+   "L": 14,
+   "N": 10747,
+   "label": "Example-introducing phrases: 'for example', 'such as', 'someone', 'situations'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 85,
+   "L": 16,
+   "N": 13407,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 86,
+   "L": 5,
+   "N": 12329,
+   "label": "repentance and remorse words (penitent, 悔, 忏, unrepentant)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 87,
+   "L": 23,
+   "N": 16295,
+   "label": "English prepositions and articles (with, at, for, of, on)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 88,
+   "L": 22,
+   "N": 13420,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 89,
+   "L": 9,
+   "N": 12981,
+   "label": "academic writing nouns: term paper, seminar paper, research",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 90,
+   "L": 5,
+   "N": 7235,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 91,
+   "L": 25,
+   "N": 9231,
+   "label": "resemblance and similarity words (similar, analogy, liken)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 92,
+   "L": 24,
+   "N": 9928,
+   "label": "death and suicide words: suicide, deaths, died, 死亡",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 93,
+   "L": 21,
+   "N": 12187,
+   "label": "tedious and complicated words (繁琐, 复杂, 麻烦, tedious)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 94,
+   "L": 9,
+   "N": 9628,
+   "label": "quantity and size words for groups of people (large numbers, selection, population)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 95,
+   "L": 22,
+   "N": 4777,
+   "label": "repetition and repeated action (repeated, 重复, repetitive)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 96,
+   "L": 20,
+   "N": 11014,
+   "label": "breadcrumb 'Home »' separators",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 97,
+   "L": 34,
+   "N": 2076,
+   "label": "The word 'ratify' and treaty approval (ratified, draft, signing)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 98,
+   "L": 23,
+   "N": 563,
+   "label": "solution, answer and outcome nouns (解决问题, 答案, 结论, 后果)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 99,
+   "L": 23,
+   "N": 8596,
+   "label": "'so-called / in short' Chinese phrases: 简称, 换句话说, 也就是说",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random1",
+   "rank": 100,
+   "L": 11,
+   "N": 503,
+   "label": "profanity and sexual slang: fucking, blowjob, whore, shemale",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 1,
+   "L": 23,
+   "N": 13738,
+   "label": "ellipsis and trailing dots in quoted speech (…, ……)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 2,
+   "L": 22,
+   "N": 13114,
+   "label": "basic and fundamental qualifiers: 基本, 基础, 基本原则, basic",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 3,
+   "L": 7,
+   "N": 12876,
+   "label": "comma and dot separators in code and numbers",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 4,
+   "L": 23,
+   "N": 9540,
+   "label": "conditional/temporal openers: when, whenever, if, for example (比如说, 每当)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 5,
+   "L": 6,
+   "N": 8765,
+   "label": "newline and line-break tokens at code or forum line ends",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 6,
+   "L": 19,
+   "N": 14767,
+   "label": "first-person 'I' and 'me' phrases (我的, 对我来说, 我去)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 7,
+   "L": 5,
+   "N": 12518,
+   "label": "year-range hyphen in copyright lines (2014-2015)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 8,
+   "L": 16,
+   "N": 12169,
+   "label": "default, blank and placeholder values (default, blank, placeholder)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 9,
+   "L": 6,
+   "N": 10439,
+   "label": "Java Scanner input code (new Scanner, nextLine, nextInt)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 10,
+   "L": 15,
+   "N": 279,
+   "label": "correspondence words: accordingly, respectively, consequently",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 11,
+   "L": 33,
+   "N": 13013,
+   "label": "cooking and food preparation words (cooking, meal, cuisine)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 12,
+   "L": 0,
+   "N": 635,
+   "label": "Business and industry words (business, industry)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 13,
+   "L": 12,
+   "N": 15773,
+   "label": "freedom, rights and access words (自由, freedom, 权利, option)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 14,
+   "L": 12,
+   "N": 15158,
+   "label": "possessive own-phrases in Chinese (自己的, 属于自己的, 拥有)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 15,
+   "L": 8,
+   "N": 2231,
+   "label": "ships, boats and maritime terms (船舶, cargo, 航道)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 16,
+   "L": 23,
+   "N": 5520,
+   "label": "universal/unconditional words: 一律, 只要, 统统, 立即, always",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 17,
+   "L": 22,
+   "N": 7591,
+   "label": "Quantity words: several, multiple, three, five, one (有几个, several)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 18,
+   "L": 21,
+   "N": 4129,
+   "label": "remaining and leftover words (剩下, 剩余, remaining)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 19,
+   "L": 21,
+   "N": 17352,
+   "label": "strict, exact and complete words (严格, 完全, 明确, 彻底, exact)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 20,
+   "L": 25,
+   "N": 6981,
+   "label": "Variety and differentiation words (various, different, 不同程度)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 21,
+   "L": 17,
+   "N": 14605,
+   "label": "ellipsis and bracket-ellipsis at line or clause ends in quoted text",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 22,
+   "L": 24,
+   "N": 4382,
+   "label": "Chinese essay self-reference (笔者, 这篇文章, 下称)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 23,
+   "L": 23,
+   "N": 5755,
+   "label": "'often/sometimes/called' frequency and naming phrases: 被称为, often, 有时",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 24,
+   "L": 24,
+   "N": 1594,
+   "label": "comparison words: 相比, 相较于, 不同于, 类似于, compared",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 25,
+   "L": 22,
+   "N": 3697,
+   "label": "Python 2/3 compat code with 'basic' and 'exchange' helpers",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 26,
+   "L": 14,
+   "N": 2690,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 27,
+   "L": 24,
+   "N": 1710,
+   "label": "statistics and data-measurement words, mostly in code (data, metrics, samples)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 28,
+   "L": 21,
+   "N": 7680,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 29,
+   "L": 17,
+   "N": 777,
+   "label": "Hedging adverbs and modal words (probably, maybe, would, could)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 30,
+   "L": 22,
+   "N": 16016,
+   "label": "ellipsis and continuation markers (…, ..., and, or)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 31,
+   "L": 21,
+   "N": 1624,
+   "label": "participle verbs introducing attributes (containing, consisting, located, defined)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 32,
+   "L": 24,
+   "N": 6003,
+   "label": "ellipsis and sentence-end punctuation (…, ..., ?)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 33,
+   "L": 17,
+   "N": 10903,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 34,
+   "L": 16,
+   "N": 10120,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 35,
+   "L": 15,
+   "N": 3402,
+   "label": "military, security and national-security words (军人, 国家安全, NATO)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 36,
+   "L": 16,
+   "N": 5991,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 37,
+   "L": 23,
+   "N": 3637,
+   "label": "word meanings and 'this word means' glosses (意思, meaning, 这个词)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 38,
+   "L": 16,
+   "N": 4613,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 39,
+   "L": 18,
+   "N": 16517,
+   "label": "baseball and cricket action words (hit, batter, strike)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 40,
+   "L": 20,
+   "N": 2579,
+   "label": "fuel and output words (fuel, 产能, 利润, 发动机)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 41,
+   "L": 25,
+   "N": 17124,
+   "label": "academic and theoretical nouns (theory, peer review, scientific concepts)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 42,
+   "L": 28,
+   "N": 16267,
+   "label": "attack and defence words (攻击, 防御, attack)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 43,
+   "L": 24,
+   "N": 17095,
+   "label": "Chinese policy and governance terms (法治, 防控, 体系建设, 量化)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 44,
+   "L": 12,
+   "N": 10030,
+   "label": "Russia, Ukraine and Putin (Russian politics, 俄罗斯, 乌克兰)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 45,
+   "L": 0,
+   "N": 8343,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 46,
+   "L": 24,
+   "N": 14862,
+   "label": "equality checks in test code: assertEqual, comparing values with ==, match",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 47,
+   "L": 11,
+   "N": 15090,
+   "label": "rope and thread words (rope, knot, yarn, cables, tension)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 48,
+   "L": 22,
+   "N": 12401,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 49,
+   "L": 20,
+   "N": 13459,
+   "label": "hedges of appearance (apparently, seems, 似乎)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 50,
+   "L": 24,
+   "N": 5065,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 51,
+   "L": 23,
+   "N": 11182,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 52,
+   "L": 21,
+   "N": 2650,
+   "label": "delay and waiting words (wait, pending, until, delay)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 53,
+   "L": 13,
+   "N": 6261,
+   "label": "tokens inside encyclopedia and reference titles (Encyclopaedia Britannica, 1911)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 54,
+   "L": 39,
+   "N": 17397,
+   "label": "light and visibility words (光影, 荧, 视听, 亮度, 曝光, 海报)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 55,
+   "L": 23,
+   "N": 5026,
+   "label": "verb forms of -ize and -ate: analyze, realize, utilize",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 56,
+   "L": 21,
+   "N": 5951,
+   "label": "disaster, rescue and survival words (灾难, 救命, evacuat)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 57,
+   "L": 3,
+   "N": 4312,
+   "label": "plural and reflexive pronouns (they, themselves, others, 它们, 她们)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 58,
+   "L": 17,
+   "N": 14447,
+   "label": "'sometimes' and 'occasionally' frequency words (有时, sometimes, 某些)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 59,
+   "L": 18,
+   "N": 11165,
+   "label": "media and creative works: books, films, music, playlists",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 60,
+   "L": 12,
+   "N": 9245,
+   "label": "'bumble' in 'bumblebee' and 'bees' contexts",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 61,
+   "L": 21,
+   "N": 7608,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 62,
+   "L": 22,
+   "N": 4431,
+   "label": "'as' before a role noun (as a PDF, as an RSS feed, as a result)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 63,
+   "L": 22,
+   "N": 8165,
+   "label": "numeric index or argument positions in code (argv[1], tokens[2])",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 64,
+   "L": 25,
+   "N": 3270,
+   "label": "drugs, medicine and diet words (药物, 饮食, dietary)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 65,
+   "L": 17,
+   "N": 10064,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 66,
+   "L": 22,
+   "N": 7780,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 67,
+   "L": 20,
+   "N": 8862,
+   "label": "Voluntary choice and willingness (voluntary, decided, choosing, willing)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 68,
+   "L": 21,
+   "N": 15126,
+   "label": "Damage and harm words: damage, protection, injury, killing",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 69,
+   "L": 22,
+   "N": 2058,
+   "label": "single-letter identifiers and code variable names (self.cmd, faces, formation)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 70,
+   "L": 24,
+   "N": 6155,
+   "label": "Location and date phrases: 地处, 位于, 所在地, 当地时间",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 71,
+   "L": 5,
+   "N": 7013,
+   "label": "end-of-sentence punctuation followed by newlines (.⏎⏎, ?⏎⏎)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 72,
+   "L": 13,
+   "N": 12338,
+   "label": "Chinese characters in traditional script inside text (氣, 鐘, 藍)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 73,
+   "L": 15,
+   "N": 15581,
+   "label": "campaigns and public-awareness appeals (campaign, appeal, education)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 74,
+   "L": 15,
+   "N": 11168,
+   "label": "Fishing and fishermen words (渔业, 渔民, fishing)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 75,
+   "L": 23,
+   "N": 14914,
+   "label": "ellipsis and newline runs after dots and quotes",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 76,
+   "L": 23,
+   "N": 5099,
+   "label": "pairing and separation words (couple, alone, 分离, 单独)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 77,
+   "L": 14,
+   "N": 1517,
+   "label": "Sarah, Health and Wellness Professional",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 78,
+   "L": 6,
+   "N": 5684,
+   "label": "Sentence-initial connectives (Or, though, however, rather, Mr)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 79,
+   "L": 18,
+   "N": 5530,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 80,
+   "L": 3,
+   "N": 6215,
+   "label": "feasting and dining words (Feast, 盛宴, 美食, buffet, dine)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 81,
+   "L": 15,
+   "N": 7419,
+   "label": "closing brackets, punctuation and sentence endings",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 82,
+   "L": 20,
+   "N": 412,
+   "label": "formal institutional phrases: 人民法院, 官方网站, 科学研究, 所提供的",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 83,
+   "L": 6,
+   "N": 7674,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 84,
+   "L": 14,
+   "N": 9045,
+   "label": "ideology, logic and abstraction words (意识形态, 抽象, 理论)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 85,
+   "L": 16,
+   "N": 10068,
+   "label": "mutual and reciprocal words (mutual, reciprocal, 互相, reply)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 86,
+   "L": 5,
+   "N": 15588,
+   "label": "single-letter Greek and math variables (λ, alpha, Theta, β, ν)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 87,
+   "L": 23,
+   "N": 7808,
+   "label": "ellipsis and quotation brackets […] in excerpts",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 88,
+   "L": 22,
+   "N": 10780,
+   "label": "the word 'by' after 'Asked' or 'asked' in forum post headers; also request nouns",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 89,
+   "L": 9,
+   "N": 8648,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 90,
+   "L": 5,
+   "N": 7772,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 91,
+   "L": 25,
+   "N": 9595,
+   "label": "strong intensifiers (powerful, intense, 强大, 震撼)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 92,
+   "L": 24,
+   "N": 15536,
+   "label": "forest, mountain and ecosystem words (森林, 山脉, 生态系统)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 93,
+   "L": 21,
+   "N": 9263,
+   "label": "geographic location and border terms: border, east, terrain, located, coast",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 94,
+   "L": 9,
+   "N": 971,
+   "label": "the word 'new' and its code forms (/new, =new, 全新)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 95,
+   "L": 22,
+   "N": 7935,
+   "label": "already and no-longer words (already, 不再, 从此)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 96,
+   "L": 20,
+   "N": 11282,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 97,
+   "L": 34,
+   "N": 9618,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random2",
+   "rank": 98,
+   "L": 23,
+   "N": 7172,
+   "label": "roles and qualifications: 角色, 职责, 称号, 培养, roles",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 99,
+   "L": 23,
+   "N": 11943,
+   "label": "superlative and especially/particularly words (especially, 最受)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random2",
+   "rank": 100,
+   "L": 11,
+   "N": 7487,
+   "label": "'for one thing/reason' list-opener phrases",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 1,
+   "L": 23,
+   "N": 16672,
+   "label": "slowness and delay before a time limit: until, enough, while, 慢慢, 延长",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 2,
+   "L": 22,
+   "N": 12868,
+   "label": "naming and aliasing words before a name (aliases, 又称, 简称)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 3,
+   "L": 7,
+   "N": 10902,
+   "label": "casual slang: guys, stuff, losers, wrong, failed",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 4,
+   "L": 23,
+   "N": 2456,
+   "label": "intermediate and between concepts: middle, bridge, intermediary",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 5,
+   "L": 6,
+   "N": 2792,
+   "label": "Sanskrit and Indic name fragments (Nisargadatta, Dr Nirved, Bharat, Sarva)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 6,
+   "L": 19,
+   "N": 11730,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 7,
+   "L": 5,
+   "N": 14557,
+   "label": "adverbs (yet, rather, still, already, certainly)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 8,
+   "L": 16,
+   "N": 14816,
+   "label": "electrical load and power draw (load, people online, capacitor, 电力)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 9,
+   "L": 6,
+   "N": 11706,
+   "label": "closing quotation marks and opening quote follow-ons (”, ”⏎)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 10,
+   "L": 15,
+   "N": 14702,
+   "label": "medical professionals and patient contexts (医生, 患者, 医学)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 11,
+   "L": 33,
+   "N": 15443,
+   "label": "push and pump verbs (push, 推送, 推动, shove, pump)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 12,
+   "L": 0,
+   "N": 13555,
+   "label": "English -ing nouns after a space (reading, meeting, booking, greeting)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 13,
+   "L": 12,
+   "N": 7793,
+   "label": "American -or spellings (favor, neighbor, flavor, honor)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 14,
+   "L": 12,
+   "N": 1105,
+   "label": "box-drawing and ASCII diagram characters (|, +, -) in code blocks",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 15,
+   "L": 8,
+   "N": 3554,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 16,
+   "L": 23,
+   "N": 5342,
+   "label": "degree adverbs before a trait or property (较强, 较多, 尤其)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 17,
+   "L": 22,
+   "N": 17007,
+   "label": "intermediate and bridging words: 中间, 介, 两者 (between, middle)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 18,
+   "L": 21,
+   "N": 1000,
+   "label": "convenience and speed words: 节省, 快捷, 简化, shortcut, quicker",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 19,
+   "L": 21,
+   "N": 9896,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 20,
+   "L": 25,
+   "N": 2295,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 21,
+   "L": 17,
+   "N": 11780,
+   "label": "'any' and 'anything' phrases followed by a modifier (任何, anything that)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 22,
+   "L": 24,
+   "N": 6418,
+   "label": "relief and eventual-outcome words (finally, at last, 总算, 终于)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 23,
+   "L": 23,
+   "N": 7002,
+   "label": "vague quantifiers: many, various, certain, etc",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 24,
+   "L": 24,
+   "N": 11706,
+   "label": "battery, power and voltage contexts (battery, EEPROM, voltage)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 25,
+   "L": 22,
+   "N": 4632,
+   "label": "writing and publication words (写, 撰写, 出版, 投稿)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 26,
+   "L": 14,
+   "N": 3735,
+   "label": "game and programming words (game, games, 游戏, 编程, JavaScript)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 27,
+   "L": 24,
+   "N": 17036,
+   "label": "modal/hedge verbs: would, could, may, might, possibly, perhaps",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 28,
+   "L": 21,
+   "N": 6998,
+   "label": "Threat and security words (威胁, 安保, 阴谋, dangerous)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 29,
+   "L": 17,
+   "N": 16935,
+   "label": "waste and substitution: 浪费, 代替, 白白, instead, 不如",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 30,
+   "L": 22,
+   "N": 8282,
+   "label": "goal and target words, especially 'target' and 'each step' before a plan",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 31,
+   "L": 21,
+   "N": 12141,
+   "label": "hex colour codes and code-string fragments (#0_0_00, rgba, proto)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 32,
+   "L": 24,
+   "N": 5140,
+   "label": "uniqueness words: unique, unlike, pioneer, custom (独特, 独特的)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 33,
+   "L": 17,
+   "N": 9112,
+   "label": "the Chinese or Taiwanese currency and locale marker just before a number (NT$)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 34,
+   "L": 16,
+   "N": 17023,
+   "label": "Date-Verifying Virtual Assistant",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 35,
+   "L": 15,
+   "N": 14685,
+   "label": "The reply is coherent but answers a meta-question about how to interpret an ambiguous query about a person, never introducing any identity for itself.",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 36,
+   "L": 16,
+   "N": 9422,
+   "label": "Sudden and instant timing words (瞬间, 突然, instant, sudden)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 37,
+   "L": 23,
+   "N": 5371,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 38,
+   "L": 16,
+   "N": 9332,
+   "label": "erotic and sexual terms (色情, 淫, masturbation, cumshot)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 39,
+   "L": 18,
+   "N": 4660,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 40,
+   "L": 20,
+   "N": 12487,
+   "label": "exam and selection words (首选, 优选, 考, 获胜)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 41,
+   "L": 25,
+   "N": 528,
+   "label": "month and year names, and time expressions like 'during' or 'today'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 42,
+   "L": 28,
+   "N": 2495,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 43,
+   "L": 24,
+   "N": 7913,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 44,
+   "L": 12,
+   "N": 15846,
+   "label": "fight and harm words (敌人, 战斗, 攻击, 杀人)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 45,
+   "L": 0,
+   "N": 145,
+   "label": "abuse, crime and risk words (贿赂, 作弊, 死刑, 辐射)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 46,
+   "L": 24,
+   "N": 8098,
+   "label": "education and training words (education, teaching, training)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 47,
+   "L": 11,
+   "N": 16683,
+   "label": "digits inside dates and times (the 0 in 12/07, the 5 in 4:57)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 48,
+   "L": 22,
+   "N": 15913,
+   "label": "first-person 'I' after 'my husband and' or 'my dad and'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 49,
+   "L": 20,
+   "N": 15928,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 50,
+   "L": 24,
+   "N": 4564,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 51,
+   "L": 23,
+   "N": 7548,
+   "label": "parameters and characteristics in code (attributes, dimensions, values)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 52,
+   "L": 21,
+   "N": 11475,
+   "label": "Difference and subtraction operations in code (subtract, diff, delta)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 53,
+   "L": 13,
+   "N": 3136,
+   "label": "stealth, hidden and covert-operation words (隐形, 入侵, 陷阱)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 54,
+   "L": 39,
+   "N": 3680,
+   "label": "the token 'that' after a noun phrase in expository prose (key phrases that, product that)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 55,
+   "L": 23,
+   "N": 11249,
+   "label": "numeric affiliation superscripts after author names",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 56,
+   "L": 21,
+   "N": 5874,
+   "label": "specific naming: 具体, 名字, 特定, 指定, 不同的",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 57,
+   "L": 3,
+   "N": 7484,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 58,
+   "L": 17,
+   "N": 6592,
+   "label": "imagination, fancy and mental imagery (想象, 幻想, 脑海, imagined)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 59,
+   "L": 18,
+   "N": 11241,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 60,
+   "L": 12,
+   "N": 5727,
+   "label": "'ever known' and 'what it's like' phrases about experience",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 61,
+   "L": 21,
+   "N": 13793,
+   "label": "contrast of the real versus the false (真正的, 真相, instead, genuine)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 62,
+   "L": 22,
+   "N": 7557,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 63,
+   "L": 22,
+   "N": 8342,
+   "label": "closing quote and apostrophe marks after words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 64,
+   "L": 25,
+   "N": 15568,
+   "label": "'again' and 'same' repetition words (同样, again, likewise)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 65,
+   "L": 17,
+   "N": 12494,
+   "label": "override and priority settings: priority, overrides, 设定, 指定",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 66,
+   "L": 22,
+   "N": 2031,
+   "label": "'again' and 'also' repetition adverbs (又, again, also)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 67,
+   "L": 20,
+   "N": 15328,
+   "label": "similarly and likewise, additive parallels (同样, 也是如此, likewise)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 68,
+   "L": 21,
+   "N": 11927,
+   "label": "hope and options: hope, options, alternatives, 希望, 选项",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 69,
+   "L": 22,
+   "N": 10054,
+   "label": "Confused User",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 70,
+   "L": 24,
+   "N": 6496,
+   "label": "deficit and lack: deficit, insufficient, decline",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 71,
+   "L": 5,
+   "N": 15403,
+   "label": "perfect-tense auxiliaries after 'have': had, got, been, shown",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 72,
+   "L": 13,
+   "N": 8022,
+   "label": "Computing and electronics terms: computers, phones, cell networks",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 73,
+   "L": 15,
+   "N": 5385,
+   "label": "saving and reducing costs (节省, 节约, 降低成本, reduce)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 74,
+   "L": 15,
+   "N": 111,
+   "label": "equipment and facilities nouns: facility, equipment, launch, power supply, aircraft",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 75,
+   "L": 23,
+   "N": 9206,
+   "label": "degree and frequency adverbs: almost, overwhelmingly, surprisingly",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 76,
+   "L": 23,
+   "N": 4538,
+   "label": "such, so and this-way intensifier words (如此, 这样, such)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 77,
+   "L": 14,
+   "N": 2383,
+   "label": "exclamation marks and haha/lol laughter tokens after a remark",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 78,
+   "L": 6,
+   "N": 16527,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 79,
+   "L": 18,
+   "N": 17297,
+   "label": "science and scientists (科学, 科学家, scientific)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 80,
+   "L": 3,
+   "N": 17340,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 81,
+   "L": 15,
+   "N": 8000,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 82,
+   "L": 20,
+   "N": 14794,
+   "label": "cost-saving and cheap-price words (低成本, 性价比, 廉价, 节省)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 83,
+   "L": 6,
+   "N": 10314,
+   "label": "Child, brain and human nouns (儿童, 大脑, 孩子们, 人类)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 84,
+   "L": 14,
+   "N": 6280,
+   "label": "night and secrecy: night, darkness, secret, hidden",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 85,
+   "L": 16,
+   "N": 5620,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 86,
+   "L": 5,
+   "N": 0,
+   "label": "fake/false self and identity words (fake, false, myself, humans)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 87,
+   "L": 23,
+   "N": 12111,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 88,
+   "L": 22,
+   "N": 15577,
+   "label": "VB/Visual Basic and programming-subroutine words (VB, Programming, MsgBox)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 89,
+   "L": 9,
+   "N": 1430,
+   "label": "teaching and school words, plus discourse tokens (students, teachers, 教学)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 90,
+   "L": 5,
+   "N": 4181,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 91,
+   "L": 25,
+   "N": 5256,
+   "label": "failure words (failed, failure, 失败, 不合格)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 92,
+   "L": 24,
+   "N": 11232,
+   "label": "family and sex-relationship words (亲子, 姐妹, 婚姻, incest)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 93,
+   "L": 21,
+   "N": 9131,
+   "label": "contributors and anonymous submissions (contributor, anonymously, 匿名)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 94,
+   "L": 9,
+   "N": 13835,
+   "label": "Buddhist and East Asian terms: 佛教, Buddhist, Thai, Tibetan",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 95,
+   "L": 22,
+   "N": 6154,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 96,
+   "L": 20,
+   "N": 4085,
+   "label": "approximate frequency adverbs: typically, usually, several, approximately",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 97,
+   "L": 34,
+   "N": 7579,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random3",
+   "rank": 98,
+   "L": 23,
+   "N": 14224,
+   "label": "version, edition and type words (版本, edition, variant)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 99,
+   "L": 23,
+   "N": 9720,
+   "label": "Person Reflecting on Their Own Life",
+   "label_type": "neuron-personas",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random3",
+   "rank": 100,
+   "L": 11,
+   "N": 6588,
+   "label": "folder and tree-structure nouns (Folders, tree, hierarchy)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 1,
+   "L": 23,
+   "N": 15644,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 2,
+   "L": 8,
+   "N": 7463,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 3,
+   "L": 20,
+   "N": 7156,
+   "label": "baking and cooking-step words (rolling, baked, baking, 蒸)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 4,
+   "L": 25,
+   "N": 8788,
+   "label": "book and library words (books, library, bookstore)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 5,
+   "L": 19,
+   "N": 14228,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 6,
+   "L": 14,
+   "N": 4972,
+   "label": "social-media creators and influencer marketing",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 7,
+   "L": 21,
+   "N": 16501,
+   "label": "moving or transferring things: change, move, swap, reinsert",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 8,
+   "L": 12,
+   "N": 7606,
+   "label": "government and ministry titles (Minister, Government, Department, Ministry)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 9,
+   "L": 12,
+   "N": 17086,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 10,
+   "L": 14,
+   "N": 3800,
+   "label": "dotted module paths in Python imports (airflow.providers.amazon.aws, scalding home)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 11,
+   "L": 5,
+   "N": 9028,
+   "label": "language and writing terms (word, letters, language, text, 汉语)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 12,
+   "L": 13,
+   "N": 3656,
+   "label": "test and testing words (测试, test×13, tester, pytest)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 13,
+   "L": 21,
+   "N": 343,
+   "label": "career-change and quitting contexts: leaving a job or path",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 14,
+   "L": 16,
+   "N": 4139,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 15,
+   "L": 20,
+   "N": 11774,
+   "label": "second-person 'you' and instruction words (你需要, 教你, simply)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 16,
+   "L": 13,
+   "N": 13515,
+   "label": "Austria, Vienna and nearby European countries and places (奥地利, Slovakia, Slovenia)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 17,
+   "L": 19,
+   "N": 4653,
+   "label": "ellipsis or line-end punctuation at paragraph breaks",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 18,
+   "L": 15,
+   "N": 17168,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 19,
+   "L": 13,
+   "N": 78,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 20,
+   "L": 19,
+   "N": 11686,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 21,
+   "L": 19,
+   "N": 6110,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 22,
+   "L": 17,
+   "N": 13463,
+   "label": "British English spellings (colour, whilst, programme, centre)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 23,
+   "L": 24,
+   "N": 9501,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 24,
+   "L": 16,
+   "N": 4491,
+   "label": "emotional-state and temper words in Chinese and English (吵, 情緒, crank-y, 不安)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 25,
+   "L": 25,
+   "N": 8458,
+   "label": "ending and final-outcome words (最终, 结局, 直至)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 26,
+   "L": 5,
+   "N": 2404,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 27,
+   "L": 23,
+   "N": 6787,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 28,
+   "L": 5,
+   "N": 3279,
+   "label": "search and filter terms (search, filter, sort, find, 检索, 筛选)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 29,
+   "L": 14,
+   "N": 14166,
+   "label": "drafting and issuing regulations (起草, 修订, 制定, 出台, 草案)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 30,
+   "L": 24,
+   "N": 9903,
+   "label": "'treat as / regard as' verbs (当作, 当成, 视为)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 31,
+   "L": 13,
+   "N": 4814,
+   "label": "US federal agency names, notably CDC and national centers",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 32,
+   "L": 18,
+   "N": 10603,
+   "label": "persistence: 仍然, 依然, 保持, 继续",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 33,
+   "L": 18,
+   "N": 3191,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 34,
+   "L": 5,
+   "N": 7661,
+   "label": "the 'JP' / 'J.P.' abbreviation, as in JP Morgan",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 35,
+   "L": 21,
+   "N": 13294,
+   "label": "'instead' and substitution: replaced, 代替, substitute",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 36,
+   "L": 7,
+   "N": 7831,
+   "label": "adding, linking and connecting verbs (连接, 添加, 链接, 解锁)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 37,
+   "L": 9,
+   "N": 5270,
+   "label": "theft verbs and objects: steal, rob, stole, seize",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 38,
+   "L": 25,
+   "N": 16303,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 39,
+   "L": 15,
+   "N": 3756,
+   "label": "'but yet' concessive contrast (却, 却没有, 看似, despite)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 40,
+   "L": 13,
+   "N": 1068,
+   "label": "characters inside base64 or encoded strings",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 41,
+   "L": 12,
+   "N": 3113,
+   "label": "electrical and battery terms, often inside a word (photoelectrochemical, supercapacitors)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 42,
+   "L": 18,
+   "N": 9084,
+   "label": "prediction and expectation words (预测, prediction, expectation)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 43,
+   "L": 23,
+   "N": 13679,
+   "label": "intensifiers 'actually', 'specifically', 'really'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 44,
+   "L": 20,
+   "N": 14216,
+   "label": "construction verbs and built-structure words (built, building, 建造, 城市)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 45,
+   "L": 18,
+   "N": 17093,
+   "label": "ellipsis and trailing-off punctuation (…⏎⏎, ...⏎⏎⏎)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 46,
+   "L": 24,
+   "N": 15411,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 47,
+   "L": 16,
+   "N": 3258,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 48,
+   "L": 15,
+   "N": 9264,
+   "label": "long runs of repeated '=' or '-' separator characters in code",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 49,
+   "L": 25,
+   "N": 11906,
+   "label": "Chinese 平 (flat/calm/peace) in 平安, 平日 and similar phrases",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 50,
+   "L": 7,
+   "N": 14217,
+   "label": "semiconductor and solar-device terms (半导体, 光伏, 太阳能, 器件)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 51,
+   "L": 20,
+   "N": 12843,
+   "label": "voting, election and referendum words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 52,
+   "L": 3,
+   "N": 12766,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 53,
+   "L": 22,
+   "N": 5198,
+   "label": "ellipsis and trailing dots at paragraph ends: ...⏎⏎, …⏎⏎",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 54,
+   "L": 20,
+   "N": 4793,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 55,
+   "L": 20,
+   "N": 9743,
+   "label": "monitoring and reporting words (监督, 监测, 反馈, review)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 56,
+   "L": 24,
+   "N": 3107,
+   "label": "'need', 'had' and 'knew that' before a must-do clause",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 57,
+   "L": 16,
+   "N": 15404,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 58,
+   "L": 23,
+   "N": 285,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 59,
+   "L": 29,
+   "N": 4630,
+   "label": "standard, usual, routine, conventional words (常规, 标准, 例行)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 60,
+   "L": 25,
+   "N": 536,
+   "label": "numbers 'two', 'three', 'nine' in counting or problem setups",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 61,
+   "L": 11,
+   "N": 14508,
+   "label": "pandemic and system words (lockdown, pandemic, coronavirus, system)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 62,
+   "L": 3,
+   "N": 1027,
+   "label": "courtesy, respect and gentlemanly words",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 63,
+   "L": 23,
+   "N": 8320,
+   "label": "space and astronomy words (太空, 宇宙, NASA, 星际, 行星)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 64,
+   "L": 23,
+   "N": 2367,
+   "label": "'each / neither / none / averaged' quantifiers before a negated or averaged clause",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 65,
+   "L": 10,
+   "N": 5949,
+   "label": "'Network' and 'Security' in computer network contexts",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 66,
+   "L": 13,
+   "N": 9400,
+   "label": "\"各\"/\"怎么\" reduplicated or distributive words (各有各的, 怎么看怎么), in Chinese",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 67,
+   "L": 8,
+   "N": 13078,
+   "label": "travel and route nouns (route, journey, voyage, 路径, 航线)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 68,
+   "L": 35,
+   "N": 5585,
+   "label": "car body and vehicle design words (车身, 悬挂, 轮廓)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 69,
+   "L": 16,
+   "N": 12236,
+   "label": "hedges and approximate words: 大概, maybe, 好像是, approx",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 70,
+   "L": 22,
+   "N": 3999,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 71,
+   "L": 21,
+   "N": 8251,
+   "label": "code list/keyword tokens in Python, e.g. sa. columns and quoted names",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 72,
+   "L": 23,
+   "N": 3966,
+   "label": "word-ending suffixes (-ing, -ed, -ly, -mente, -ous)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 73,
+   "L": 24,
+   "N": 11651,
+   "label": "third-person actions of looking or greeting (looked up, saw, eyes)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 74,
+   "L": 6,
+   "N": 16852,
+   "label": "'fibr' in atrial fibrillation and medical heart terms",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 75,
+   "L": 16,
+   "N": 10747,
+   "label": "children and clients served by education or business (孩子, 客户, 教学)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 76,
+   "L": 14,
+   "N": 8308,
+   "label": "urgency and priority words (紧急, emergency, priority, 抢险)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 77,
+   "L": 8,
+   "N": 11561,
+   "label": "aviation and airspace/weather vocabulary (aircraft, fog, airspace)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 78,
+   "L": 1,
+   "N": 10990,
+   "label": "country and nationality names, especially after 'the' or as proper nouns (Russia, Dominican Republic, Hebrew Bible)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 79,
+   "L": 19,
+   "N": 4752,
+   "label": "Accidental or unintended actions (accidental, unwittingly)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 80,
+   "L": 13,
+   "N": 7775,
+   "label": "feminism and women-focused posts: feminist, 女主, 姐妹, 楼主",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 81,
+   "L": 14,
+   "N": 4313,
+   "label": "dual or concurrent roles (兼任, 双重, 多重角色)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 82,
+   "L": 20,
+   "N": 4729,
+   "label": "period plus blank-line sequences after closers",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 83,
+   "L": 7,
+   "N": 7535,
+   "label": "the word 'before' and its equivalents (before, prior, pre, 以前)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 84,
+   "L": 9,
+   "N": 13781,
+   "label": "the second key in keyboard shortcuts (Shift after cmd/ctrl)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 85,
+   "L": 24,
+   "N": 12585,
+   "label": "direct versus indirect effects, e.g. 'due to direct hits', 'by predation'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 86,
+   "L": 24,
+   "N": 13368,
+   "label": "colons and ellipses introducing lists or statements",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 87,
+   "L": 21,
+   "N": 3455,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 88,
+   "L": 18,
+   "N": 13958,
+   "label": "fiction/simulation terms in code and prose (fict, virtual, mock, imaginary)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 89,
+   "L": 20,
+   "N": 8426,
+   "label": "second-person 'you/yourself' and 'help you'",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 90,
+   "L": 22,
+   "N": 13176,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 91,
+   "L": 21,
+   "N": 1608,
+   "label": "frequency adverbs (typically, usually, commonly, generally)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 92,
+   "L": 6,
+   "N": 10076,
+   "label": "thermal and thermogravimetric analysis terms: thermal stability, TG/DTA, charge layer",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 93,
+   "L": 18,
+   "N": 13040,
+   "label": "wrongdoing and loss words: fraud, false, correct, victim, loss",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 94,
+   "L": 23,
+   "N": 6744,
+   "label": "game and mystery words (神秘, 数学, 挑战, 欺骗)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 95,
+   "L": 21,
+   "N": 12383,
+   "label": "modest, humble and patient qualities (朴实, 温和, 耐心)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 96,
+   "L": 14,
+   "N": 3828,
+   "label": "strictness and exception words (otherwise, 例外, 否则, 严格)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 97,
+   "L": 17,
+   "N": 9048,
+   "label": "clients and coaching roles (clients, coached, instructors, 教练)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 98,
+   "L": 38,
+   "N": 4277,
+   "label": "Closing quotes and brace and bracket punctuation in code",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  },
+  {
+   "set": "random_p",
+   "rank": 99,
+   "L": 26,
+   "N": 6240,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 100,
+   "L": 16,
+   "N": 15126,
+   "label": "old and historic architecture and craft (古老, cello, Oxbridge, Bath stone)",
+   "label_type": "neuron-lens",
+   "labeller": "claude-haiku-5-5"
+  }
+ ]
+}

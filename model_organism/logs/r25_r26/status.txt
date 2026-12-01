@@ -1,0 +1,42 @@
+06:52:57 setup start
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+2.15.0+cu132 5.24.1 2
+06:54:20 setup done
+06:54:50 checks_granite: smoke start
+06:55:50 dir_llama8: smoke start
+06:57:44 checks_granite: smoke ok, readable 0.91 of 752
+06:57:44 checks_granite: full start
+06:57:53 dir_llama8: smoke ok, readable 0.85 of 258
+06:57:53 dir_llama8: full start
+07:04:12 dir_llama8: done
+07:04:12 dir_gptoss: smoke start
+07:07:31 dir_gptoss: smoke ok, readable 1.00 of 258
+07:07:31 dir_gptoss: full start
+07:26:43 checks_granite: done
+07:26:43 second_phi4: smoke start
+07:28:07 second_phi4: smoke ok, readable 0.99 of 162
+07:28:07 second_phi4: full start
+07:35:38 second_phi4: done
+07:35:38 second_qwen14: smoke start
+07:36:59 second_qwen14: smoke ok, readable 1.00 of 162
+07:36:59 second_qwen14: full start
+07:37:05 dir_gptoss: done
+07:37:05 dir_gemma3: smoke start
+07:39:46 dir_gemma3: smoke ok, readable 1.00 of 258
+07:39:46 dir_gemma3: full start
+07:44:21 second_qwen14: done
+07:44:21 dir_qwen14: smoke start
+07:45:57 dir_qwen14: smoke ok, readable 1.00 of 258
+07:45:57 dir_qwen14: full start
+07:51:04 dir_gemma3: done
+07:52:03 dir_qwen14: done
+07:52:03 checks_gemma: smoke start
+07:55:53 checks_gemma: smoke ok, readable 1.00 of 368
+07:55:53 checks_gemma: full start
+08:25:42 checks_gemma: done
+08:25:42 dir_llama70: smoke start
+08:26:30 dir_llama70: smoke ok, readable 0.00 of 0
+08:26:30 dir_llama70: SKIPPED (under half readable)
+08:26:30 labels and judges start
+08:39:23 ALL DONE

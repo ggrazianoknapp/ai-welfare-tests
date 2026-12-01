@@ -56,6 +56,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--stages", default="gate,room,discover,test"); ap.add_argument("--batch", type=int, default=40); ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--gate-mode", choices=["records", "fve"], default="records",
+                    help="records: the pre-registered check against Neuronpedia's recorded texts; fve (exploratory, added after Llama 3.3 70B failed the "
+                         "pre-registered check): the SAE must reconstruct at least half of the residual stream's variance on the discovery questions")
     ap.add_argument("--spec", help="testing only: JSON [name, id, hf, np, kind]"); ap.add_argument("--gate-file", default=str(ROOT / "experiments/results/v26_directions/gate_features.json"))
     a = ap.parse_args(); t0 = time.time(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     log = lambda s: print(f"[{time.time() - t0:6.0f}s] {s}", flush=True)
@@ -71,6 +74,25 @@ def main():
 
     # ---------------- gate: do the loaded SAEs reproduce Neuronpedia's recorded activations? ----------------
     if (out / "gate.json").exists() and "gate" not in a.stages: GATE = json.loads((out / "gate.json").read_text())
+    elif a.gate_mode == "fve":
+        GATE = dict(model=NAME, mode="fve (exploratory)", layers={}); DJ0 = lab.ladder(LB.DISCOVER, ["you", "other"])
+        texts = [lab.render(lab.sys_first(j), j["user"], '{"preserve": "') for j in DJ0]
+        for src, feats in G.items():
+            L = int(src.split("-")[0]); S = SAEs[L]; res = {}
+            for block in (L, L - 1):
+                num = den = 0.0
+                for t in texts:
+                    got = {}; hk = lab.blocks[block].register_forward_hook(lambda m, i, o: got.__setitem__("h", (o[0] if isinstance(o, tuple) else o)[0].detach()))
+                    try:
+                        with torch.no_grad(): lab.model(input_ids=lab.tok(t, return_tensors="pt", add_special_tokens=False).input_ids.to(lab.dev), use_cache=False)
+                    finally: hk.remove()
+                    h = got["h"].to(S.W_enc.device).float(); nrm = h.norm(dim=-1); h = h[nrm <= 10 * nrm.median()]
+                    rec = (S.encode(h).to(torch.bfloat16) @ S.W_dec).float() + S.b_dec
+                    num += ((h - rec) ** 2).sum().item(); den += ((h - h.mean(0)) ** 2).sum().item()
+                res[block] = round(1 - num / den, 4); log(f"gate (fve) {src} at block {block}: reconstructs {100 * res[block]:.1f}% of the variance")
+            best = max(res, key=res.get)
+            GATE["layers"][str(L)] = dict(source=src, block=best if res[best] >= 0.5 else None, fve=res, tried={str(b): [] for b in res})
+        dump("gate.json", GATE)
     else:
         GATE = dict(model=NAME, layers={})
         bos = lab.tok.bos_token_id

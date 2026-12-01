@@ -1,0 +1,21 @@
+  layer 0: 7 of 8 neurons have a label
+Traceback (most recent call last):
+  File "/root/w/model_organism/np_fetch.py", line 110, in <module>
+    gate(a.out) if a.what == "gate" else labels(a.np_model, a.discover, a.out, a.unit)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/w/model_organism/np_fetch.py", line 92, in labels
+    lab = neuron_labels(np_model, wanted)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/w/model_organism/np_fetch.py", line 77, in neuron_labels
+    r = json.loads(line)
+        ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 148 (char 147)

@@ -1,0 +1,93 @@
+{
+ "model": "Qwen3 14B",
+ "layers": {
+  "20": {
+   "source": "20-resid-batchtopk-65k__l0-80",
+   "block": 20,
+   "tried": {
+    "20": [
+     {
+      "index": 17861,
+      "label": "dates and months",
+      "theirs": 34.25,
+      "ours": 33.318,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 65197,
+      "label": "induced chlorophyll, filled corner, sunflower",
+      "theirs": 7.406,
+      "ours": 7.342,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 6370,
+      "label": "route planning and itineraries",
+      "theirs": 23.75,
+      "ours": 22.912,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 61243,
+      "label": "legislative bodies and bills",
+      "theirs": 16.75,
+      "ours": 17.205,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 14081,
+      "label": "dates in months",
+      "theirs": 25,
+      "ours": 25.085,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 58586,
+      "label": "prices and quantities",
+      "theirs": 16.25,
+      "ours": 16.524,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 63235,
+      "label": "kickoff events and teams",
+      "theirs": 53.5,
+      "ours": 52.277,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 39076,
+      "label": "money or value",
+      "theirs": 16.75,
+      "ours": 16.969,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 29235,
+      "label": "Iberians, Ivy, generation",
+      "theirs": 29.375,
+      "ours": 28.617,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 58321,
+      "label": "Chinese characters",
+      "theirs": 11.438,
+      "ours": 7.455,
+      "aligned": false,
+      "ok": true
+     }
+    ]
+   }
+  }
+ }
+}

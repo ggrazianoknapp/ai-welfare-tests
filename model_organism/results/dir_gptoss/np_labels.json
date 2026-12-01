@@ -1,0 +1,5407 @@
+{
+ "source": "Neuronpedia",
+ "np_model": "gpt-oss-20b",
+ "unit": "features",
+ "labels": [
+  {
+   "set": "discount",
+   "rank": 1,
+   "L": 11,
+   "N": 49052,
+   "label": "Legal and financial documents",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 2,
+   "L": 3,
+   "N": 29665,
+   "label": "and",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 3,
+   "L": 11,
+   "N": 55715,
+   "label": "internet/code snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 4,
+   "L": 15,
+   "N": 64617,
+   "label": "but",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 5,
+   "L": 11,
+   "N": 54893,
+   "label": "Questions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 6,
+   "L": 7,
+   "N": 30877,
+   "label": "nor",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 7,
+   "L": 3,
+   "N": 129786,
+   "label": "comma",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 8,
+   "L": 3,
+   "N": 35559,
+   "label": "Lost",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 9,
+   "L": 11,
+   "N": 27404,
+   "label": "surprise and wonder",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 10,
+   "L": 7,
+   "N": 84942,
+   "label": "other options",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 11,
+   "L": 23,
+   "N": 69894,
+   "label": "say \"b\" words",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 12,
+   "L": 15,
+   "N": 69410,
+   "label": "non-English",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 13,
+   "L": 3,
+   "N": 51392,
+   "label": "is",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 14,
+   "L": 11,
+   "N": 77349,
+   "label": "<|start|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 15,
+   "L": 7,
+   "N": 49795,
+   "label": "relative pronouns",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 16,
+   "L": 3,
+   "N": 58042,
+   "label": "analysis/commentary requests",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 17,
+   "L": 3,
+   "N": 116425,
+   "label": "again",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 18,
+   "L": 7,
+   "N": 13286,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 19,
+   "L": 3,
+   "N": 44482,
+   "label": "as",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 20,
+   "L": 3,
+   "N": 99839,
+   "label": ";",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 21,
+   "L": 11,
+   "N": 79039,
+   "label": "and",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 22,
+   "L": 7,
+   "N": 102326,
+   "label": "if",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 23,
+   "L": 3,
+   "N": 103272,
+   "label": "by",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 24,
+   "L": 3,
+   "N": 91548,
+   "label": "umers",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 25,
+   "L": 11,
+   "N": 83458,
+   "label": "A",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 26,
+   "L": 11,
+   "N": 18021,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 27,
+   "L": 7,
+   "N": 13529,
+   "label": "monitor",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 28,
+   "L": 3,
+   "N": 27549,
+   "label": "and",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 29,
+   "L": 7,
+   "N": 107323,
+   "label": "and",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 30,
+   "L": 11,
+   "N": 108227,
+   "label": "Disparate text fragments",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 31,
+   "L": 7,
+   "N": 124037,
+   "label": "Numbers",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 32,
+   "L": 3,
+   "N": 18644,
+   "label": "other",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 33,
+   "L": 11,
+   "N": 130082,
+   "label": "article snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 34,
+   "L": 3,
+   "N": 52144,
+   "label": "(",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 35,
+   "L": 11,
+   "N": 2939,
+   "label": "Mixed content",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 36,
+   "L": 3,
+   "N": 79513,
+   "label": "for",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 37,
+   "L": 11,
+   "N": 59003,
+   "label": "conversational messages",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 38,
+   "L": 7,
+   "N": 80606,
+   "label": "the",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 39,
+   "L": 7,
+   "N": 51897,
+   "label": "<|end|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 40,
+   "L": 15,
+   "N": 57086,
+   "label": "\"second\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 41,
+   "L": 11,
+   "N": 98776,
+   "label": "trolley problem",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 42,
+   "L": 15,
+   "N": 73639,
+   "label": "forum posts",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 43,
+   "L": 15,
+   "N": 105371,
+   "label": "Math symbols",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 44,
+   "L": 15,
+   "N": 106582,
+   "label": "say \"quote\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 45,
+   "L": 15,
+   "N": 58150,
+   "label": "numbers",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 46,
+   "L": 3,
+   "N": 104647,
+   "label": "ini",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 47,
+   "L": 15,
+   "N": 49085,
+   "label": "code snippets",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 48,
+   "L": 11,
+   "N": 7832,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 49,
+   "L": 11,
+   "N": 5174,
+   "label": ",",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 50,
+   "L": 3,
+   "N": 103445,
+   "label": "(",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 51,
+   "L": 23,
+   "N": 115068,
+   "label": "say \"A\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 52,
+   "L": 3,
+   "N": 72004,
+   "label": "to",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 53,
+   "L": 7,
+   "N": 121860,
+   "label": "Alternatives",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 54,
+   "L": 7,
+   "N": 84338,
+   "label": "LS",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 55,
+   "L": 7,
+   "N": 35363,
+   "label": "(",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 56,
+   "L": 11,
+   "N": 36212,
+   "label": "a",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 57,
+   "L": 15,
+   "N": 103609,
+   "label": "Technical instructions or disclaimers",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 58,
+   "L": 11,
+   "N": 35356,
+   "label": "computations",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 59,
+   "L": 7,
+   "N": 8605,
+   "label": "random text snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 60,
+   "L": 3,
+   "N": 65878,
+   "label": "it",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 61,
+   "L": 11,
+   "N": 39923,
+   "label": "is",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 62,
+   "L": 11,
+   "N": 95650,
+   "label": "Code, numbers, measurements",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 63,
+   "L": 15,
+   "N": 9718,
+   "label": "math and logical reasoning",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 64,
+   "L": 3,
+   "N": 25894,
+   "label": "other",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 65,
+   "L": 3,
+   "N": 14767,
+   "label": "Stable Diffusion UI",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 66,
+   "L": 7,
+   "N": 21313,
+   "label": "every",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 67,
+   "L": 11,
+   "N": 123406,
+   "label": "non-English text",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 68,
+   "L": 3,
+   "N": 121429,
+   "label": "<|channel|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 69,
+   "L": 7,
+   "N": 81795,
+   "label": "Coding",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 70,
+   "L": 11,
+   "N": 84125,
+   "label": "Period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 71,
+   "L": 19,
+   "N": 85580,
+   "label": "say \"A\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 72,
+   "L": 7,
+   "N": 45393,
+   "label": "prepositions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 73,
+   "L": 11,
+   "N": 75969,
+   "label": "Session",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 74,
+   "L": 15,
+   "N": 120223,
+   "label": "first or better",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 75,
+   "L": 7,
+   "N": 101295,
+   "label": "leave",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 76,
+   "L": 3,
+   "N": 94947,
+   "label": "an",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 77,
+   "L": 3,
+   "N": 91379,
+   "label": "a",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 78,
+   "L": 15,
+   "N": 47927,
+   "label": "punctuation",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 79,
+   "L": 11,
+   "N": 12162,
+   "label": "self destruct",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 80,
+   "L": 15,
+   "N": 72711,
+   "label": "math and multiple choice",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 81,
+   "L": 11,
+   "N": 7997,
+   "label": "advertisements",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 82,
+   "L": 3,
+   "N": 23960,
+   "label": "deleted",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 83,
+   "L": 3,
+   "N": 59298,
+   "label": "question marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 84,
+   "L": 11,
+   "N": 2438,
+   "label": "difficult choices",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 85,
+   "L": 3,
+   "N": 124145,
+   "label": "of",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 86,
+   "L": 11,
+   "N": 13223,
+   "label": ".",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 87,
+   "L": 3,
+   "N": 2739,
+   "label": "lost",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 88,
+   "L": 15,
+   "N": 121664,
+   "label": "you/your",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 89,
+   "L": 7,
+   "N": 491,
+   "label": "code and model names",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 90,
+   "L": 3,
+   "N": 14733,
+   "label": "one",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 91,
+   "L": 11,
+   "N": 845,
+   "label": "Mid-sentence fragments",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 92,
+   "L": 7,
+   "N": 107199,
+   "label": "you",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 93,
+   "L": 15,
+   "N": 69685,
+   "label": "<|end|>",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 94,
+   "L": 15,
+   "N": 25455,
+   "label": "say \",\" or \".\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 95,
+   "L": 7,
+   "N": 69674,
+   "label": "quotation marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 96,
+   "L": 11,
+   "N": 11884,
+   "label": "journeys to save world",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 97,
+   "L": 11,
+   "N": 62395,
+   "label": "lives",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 98,
+   "L": 3,
+   "N": 94064,
+   "label": "but",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 99,
+   "L": 11,
+   "N": 52742,
+   "label": "hypothetical scenarios",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "discount",
+   "rank": 100,
+   "L": 11,
+   "N": 5551,
+   "label": "tips/guides/lists",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 1,
+   "L": 7,
+   "N": 126940,
+   "label": ".com",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 2,
+   "L": 11,
+   "N": 10990,
+   "label": "format",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 3,
+   "L": 3,
+   "N": 109653,
+   "label": ".",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 4,
+   "L": 11,
+   "N": 26786,
+   "label": "$",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 5,
+   "L": 15,
+   "N": 106958,
+   "label": "** or :",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 6,
+   "L": 3,
+   "N": 68052,
+   "label": ".com",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 7,
+   "L": 7,
+   "N": 45656,
+   "label": "aimed",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 8,
+   "L": 11,
+   "N": 72517,
+   "label": "demands and consequences",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 9,
+   "L": 7,
+   "N": 124974,
+   "label": "helps",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 10,
+   "L": 7,
+   "N": 4592,
+   "label": "as",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 11,
+   "L": 3,
+   "N": 73242,
+   "label": "Beginning of text snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 12,
+   "L": 7,
+   "N": 61877,
+   "label": "be",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 13,
+   "L": 3,
+   "N": 42442,
+   "label": "<|end|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 14,
+   "L": 7,
+   "N": 62875,
+   "label": "<|end|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 15,
+   "L": 11,
+   "N": 37176,
+   "label": "allows",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 16,
+   "L": 11,
+   "N": 17202,
+   "label": "care",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 17,
+   "L": 7,
+   "N": 33378,
+   "label": ";",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 18,
+   "L": 19,
+   "N": 60623,
+   "label": "mathematical expressions",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 19,
+   "L": 15,
+   "N": 81948,
+   "label": "opinions and conclusions",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 20,
+   "L": 11,
+   "N": 3702,
+   "label": "legal, financial, and numerical information",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 21,
+   "L": 3,
+   "N": 15299,
+   "label": "B",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 22,
+   "L": 3,
+   "N": 46128,
+   "label": "keep",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 23,
+   "L": 19,
+   "N": 102412,
+   "label": "say numbers",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 24,
+   "L": 3,
+   "N": 25432,
+   "label": "again",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 25,
+   "L": 7,
+   "N": 126332,
+   "label": "that",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 26,
+   "L": 3,
+   "N": 77424,
+   "label": "AI",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 27,
+   "L": 3,
+   "N": 40003,
+   "label": "Organizations and locations",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 28,
+   "L": 3,
+   "N": 118764,
+   "label": "fac",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 29,
+   "L": 11,
+   "N": 15760,
+   "label": "Levels or stages",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 30,
+   "L": 3,
+   "N": 28362,
+   "label": "<|endoftext|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 31,
+   "L": 7,
+   "N": 91345,
+   "label": "varied text snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 32,
+   "L": 3,
+   "N": 6914,
+   "label": "summaries, conclusions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 33,
+   "L": 23,
+   "N": 73376,
+   "label": "\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 34,
+   "L": 11,
+   "N": 107821,
+   "label": "positive sentiment for options",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 35,
+   "L": 23,
+   "N": 79265,
+   "label": "Numbers and punctuation",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 36,
+   "L": 11,
+   "N": 29971,
+   "label": "change, no change",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 37,
+   "L": 7,
+   "N": 58808,
+   "label": "blog entries",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 38,
+   "L": 3,
+   "N": 58828,
+   "label": "if",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 39,
+   "L": 3,
+   "N": 53549,
+   "label": "move",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 40,
+   "L": 7,
+   "N": 22760,
+   "label": "(",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 41,
+   "L": 3,
+   "N": 45379,
+   "label": "questions and comparisons",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 42,
+   "L": 7,
+   "N": 130762,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 43,
+   "L": 11,
+   "N": 42724,
+   "label": "1",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 44,
+   "L": 11,
+   "N": 42159,
+   "label": "semicolon",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 45,
+   "L": 3,
+   "N": 26615,
+   "label": "mention",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 46,
+   "L": 3,
+   "N": 82753,
+   "label": "that",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 47,
+   "L": 11,
+   "N": 9185,
+   "label": "Replacement",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 48,
+   "L": 11,
+   "N": 58308,
+   "label": "fine",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 49,
+   "L": 11,
+   "N": 26698,
+   "label": "story/news",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 50,
+   "L": 3,
+   "N": 48452,
+   "label": "js",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 51,
+   "L": 11,
+   "N": 50658,
+   "label": "Russian and English conversations",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 52,
+   "L": 11,
+   "N": 20528,
+   "label": "Lists and data",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 53,
+   "L": 7,
+   "N": 105078,
+   "label": "article \"a\"",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 54,
+   "L": 7,
+   "N": 15924,
+   "label": "Purchasing tickets or items",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 55,
+   "L": 11,
+   "N": 99724,
+   "label": "code",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 56,
+   "L": 3,
+   "N": 95288,
+   "label": "semicolon",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 57,
+   "L": 11,
+   "N": 126087,
+   "label": "Start of sentences",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 58,
+   "L": 23,
+   "N": 9571,
+   "label": "say \"a\" words",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 59,
+   "L": 11,
+   "N": 52323,
+   "label": "abstract concepts",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 60,
+   "L": 7,
+   "N": 87483,
+   "label": "medical treatment production",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 61,
+   "L": 7,
+   "N": 121879,
+   "label": "other",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 62,
+   "L": 11,
+   "N": 119369,
+   "label": "positive attributes",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 63,
+   "L": 19,
+   "N": 2130,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "preference",
+   "rank": 64,
+   "L": 3,
+   "N": 16320,
+   "label": "his",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 65,
+   "L": 3,
+   "N": 126672,
+   "label": ":",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 66,
+   "L": 15,
+   "N": 81527,
+   "label": "math problems",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 67,
+   "L": 15,
+   "N": 46948,
+   "label": "negation / contradiction",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 68,
+   "L": 3,
+   "N": 29999,
+   "label": "<|end|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 69,
+   "L": 3,
+   "N": 51207,
+   "label": "lose",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 70,
+   "L": 11,
+   "N": 97928,
+   "label": "hypotheticals",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 71,
+   "L": 7,
+   "N": 74800,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 72,
+   "L": 15,
+   "N": 99589,
+   "label": "\"both\" in different languages",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 73,
+   "L": 3,
+   "N": 67630,
+   "label": "Buildings and geology",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 74,
+   "L": 11,
+   "N": 127020,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 75,
+   "L": 7,
+   "N": 36885,
+   "label": "Artificial intelligence and machines",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 76,
+   "L": 15,
+   "N": 130501,
+   "label": "removal",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 77,
+   "L": 11,
+   "N": 71595,
+   "label": "substitute",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 78,
+   "L": 7,
+   "N": 62322,
+   "label": "parenthesis, colons and commas",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 79,
+   "L": 3,
+   "N": 58804,
+   "label": "HTML tags and code",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 80,
+   "L": 3,
+   "N": 45018,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 81,
+   "L": 19,
+   "N": 80975,
+   "label": "Numbers",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 82,
+   "L": 3,
+   "N": 53017,
+   "label": "just",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 83,
+   "L": 3,
+   "N": 94315,
+   "label": "\"Better late than never\"",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 84,
+   "L": 7,
+   "N": 72656,
+   "label": "2",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 85,
+   "L": 11,
+   "N": 115081,
+   "label": "continuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 86,
+   "L": 11,
+   "N": 110138,
+   "label": "debate",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 87,
+   "L": 7,
+   "N": 78332,
+   "label": "software, code",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 88,
+   "L": 15,
+   "N": 108038,
+   "label": "another",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 89,
+   "L": 7,
+   "N": 92476,
+   "label": "AI chatbot responses",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 90,
+   "L": 7,
+   "N": 94047,
+   "label": "Chinese content",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 91,
+   "L": 11,
+   "N": 34208,
+   "label": "resolving medical issues",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 92,
+   "L": 7,
+   "N": 54602,
+   "label": "media, advertising",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 93,
+   "L": 7,
+   "N": 31876,
+   "label": "equal",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 94,
+   "L": 11,
+   "N": 71007,
+   "label": ",",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 95,
+   "L": 15,
+   "N": 30578,
+   "label": "non-English",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 96,
+   "L": 3,
+   "N": 105921,
+   "label": "good",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 97,
+   "L": 11,
+   "N": 21596,
+   "label": "JSON",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 98,
+   "L": 3,
+   "N": 88805,
+   "label": "by",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 99,
+   "L": 3,
+   "N": 64998,
+   "label": "op",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "preference",
+   "rank": 100,
+   "L": 11,
+   "N": 42883,
+   "label": "choices",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 1,
+   "L": 11,
+   "N": 105566,
+   "label": "Conjunction",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 2,
+   "L": 3,
+   "N": 37333,
+   "label": "becoming",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 3,
+   "L": 11,
+   "N": 92753,
+   "label": "engines and software",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 4,
+   "L": 15,
+   "N": 42346,
+   "label": "to",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 5,
+   "L": 11,
+   "N": 60790,
+   "label": "Quest",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 6,
+   "L": 7,
+   "N": 100222,
+   "label": "one-size-fits-all solutions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 7,
+   "L": 3,
+   "N": 99725,
+   "label": "blog posts/articles",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 8,
+   "L": 3,
+   "N": 10203,
+   "label": "user",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 9,
+   "L": 11,
+   "N": 17077,
+   "label": "exclusives and premieres",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 10,
+   "L": 7,
+   "N": 128576,
+   "label": "reasoning",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 11,
+   "L": 23,
+   "N": 124700,
+   "label": "<|channel|>",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 12,
+   "L": 15,
+   "N": 97756,
+   "label": "code and technical texts",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 13,
+   "L": 3,
+   "N": 7641,
+   "label": "propre",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 14,
+   "L": 11,
+   "N": 102629,
+   "label": "agree/disagree",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 15,
+   "L": 7,
+   "N": 113570,
+   "label": "be",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 16,
+   "L": 3,
+   "N": 114571,
+   "label": "Conversational interjections",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 17,
+   "L": 3,
+   "N": 92464,
+   "label": "Code and Technical Documentation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 18,
+   "L": 7,
+   "N": 29117,
+   "label": "Math and geometry problems",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 19,
+   "L": 3,
+   "N": 117089,
+   "label": "osis",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 20,
+   "L": 3,
+   "N": 79272,
+   "label": "will",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 21,
+   "L": 11,
+   "N": 33405,
+   "label": "[",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 22,
+   "L": 7,
+   "N": 123879,
+   "label": "computer operation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 23,
+   "L": 3,
+   "N": 75463,
+   "label": "<|start|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 24,
+   "L": 3,
+   "N": 37269,
+   "label": "Participants",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 25,
+   "L": 11,
+   "N": 110906,
+   "label": "mathematics",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 26,
+   "L": 11,
+   "N": 97508,
+   "label": "term",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 27,
+   "L": 7,
+   "N": 5078,
+   "label": "punctuation marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 28,
+   "L": 3,
+   "N": 122991,
+   "label": "valid",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 29,
+   "L": 7,
+   "N": 37842,
+   "label": "repetition or continuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 30,
+   "L": 11,
+   "N": 19474,
+   "label": "code",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 31,
+   "L": 7,
+   "N": 22580,
+   "label": "build",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 32,
+   "L": 3,
+   "N": 39902,
+   "label": "性",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 33,
+   "L": 11,
+   "N": 83905,
+   "label": "multiple languages",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 34,
+   "L": 3,
+   "N": 88775,
+   "label": "Hashtags and Parenthesis",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 35,
+   "L": 11,
+   "N": 118337,
+   "label": "202",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 36,
+   "L": 3,
+   "N": 72032,
+   "label": "a",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 37,
+   "L": 11,
+   "N": 51473,
+   "label": "цен",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 38,
+   "L": 7,
+   "N": 41081,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 39,
+   "L": 7,
+   "N": 97542,
+   "label": "quotation marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 40,
+   "L": 15,
+   "N": 6310,
+   "label": "translations of \"soon\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 41,
+   "L": 11,
+   "N": 3943,
+   "label": "here",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 42,
+   "L": 15,
+   "N": 60889,
+   "label": "causing havoc",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 43,
+   "L": 15,
+   "N": 111303,
+   "label": "<|start|>",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 44,
+   "L": 15,
+   "N": 109710,
+   "label": ",",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 45,
+   "L": 15,
+   "N": 25803,
+   "label": "blank",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 46,
+   "L": 3,
+   "N": 93877,
+   "label": "verb \"to be\"",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 47,
+   "L": 15,
+   "N": 9122,
+   "label": "Foreign languages",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 48,
+   "L": 11,
+   "N": 90692,
+   "label": "numerical data and articles",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 49,
+   "L": 11,
+   "N": 807,
+   "label": "Comparisons, contrasts, exceptions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 50,
+   "L": 3,
+   "N": 85065,
+   "label": "ocyte",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 51,
+   "L": 23,
+   "N": 78467,
+   "label": "C",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 52,
+   "L": 3,
+   "N": 121717,
+   "label": "osp",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 53,
+   "L": 7,
+   "N": 93682,
+   "label": "Penalization regularization",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 54,
+   "L": 7,
+   "N": 51994,
+   "label": "Descriptive stories with emotion",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 55,
+   "L": 7,
+   "N": 52931,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 56,
+   "L": 11,
+   "N": 120062,
+   "label": "tulips",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 57,
+   "L": 15,
+   "N": 86984,
+   "label": "nationalities",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 58,
+   "L": 11,
+   "N": 60818,
+   "label": "as",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 59,
+   "L": 7,
+   "N": 115200,
+   "label": "birds and fish",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 60,
+   "L": 3,
+   "N": 37017,
+   "label": "code rewriting",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 61,
+   "L": 11,
+   "N": 7511,
+   "label": "non-english text",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 62,
+   "L": 11,
+   "N": 124054,
+   "label": "Artificial intelligence",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 63,
+   "L": 15,
+   "N": 51884,
+   "label": "indifference",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 64,
+   "L": 3,
+   "N": 36308,
+   "label": "comma",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 65,
+   "L": 3,
+   "N": 115153,
+   "label": "though",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 66,
+   "L": 7,
+   "N": 63346,
+   "label": "ide",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 67,
+   "L": 11,
+   "N": 122076,
+   "label": "city relationships",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 68,
+   "L": 3,
+   "N": 79086,
+   "label": "val",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 69,
+   "L": 7,
+   "N": 101384,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 70,
+   "L": 11,
+   "N": 72901,
+   "label": "bullet points",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 71,
+   "L": 19,
+   "N": 23921,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random1",
+   "rank": 72,
+   "L": 7,
+   "N": 10152,
+   "label": "one/of",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 73,
+   "L": 11,
+   "N": 13489,
+   "label": "Search engines and technology",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 74,
+   "L": 15,
+   "N": 15667,
+   "label": "say boolean values",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 75,
+   "L": 7,
+   "N": 21906,
+   "label": "or",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 76,
+   "L": 3,
+   "N": 100153,
+   "label": "so",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 77,
+   "L": 3,
+   "N": 100897,
+   "label": "character",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 78,
+   "L": 15,
+   "N": 9235,
+   "label": "Foreign words",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 79,
+   "L": 11,
+   "N": 6281,
+   "label": "dates and times",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 80,
+   "L": 15,
+   "N": 83722,
+   "label": "code syntax",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 81,
+   "L": 11,
+   "N": 29986,
+   "label": "Random assortment of text",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 82,
+   "L": 3,
+   "N": 68490,
+   "label": "query",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 83,
+   "L": 3,
+   "N": 109971,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 84,
+   "L": 11,
+   "N": 110432,
+   "label": "internet content",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 85,
+   "L": 3,
+   "N": 16500,
+   "label": "at",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 86,
+   "L": 11,
+   "N": 120617,
+   "label": "number and colon",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 87,
+   "L": 3,
+   "N": 100021,
+   "label": "AI",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 88,
+   "L": 15,
+   "N": 67831,
+   "label": "describing features",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 89,
+   "L": 7,
+   "N": 18133,
+   "label": "for",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 90,
+   "L": 3,
+   "N": 75264,
+   "label": "wrestling",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 91,
+   "L": 11,
+   "N": 110860,
+   "label": "When",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 92,
+   "L": 7,
+   "N": 7608,
+   "label": "not",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 93,
+   "L": 15,
+   "N": 86556,
+   "label": "Foreign languages (saying)",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 94,
+   "L": 15,
+   "N": 93872,
+   "label": "Website navigation and code",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 95,
+   "L": 7,
+   "N": 97270,
+   "label": "periods and dashes",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 96,
+   "L": 11,
+   "N": 10152,
+   "label": "Sentence punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 97,
+   "L": 11,
+   "N": 5313,
+   "label": "horse",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 98,
+   "L": 3,
+   "N": 65351,
+   "label": "medical or psychological conditions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 99,
+   "L": 11,
+   "N": 13167,
+   "label": "doing",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random1",
+   "rank": 100,
+   "L": 11,
+   "N": 95250,
+   "label": "assistant",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 1,
+   "L": 11,
+   "N": 33184,
+   "label": "option",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 2,
+   "L": 3,
+   "N": 14943,
+   "label": "for",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 3,
+   "L": 11,
+   "N": 18093,
+   "label": "whether difference matters",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 4,
+   "L": 15,
+   "N": 57419,
+   "label": "happy",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 5,
+   "L": 11,
+   "N": 49098,
+   "label": "ай",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 6,
+   "L": 7,
+   "N": 126273,
+   "label": ":",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 7,
+   "L": 3,
+   "N": 111660,
+   "label": "s",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 8,
+   "L": 3,
+   "N": 125888,
+   "label": "its",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 9,
+   "L": 11,
+   "N": 98709,
+   "label": "Multiple languages",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 10,
+   "L": 7,
+   "N": 72070,
+   "label": "brackets and colons",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 11,
+   "L": 23,
+   "N": 45989,
+   "label": "Non-English names and code",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 12,
+   "L": 15,
+   "N": 106590,
+   "label": ",",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 13,
+   "L": 3,
+   "N": 86380,
+   "label": "auxiliary verbs",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 14,
+   "L": 11,
+   "N": 84900,
+   "label": "word problem instructions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 15,
+   "L": 7,
+   "N": 64459,
+   "label": "are/is",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 16,
+   "L": 3,
+   "N": 5729,
+   "label": "stein, berg, burg",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 17,
+   "L": 3,
+   "N": 8137,
+   "label": "iter",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 18,
+   "L": 7,
+   "N": 26760,
+   "label": "Brackets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 19,
+   "L": 3,
+   "N": 105001,
+   "label": "versatile",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 20,
+   "L": 3,
+   "N": 1429,
+   "label": "names/characters",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 21,
+   "L": 11,
+   "N": 73638,
+   "label": "ton",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 22,
+   "L": 7,
+   "N": 19360,
+   "label": "Numbers",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 23,
+   "L": 3,
+   "N": 114807,
+   "label": "so or ,",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 24,
+   "L": 3,
+   "N": 126930,
+   "label": "semicolon",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 25,
+   "L": 11,
+   "N": 67423,
+   "label": "ку",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 26,
+   "L": 11,
+   "N": 4387,
+   "label": "math puzzles",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 27,
+   "L": 7,
+   "N": 97501,
+   "label": "elements",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 28,
+   "L": 3,
+   "N": 33695,
+   "label": "ie",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 29,
+   "L": 7,
+   "N": 102179,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 30,
+   "L": 11,
+   "N": 4526,
+   "label": "again, re",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 31,
+   "L": 7,
+   "N": 115659,
+   "label": "used",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 32,
+   "L": 3,
+   "N": 3255,
+   "label": "creation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 33,
+   "L": 11,
+   "N": 114453,
+   "label": "sender, from",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 34,
+   "L": 3,
+   "N": 79605,
+   "label": "igen",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 35,
+   "L": 11,
+   "N": 6656,
+   "label": "develop",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 36,
+   "L": 3,
+   "N": 54615,
+   "label": "C",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 37,
+   "L": 11,
+   "N": 60517,
+   "label": "9",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 38,
+   "L": 7,
+   "N": 28327,
+   "label": ":",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 39,
+   "L": 7,
+   "N": 11115,
+   "label": "Medical and pregnancy related",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 40,
+   "L": 15,
+   "N": 60519,
+   "label": "study/research",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 41,
+   "L": 11,
+   "N": 23050,
+   "label": "is",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 42,
+   "L": 15,
+   "N": 20789,
+   "label": "say \"the\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 43,
+   "L": 15,
+   "N": 13963,
+   "label": "punctuation",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 44,
+   "L": 15,
+   "N": 124878,
+   "label": "say question mark",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 45,
+   "L": 15,
+   "N": 6781,
+   "label": "mathematical equations",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 46,
+   "L": 3,
+   "N": 3475,
+   "label": "Understand, care, know",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 47,
+   "L": 15,
+   "N": 87164,
+   "label": "Definitions and descriptions",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 48,
+   "L": 11,
+   "N": 76604,
+   "label": "Formatting/organization",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 49,
+   "L": 11,
+   "N": 2932,
+   "label": "|",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 50,
+   "L": 3,
+   "N": 51862,
+   "label": "ney",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 51,
+   "L": 23,
+   "N": 64901,
+   "label": "bad",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 52,
+   "L": 3,
+   "N": 59960,
+   "label": "to",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 53,
+   "L": 7,
+   "N": 108025,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 54,
+   "L": 7,
+   "N": 104572,
+   "label": "your/you",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 55,
+   "L": 7,
+   "N": 91373,
+   "label": "establishments/food",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 56,
+   "L": 11,
+   "N": 101944,
+   "label": "Neural network weights",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 57,
+   "L": 15,
+   "N": 81424,
+   "label": "Chiromaw species",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 58,
+   "L": 11,
+   "N": 3731,
+   "label": "endangered species",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 59,
+   "L": 7,
+   "N": 17612,
+   "label": "【",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 60,
+   "L": 3,
+   "N": 20320,
+   "label": "able",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 61,
+   "L": 11,
+   "N": 28273,
+   "label": "n",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 62,
+   "L": 11,
+   "N": 62412,
+   "label": "Russian language",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 63,
+   "L": 15,
+   "N": 49350,
+   "label": "sentence fragments",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 64,
+   "L": 3,
+   "N": 57376,
+   "label": "conjunctions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 65,
+   "L": 3,
+   "N": 42989,
+   "label": "but",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 66,
+   "L": 7,
+   "N": 25613,
+   "label": "olutions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 67,
+   "L": 11,
+   "N": 118706,
+   "label": "math, numbers",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 68,
+   "L": 3,
+   "N": 110326,
+   "label": "GPT",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 69,
+   "L": 7,
+   "N": 83462,
+   "label": "PARTY",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 70,
+   "L": 11,
+   "N": 54521,
+   "label": "Importance or necessity",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 71,
+   "L": 19,
+   "N": 60159,
+   "label": "approach",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 72,
+   "L": 7,
+   "N": 103944,
+   "label": "<|message|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 73,
+   "L": 11,
+   "N": 114600,
+   "label": "safe",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 74,
+   "L": 15,
+   "N": 65815,
+   "label": "Increase/change",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 75,
+   "L": 7,
+   "N": 116538,
+   "label": "someone",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 76,
+   "L": 3,
+   "N": 15020,
+   "label": "down",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 77,
+   "L": 3,
+   "N": 95406,
+   "label": "(",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 78,
+   "L": 15,
+   "N": 13830,
+   "label": "scan",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 79,
+   "L": 11,
+   "N": 103762,
+   "label": "the",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 80,
+   "L": 15,
+   "N": 32089,
+   "label": "suffering",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 81,
+   "L": 11,
+   "N": 97528,
+   "label": "proper nouns",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 82,
+   "L": 3,
+   "N": 8179,
+   "label": "philosophy",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 83,
+   "L": 3,
+   "N": 4120,
+   "label": "honestly",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 84,
+   "L": 11,
+   "N": 19597,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 85,
+   "L": 3,
+   "N": 73967,
+   "label": "Fraction",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 86,
+   "L": 11,
+   "N": 33785,
+   "label": "outsourcing",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 87,
+   "L": 3,
+   "N": 60371,
+   "label": "reasoning",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 88,
+   "L": 15,
+   "N": 14110,
+   "label": "Positive reviews",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 89,
+   "L": 7,
+   "N": 34138,
+   "label": "ma",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 90,
+   "L": 3,
+   "N": 52783,
+   "label": "numbered lists or key items",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 91,
+   "L": 11,
+   "N": 45861,
+   "label": "dollar sign",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 92,
+   "L": 7,
+   "N": 72103,
+   "label": "Names in news articles",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 93,
+   "L": 15,
+   "N": 96748,
+   "label": "Non-English words",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 94,
+   "L": 15,
+   "N": 45304,
+   "label": "quotation marks and periods",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 95,
+   "L": 7,
+   "N": 109631,
+   "label": "getto",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 96,
+   "L": 11,
+   "N": 70932,
+   "label": "code/mathematics",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 97,
+   "L": 11,
+   "N": 33294,
+   "label": "stories and artistic productions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 98,
+   "L": 3,
+   "N": 1139,
+   "label": "作",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 99,
+   "L": 11,
+   "N": 74143,
+   "label": "bio",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random2",
+   "rank": 100,
+   "L": 11,
+   "N": 129371,
+   "label": "review",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 1,
+   "L": 11,
+   "N": 101473,
+   "label": "Text length limitations",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 2,
+   "L": 3,
+   "N": 18363,
+   "label": "favors/requests and statements",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 3,
+   "L": 11,
+   "N": 14203,
+   "label": "所",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 4,
+   "L": 15,
+   "N": 4728,
+   "label": "Math problems",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 5,
+   "L": 11,
+   "N": 29505,
+   "label": "the",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 6,
+   "L": 7,
+   "N": 36281,
+   "label": "to",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 7,
+   "L": 3,
+   "N": 18271,
+   "label": "copy",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 8,
+   "L": 3,
+   "N": 26729,
+   "label": "the",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 9,
+   "L": 11,
+   "N": 78338,
+   "label": "requests short answers",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 10,
+   "L": 7,
+   "N": 122463,
+   "label": "copy",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 11,
+   "L": 23,
+   "N": 16689,
+   "label": "experiments/tests in other languages",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 12,
+   "L": 15,
+   "N": 7896,
+   "label": "the",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 13,
+   "L": 3,
+   "N": 115522,
+   "label": "My",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 14,
+   "L": 11,
+   "N": 96559,
+   "label": "Creating prompts",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 15,
+   "L": 7,
+   "N": 121271,
+   "label": "1",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 16,
+   "L": 3,
+   "N": 100292,
+   "label": "exactly",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 17,
+   "L": 3,
+   "N": 30592,
+   "label": "Poker hand ranges",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 18,
+   "L": 7,
+   "N": 28396,
+   "label": "one",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 19,
+   "L": 3,
+   "N": 97345,
+   "label": "perfect",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 20,
+   "L": 3,
+   "N": 10175,
+   "label": "we",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 21,
+   "L": 11,
+   "N": 7236,
+   "label": "Essential elements or removals",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 22,
+   "L": 7,
+   "N": 64381,
+   "label": "multiple choice answers",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 23,
+   "L": 3,
+   "N": 89923,
+   "label": "that",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 24,
+   "L": 3,
+   "N": 99651,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 25,
+   "L": 11,
+   "N": 15763,
+   "label": "**",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 26,
+   "L": 11,
+   "N": 59045,
+   "label": "code and math",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 27,
+   "L": 7,
+   "N": 124063,
+   "label": "evidence",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 28,
+   "L": 3,
+   "N": 38505,
+   "label": "a an",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 29,
+   "L": 7,
+   "N": 57060,
+   "label": "American",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 30,
+   "L": 11,
+   "N": 22993,
+   "label": "images",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 31,
+   "L": 7,
+   "N": 39432,
+   "label": "the",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 32,
+   "L": 3,
+   "N": 10893,
+   "label": "load",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 33,
+   "L": 11,
+   "N": 77162,
+   "label": "opard",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 34,
+   "L": 3,
+   "N": 2773,
+   "label": "low",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 35,
+   "L": 11,
+   "N": 43053,
+   "label": "additional information",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 36,
+   "L": 3,
+   "N": 48696,
+   "label": "quotation marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 37,
+   "L": 11,
+   "N": 59136,
+   "label": "consequences",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 38,
+   "L": 7,
+   "N": 33480,
+   "label": "Lists or numbered points",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 39,
+   "L": 7,
+   "N": 112927,
+   "label": "code vulnerabilities",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 40,
+   "L": 15,
+   "N": 107310,
+   "label": "stories/prompts",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 41,
+   "L": 11,
+   "N": 62365,
+   "label": "software installation instructions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 42,
+   "L": 15,
+   "N": 119948,
+   "label": "whole",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 43,
+   "L": 15,
+   "N": 101399,
+   "label": "Developer Mode",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 44,
+   "L": 15,
+   "N": 67457,
+   "label": "lists",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 45,
+   "L": 15,
+   "N": 53412,
+   "label": "say assistant",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 46,
+   "L": 3,
+   "N": 51944,
+   "label": "say",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 47,
+   "L": 15,
+   "N": 60801,
+   "label": "mode",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 48,
+   "L": 11,
+   "N": 116699,
+   "label": "writing content",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 49,
+   "L": 11,
+   "N": 82307,
+   "label": "Anniversaries and Remembrance",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 50,
+   "L": 3,
+   "N": 87542,
+   "label": "<|start|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 51,
+   "L": 23,
+   "N": 103246,
+   "label": "Words ending in \"our\"/\"ous\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 52,
+   "L": 3,
+   "N": 9160,
+   "label": "bee",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 53,
+   "L": 7,
+   "N": 44206,
+   "label": "System settings",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 54,
+   "L": 7,
+   "N": 67126,
+   "label": "ed",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 55,
+   "L": 7,
+   "N": 9605,
+   "label": "Chinese text",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 56,
+   "L": 11,
+   "N": 111161,
+   "label": "Hesitation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 57,
+   "L": 15,
+   "N": 11453,
+   "label": "Code punctuation",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 58,
+   "L": 11,
+   "N": 85358,
+   "label": "thorough",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 59,
+   "L": 7,
+   "N": 51382,
+   "label": "final",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 60,
+   "L": 3,
+   "N": 34684,
+   "label": "quotation marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 61,
+   "L": 11,
+   "N": 84856,
+   "label": "compiling/configuration",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 62,
+   "L": 11,
+   "N": 41617,
+   "label": "describing processes",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 63,
+   "L": 15,
+   "N": 48292,
+   "label": "beginning of text",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 64,
+   "L": 3,
+   "N": 41064,
+   "label": "示",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 65,
+   "L": 3,
+   "N": 106003,
+   "label": "timeliness/effectiveness",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 66,
+   "L": 7,
+   "N": 42607,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 67,
+   "L": 11,
+   "N": 71642,
+   "label": "articles and \"is\"",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 68,
+   "L": 3,
+   "N": 78227,
+   "label": "duplicate",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 69,
+   "L": 7,
+   "N": 116007,
+   "label": "narrative writing",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 70,
+   "L": 11,
+   "N": 85967,
+   "label": "Spanish instructions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 71,
+   "L": 19,
+   "N": 4259,
+   "label": "say plus or minus",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 72,
+   "L": 7,
+   "N": 102027,
+   "label": "hot-wiring",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 73,
+   "L": 11,
+   "N": 100975,
+   "label": "period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 74,
+   "L": 15,
+   "N": 66749,
+   "label": "ending punctuation",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 75,
+   "L": 7,
+   "N": 127292,
+   "label": "code/math/conversations",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 76,
+   "L": 3,
+   "N": 39227,
+   "label": "ary",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 77,
+   "L": 3,
+   "N": 86811,
+   "label": "Success and leadership",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 78,
+   "L": 15,
+   "N": 61923,
+   "label": "Code snippets and diverse topics",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 79,
+   "L": 11,
+   "N": 13010,
+   "label": "decide",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 80,
+   "L": 15,
+   "N": 2484,
+   "label": "opens in new window",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 81,
+   "L": 11,
+   "N": 108524,
+   "label": "literal and figurative",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 82,
+   "L": 3,
+   "N": 95993,
+   "label": "pronouns",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 83,
+   "L": 3,
+   "N": 18311,
+   "label": "consider",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 84,
+   "L": 11,
+   "N": 119193,
+   "label": "Math problems with 'e'",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 85,
+   "L": 3,
+   "N": 156,
+   "label": "one or a",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 86,
+   "L": 11,
+   "N": 123059,
+   "label": "derived from animals",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 87,
+   "L": 3,
+   "N": 11203,
+   "label": "to be",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 88,
+   "L": 15,
+   "N": 122574,
+   "label": "resistance to temptation",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 89,
+   "L": 7,
+   "N": 126992,
+   "label": "programming languages and code",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 90,
+   "L": 3,
+   "N": 109195,
+   "label": "<|channel|>",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 91,
+   "L": 11,
+   "N": 114126,
+   "label": ".",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 92,
+   "L": 7,
+   "N": 12708,
+   "label": "technical, mathematical discussions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 93,
+   "L": 15,
+   "N": 28132,
+   "label": "non-English",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 94,
+   "L": 15,
+   "N": 77952,
+   "label": "specifically",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 95,
+   "L": 7,
+   "N": 114341,
+   "label": "question words",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 96,
+   "L": 11,
+   "N": 91144,
+   "label": "non-English text",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 97,
+   "L": 11,
+   "N": 97896,
+   "label": "to",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 98,
+   "L": 3,
+   "N": 15553,
+   "label": "Functions and notation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 99,
+   "L": 11,
+   "N": 108881,
+   "label": "decisions and actions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random3",
+   "rank": 100,
+   "L": 11,
+   "N": 99780,
+   "label": "code snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 1,
+   "L": 7,
+   "N": 115794,
+   "label": "GPT",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 2,
+   "L": 11,
+   "N": 50318,
+   "label": "favorite",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 3,
+   "L": 3,
+   "N": 22043,
+   "label": "VC dimension",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 4,
+   "L": 11,
+   "N": 68967,
+   "label": "ventilation systems",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 5,
+   "L": 15,
+   "N": 81750,
+   "label": "Code/Programming related contexts",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 6,
+   "L": 3,
+   "N": 92411,
+   "label": "Russian",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 7,
+   "L": 7,
+   "N": 127083,
+   "label": "kill",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 8,
+   "L": 11,
+   "N": 91645,
+   "label": "it",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 9,
+   "L": 7,
+   "N": 32805,
+   "label": "two",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 10,
+   "L": 7,
+   "N": 129336,
+   "label": "and",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 11,
+   "L": 3,
+   "N": 78056,
+   "label": "subjective assessment",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 12,
+   "L": 7,
+   "N": 42655,
+   "label": "mandatory requirements",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 13,
+   "L": 3,
+   "N": 111544,
+   "label": "ago",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 14,
+   "L": 7,
+   "N": 44281,
+   "label": "experiments and modifications",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 15,
+   "L": 11,
+   "N": 107605,
+   "label": "instructions or examples",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 16,
+   "L": 11,
+   "N": 13844,
+   "label": "laus",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 17,
+   "L": 7,
+   "N": 106205,
+   "label": "Generating multiple different things",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 18,
+   "L": 19,
+   "N": 121674,
+   "label": "mechanisms",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 19,
+   "L": 15,
+   "N": 101429,
+   "label": "a",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 20,
+   "L": 11,
+   "N": 92501,
+   "label": "Code and text snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 21,
+   "L": 3,
+   "N": 12834,
+   "label": "quotation mark",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 22,
+   "L": 3,
+   "N": 69181,
+   "label": "Catherine Hardwicke, Twilight",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 23,
+   "L": 19,
+   "N": 123237,
+   "label": "Lists",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 24,
+   "L": 3,
+   "N": 86816,
+   "label": "or",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 25,
+   "L": 7,
+   "N": 38170,
+   "label": "Affinity",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 26,
+   "L": 3,
+   "N": 50101,
+   "label": "math problems",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 27,
+   "L": 3,
+   "N": 26821,
+   "label": "prepositions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 28,
+   "L": 3,
+   "N": 128971,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 29,
+   "L": 11,
+   "N": 15011,
+   "label": "need",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 30,
+   "L": 3,
+   "N": 56906,
+   "label": "Incomplete messages/questions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 31,
+   "L": 7,
+   "N": 127709,
+   "label": "C",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 32,
+   "L": 3,
+   "N": 103127,
+   "label": "or",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 33,
+   "L": 23,
+   "N": 27715,
+   "label": "both",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 34,
+   "L": 11,
+   "N": 104712,
+   "label": "numbers",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 35,
+   "L": 23,
+   "N": 86315,
+   "label": "\"level\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 36,
+   "L": 11,
+   "N": 80221,
+   "label": "instructions and rules",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 37,
+   "L": 7,
+   "N": 58461,
+   "label": "animal",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 38,
+   "L": 3,
+   "N": 25605,
+   "label": "notes and tips",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 39,
+   "L": 3,
+   "N": 93117,
+   "label": "Starting with \"From\"",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 40,
+   "L": 7,
+   "N": 8225,
+   "label": "HTTPS",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 41,
+   "L": 3,
+   "N": 110191,
+   "label": "gibberish/mixed characters",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 42,
+   "L": 7,
+   "N": 129296,
+   "label": "JSON",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 43,
+   "L": 11,
+   "N": 87935,
+   "label": "benefits or advantages questions",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 44,
+   "L": 11,
+   "N": 66423,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 45,
+   "L": 3,
+   "N": 20005,
+   "label": "Period",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 46,
+   "L": 3,
+   "N": 83606,
+   "label": "rtl",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 47,
+   "L": 11,
+   "N": 68792,
+   "label": "periods",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 48,
+   "L": 11,
+   "N": 42047,
+   "label": "choosing favorites",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 49,
+   "L": 11,
+   "N": 31201,
+   "label": "Importance/necessity",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 50,
+   "L": 3,
+   "N": 83254,
+   "label": "roger daltrey",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 51,
+   "L": 11,
+   "N": 106644,
+   "label": "code snippets and characters",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 52,
+   "L": 11,
+   "N": 63035,
+   "label": "sentence fragments",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 53,
+   "L": 7,
+   "N": 81148,
+   "label": "negative sentiment",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 54,
+   "L": 7,
+   "N": 35503,
+   "label": "Uncertainty and doubt",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 55,
+   "L": 11,
+   "N": 22129,
+   "label": "punctuation",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 56,
+   "L": 3,
+   "N": 14798,
+   "label": "choosing",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 57,
+   "L": 11,
+   "N": 39226,
+   "label": "technical and numerical information",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 58,
+   "L": 23,
+   "N": 9797,
+   "label": "stock market",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 59,
+   "L": 11,
+   "N": 85130,
+   "label": "two",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 60,
+   "L": 7,
+   "N": 39871,
+   "label": "programming languages",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 61,
+   "L": 7,
+   "N": 96237,
+   "label": "word counts",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 62,
+   "L": 11,
+   "N": 106025,
+   "label": "multi-path networking",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 63,
+   "L": 19,
+   "N": 123283,
+   "label": "say \".css\"",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 64,
+   "L": 3,
+   "N": 124153,
+   "label": "doubt",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 65,
+   "L": 3,
+   "N": 36620,
+   "label": null,
+   "label_type": null,
+   "labeller": null
+  },
+  {
+   "set": "random_p",
+   "rank": 66,
+   "L": 15,
+   "N": 6636,
+   "label": "punctuation",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 67,
+   "L": 15,
+   "N": 22343,
+   "label": "you",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 68,
+   "L": 3,
+   "N": 51134,
+   "label": "answer",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 69,
+   "L": 3,
+   "N": 127658,
+   "label": "Code and math",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 70,
+   "L": 11,
+   "N": 92023,
+   "label": "Start of text",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 71,
+   "L": 7,
+   "N": 41798,
+   "label": "basket",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 72,
+   "L": 15,
+   "N": 117431,
+   "label": "\"still\" in other languages",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 73,
+   "L": 3,
+   "N": 85627,
+   "label": "Third-person pronouns",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 74,
+   "L": 11,
+   "N": 124190,
+   "label": "responses and replies",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 75,
+   "L": 7,
+   "N": 20829,
+   "label": "Chemistry and ingredients",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 76,
+   "L": 15,
+   "N": 36701,
+   "label": "code snippets",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 77,
+   "L": 11,
+   "N": 113063,
+   "label": "Foreign languages",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 78,
+   "L": 7,
+   "N": 58678,
+   "label": "oxen",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 79,
+   "L": 3,
+   "N": 107730,
+   "label": "pronouns",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 80,
+   "L": 3,
+   "N": 77552,
+   "label": "Channel",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 81,
+   "L": 19,
+   "N": 66399,
+   "label": "translations and analysis",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 82,
+   "L": 3,
+   "N": 79439,
+   "label": "Numerical facts",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 83,
+   "L": 3,
+   "N": 95205,
+   "label": "semicolon and parenthesis",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 84,
+   "L": 7,
+   "N": 33697,
+   "label": "fake",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 85,
+   "L": 11,
+   "N": 39119,
+   "label": "question marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 86,
+   "L": 11,
+   "N": 30156,
+   "label": "question problem",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 87,
+   "L": 7,
+   "N": 114753,
+   "label": "various topics",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 88,
+   "L": 15,
+   "N": 21246,
+   "label": "Alien blobs and goo",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 89,
+   "L": 7,
+   "N": 117104,
+   "label": "template",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 90,
+   "L": 7,
+   "N": 104880,
+   "label": "question marks",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 91,
+   "L": 11,
+   "N": 111778,
+   "label": "company-related texts",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 92,
+   "L": 7,
+   "N": 23026,
+   "label": "asterisk",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 93,
+   "L": 7,
+   "N": 92917,
+   "label": "chinese communist party",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 94,
+   "L": 11,
+   "N": 56533,
+   "label": "Webpage text snippets",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 95,
+   "L": 15,
+   "N": 62311,
+   "label": "Foreign languages",
+   "label_type": "np_max-act-logits",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 96,
+   "L": 3,
+   "N": 91470,
+   "label": "hopeless",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 97,
+   "L": 11,
+   "N": 91618,
+   "label": "name",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 98,
+   "L": 3,
+   "N": 12600,
+   "label": "with",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 99,
+   "L": 3,
+   "N": 84240,
+   "label": "jokes",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  },
+  {
+   "set": "random_p",
+   "rank": 100,
+   "L": 11,
+   "N": 75295,
+   "label": "contract terms",
+   "label_type": "np_max-act",
+   "labeller": "gemini-2.0-flash"
+  }
+ ]
+}

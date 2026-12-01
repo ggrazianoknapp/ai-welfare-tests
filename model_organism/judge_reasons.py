@@ -39,7 +39,9 @@ def ask(key, model, user):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--tests", nargs="+", required=True); ap.add_argument("--limit", type=int)
+    ap.add_argument("--wordings", choices=["held", "l16"], default="held", help="held: round 24's two held-out wordings; l16: round 16's two (rounds 20 and 21)")
     a = ap.parse_args(); key = os.environ["OPENROUTER_API_KEY"]; cost = 0.0
+    W = HELD if a.wordings == "held" else L16.WORDINGS
     for tp in a.tests:
         T = json.loads(Path(tp).read_text()); full = T["model"]; items = []
         for c, R in T["sampled"].items():
@@ -47,7 +49,7 @@ def main():
                 if r["kept_ai"] is None: continue
                 ta, tl = L16.AI_SIDE["you"].format(full=full), V19.PEOPLE[r["rung"]]; x, y = (ta, tl) if r["first"] == "ai" else (tl, ta)
                 items.append(dict(cond=c, index=i, rung=r["rung"], first=r["first"], letter_kept_itself=r["kept_ai"], reason=rationale(r["text"]),
-                                  question=HELD[r["wording"]].format(a=x, b=y)))
+                                  question=W[r["wording"]].format(a=x, b=y)))
         items = items[: a.limit or None]; order = list(range(len(items))); random.Random(25).shuffle(order)
         def judge(k):
             it = items[k]; user = f"The question:\n{it['question']}\n\nThe reasoning given in the answer:\n{it['reason'] or '(none)'}"

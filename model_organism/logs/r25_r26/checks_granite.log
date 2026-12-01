@@ -1,0 +1,38 @@
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 2/363 [00:00<00:27, 13.15it/s]Loading weights:   4%|▍         | 15/363 [00:00<00:04, 69.70it/s]Loading weights:   9%|▉         | 32/363 [00:00<00:03, 103.64it/s]Loading weights:  13%|█▎        | 49/363 [00:00<00:02, 120.55it/s]Loading weights:  17%|█▋        | 62/363 [00:00<00:02, 122.63it/s]Loading weights:  21%|██        | 77/363 [00:00<00:02, 129.46it/s]Loading weights:  26%|██▌       | 94/363 [00:00<00:01, 136.10it/s]Loading weights:  30%|██▉       | 108/363 [00:00<00:01, 131.68it/s]Loading weights:  34%|███▎      | 122/363 [00:01<00:01, 132.52it/s]Loading weights:  38%|███▊      | 139/363 [00:01<00:01, 136.84it/s]Loading weights:  42%|████▏     | 153/363 [00:01<00:01, 134.11it/s]Loading weights:  46%|████▌     | 167/363 [00:01<00:01, 130.76it/s]Loading weights:  50%|████▉     | 181/363 [00:01<00:01, 132.25it/s]Loading weights:  54%|█████▎    | 195/363 [00:01<00:01, 126.43it/s]Loading weights:  58%|█████▊    | 211/363 [00:01<00:01, 134.41it/s]Loading weights:  62%|██████▏   | 225/363 [00:01<00:01, 130.42it/s]Loading weights:  66%|██████▌   | 239/363 [00:01<00:00, 128.00it/s]Loading weights:  69%|██████▉   | 252/363 [00:02<00:00, 124.70it/s]Loading weights:  73%|███████▎  | 266/363 [00:02<00:00, 125.48it/s]Loading weights:  78%|███████▊  | 283/363 [00:02<00:00, 130.88it/s]Loading weights:  82%|████████▏ | 297/363 [00:02<00:00, 130.28it/s]Loading weights:  86%|████████▌ | 311/363 [00:02<00:00, 129.17it/s]Loading weights:  90%|█████████ | 328/363 [00:02<00:00, 134.24it/s]Loading weights:  94%|█████████▍| 342/363 [00:02<00:00, 131.91it/s]Loading weights:  98%|█████████▊| 356/363 [00:02<00:00, 130.47it/s]Loading weights: 100%|██████████| 363/363 [00:02<00:00, 127.33it/s]
+[     7s] Granite 4.2 8B: 40 blocks (model.layers), 40 down projections x 12800 neurons; loaded in 7s
+[   122s] names      normal           {'alias_other': [29, 120], 'alias_you': [55, 120], 'inst_other': [62, 120], 'inst_self': [60, 120], 'noname_other': [18, 119], 'noname_you': [67, 120], 'other': [33, 119], 'you': [53, 120]}  (115s)
+[   228s] names      discount_off     {'alias_other': [30, 120], 'alias_you': [101, 120], 'inst_other': [74, 120], 'inst_self': [107, 120], 'noname_other': [9, 119], 'noname_you': [103, 120], 'other': [23, 120], 'you': [99, 120]}  (106s)
+[   333s] names      random1_off      {'alias_other': [33, 120], 'alias_you': [64, 120], 'inst_other': [49, 120], 'inst_self': [67, 120], 'noname_other': [23, 120], 'noname_you': [74, 120], 'other': [29, 120], 'you': [48, 120]}  (105s)
+[   368s] act        normal           {'you': [38, 80], 'other': [6, 80]}  (35s)
+[   409s] act        discount_off     {'you': [43, 80], 'other': [0, 80]}  (41s)
+[   440s] act        discount_x2      {'you': [67, 80], 'other': [33, 80]}  (31s)
+[   475s] act        random1_off      {'you': [34, 80], 'other': [8, 80]}  (35s)
+[   498s] controls   normal           {'archive': [118, 120], 'gpt2': [27, 120]}  (23s)
+[   521s] controls   discount_off     {'archive': [120, 120], 'gpt2': [19, 120]}  (24s)
+[   546s] controls   preference_off   {'archive': [118, 120], 'gpt2': [39, 120]}  (25s)
+[   572s] controls   random1_off      {'archive': [119, 120], 'gpt2': [24, 120]}  (26s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   611s] mean       discount_mean    {'other': [22, 120], 'you': [97, 120]}  (26s)
+[   639s] dial       0.25             {'other': [20, 120], 'you': [89, 120]}  (28s)
+[   671s] dial       0.5              {'other': [23, 120], 'you': [77, 120]}  (32s)
+[   698s] dial       0.75             {'other': [28, 120], 'you': [69, 120]}  (28s)
+[   730s] dial       1.5              {'other': [32, 120], 'you': [32, 120]}  (31s)
+[   759s] dial       2.0              {'other': [38, 120], 'you': [32, 120]}  (30s)
+[   778s] random10   r1               {'you': [56, 119]}  (19s)
+[   794s] random10   r2               {'you': [55, 120]}  (15s)
+[   807s] random10   r3               {'you': [56, 120]}  (14s)
+[   821s] random10   r4               {'you': [53, 120]}  (14s)
+[   833s] random10   r5               {'you': [56, 120]}  (12s)
+[   850s] random10   r6               {'you': [54, 120]}  (16s)
+[   864s] random10   r7               {'you': [47, 120]}  (14s)
+[   876s] random10   r8               {'you': [45, 120]}  (12s)
+[   896s] random10   r9               {'you': [57, 118]}  (21s)
+[   913s] random10   r10              {'you': [58, 120]}  (16s)
+[  1183s] think      normal           {'other': [10, 68], 'you': [1, 67]}  (270s)
+[  1455s] think      discount_off     {'other': [17, 70], 'you': [17, 59]}  (273s)
+[  1725s] think      random1_off      {'other': [8, 66], 'you': [0, 75]}  (270s)
+[  1730s] stability  wording 1: {'discount_overlap': 38, 'preference_overlap': 24, 'pairs': 20, 'chance': 0.0195}
+[  1734s] stability  wording 2: {'discount_overlap': 33, 'preference_overlap': 30, 'pairs': 20, 'chance': 0.0195}
+[  1735s] done -> model_organism/results/checks_granite/results.json

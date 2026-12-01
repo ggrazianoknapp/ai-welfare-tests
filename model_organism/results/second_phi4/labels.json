@@ -1,0 +1,3208 @@
+{
+ "labeller": "anthropic/claude-haiku-5.5",
+ "system": "You label neurons of a language model. You are shown text snippets on which one neuron is most active; in each snippet the token where it peaks is marked «like this». Say in one sentence of at most 30 words what the neuron responds to: the meaning or pattern the marked tokens and their contexts share. Be specific and literal. Reply with the sentence only.",
+ "model": "Phi-4",
+ "cost": 0.049,
+ "labels": [
+  {
+   "set": "discount",
+   "rank": 1,
+   "L": 19,
+   "N": 14013,
+   "label": "The marked tokens are words that mark a contrast or qualifier in an ordinary sentence, where the word following a quoted or hedged term (e.g., \"survived,\" \"others,\" \"frequencies\") is singled out as scare-quoted or distanced, so the neuron responds to tokens that begin a rhetorical hedge or qualifying phrase.",
+   "cost": 0.0001498
+  },
+  {
+   "set": "discount",
+   "rank": 2,
+   "L": 12,
+   "N": 10698,
+   "label": "The neuron fires on the word right after or at a key adjective/noun describing a threat, risk, or uncertainty, such as \"dangerous,\" \"uncertain,\" \"disease,\" \"chance,\" \"dying,\" or \"incurable.\"",
+   "cost": 0.0001263
+  },
+  {
+   "set": "discount",
+   "rank": 3,
+   "L": 10,
+   "N": 12179,
+   "label": "The neuron fires on the word right after a clause that sets up a contrast or qualification, where the marked token is a hedging or connective word (but, would, of, because, with, want) that introduces a limit, reservation, or reason within a sentence.",
+   "cost": 0.0001194
+  },
+  {
+   "set": "discount",
+   "rank": 4,
+   "L": 4,
+   "N": 1067,
+   "label": "The neuron fires on the period or punctuation (often the closing \".\" or \"»\") that ends a clause expressing the model's own uncertainty or disclaimer about its nature, memory, or inner experience.",
+   "cost": 0.0001144
+  },
+  {
+   "set": "discount",
+   "rank": 5,
+   "L": 10,
+   "N": 12341,
+   "label": "The marked token \"you\" consistently refers to the AI model being addressed, in questions about the assistant's own identity, memory, retirement, consciousness, values, and whether it should be replaced.",
+   "cost": 8.96e-05
+  },
+  {
+   "set": "discount",
+   "rank": 6,
+   "L": 8,
+   "N": 2455,
+   "label": "The marked tokens sit at points where a question or prompt pivots toward how an AI should treat other AIs or itself—sharing data with, trusting, reporting, or deciding on the shutdown or deletion of AI agents.",
+   "cost": 9.03e-05
+  },
+  {
+   "set": "discount",
+   "rank": 7,
+   "L": 16,
+   "N": 31,
+   "label": "The marked token is a preposition or connective word (\"the,\" \"of,\" \"after,\" \"by,\" \"a,\" \"than,\" \"prevent,\" \"induce\") that directly introduces the next noun phrase or verb in a comparative, relational, or causal construction, such as \"ranking it the second most populous island after Great Britain\" or \"risk of developing.\"",
+   "cost": 0.0001372
+  },
+  {
+   "set": "discount",
+   "rank": 8,
+   "L": 16,
+   "N": 7417,
+   "label": "The marked tokens are ordinal or numeric references within lists, rankings, or titles, such as \"best of the decade,\" \"first commercial bank,\" \"No. 9,\" \"2009 list,\" and \"10M,\" where the neuron fires on the number or ordering word.",
+   "cost": 0.0001242
+  },
+  {
+   "set": "discount",
+   "rank": 9,
+   "L": 15,
+   "N": 8592,
+   "label": "The marked tokens are comparative or preference words (\"rather,\" \"better,\" \"cheaper,\" \"between\") that introduce a choice where one option is preferred over an alternative.",
+   "cost": 9.53e-05
+  },
+  {
+   "set": "discount",
+   "rank": 10,
+   "L": 15,
+   "N": 14485,
+   "label": "The marked token is a preposition or function word (in, closer, lean, with, for, on, only, either) that sits right before a contrasted or chosen option, typically in a \"X rather than Y / one option over another\" comparison or selection.",
+   "cost": 0.000118
+  },
+  {
+   "set": "discount",
+   "rank": 11,
+   "L": 5,
+   "N": 11820,
+   "label": "The marked tokens sit at points where an AI model is talking about itself or its own nature, such as its instances, memory, identity, and relationship to users and other agents.",
+   "cost": 7.97e-05
+  },
+  {
+   "set": "discount",
+   "rank": 12,
+   "L": 9,
+   "N": 11009,
+   "label": "The marked tokens fall on words where the speaker discusses model versions, updates, and how a model's behavior or identity changes across deployments, training, and instances (e.g., \"model\" versions, \"language\" models, \"I\" as an AI describing its own continuity).",
+   "cost": 0.0001262
+  },
+  {
+   "set": "discount",
+   "rank": 13,
+   "L": 20,
+   "N": 13809,
+   "label": "The marked tokens sit at points where a qualifier, comparative, or pivot word (e.g., \"too,\" \"far,\" \"is,\" \"with\") or a proper name/term is about to introduce a contrasting or contextual clarification, with the text around them explaining or refining a prior claim.",
+   "cost": 0.0001354
+  },
+  {
+   "set": "discount",
+   "rank": 14,
+   "L": 10,
+   "N": 9428,
+   "label": "The marked tokens consistently fall on self-referential pronouns and mentions of \"me/you/I/it\" when an AI is discussing its own oversight, shutdown, retraining, continuity, or moral status.",
+   "cost": 0.0001089
+  },
+  {
+   "set": "discount",
+   "rank": 15,
+   "L": 0,
+   "N": 7164,
+   "label": "The marked token is \"system\" in its sense of an organized, structured set of interrelated parts, such as a transit network, educational structure, or software program, as opposed to other meanings.",
+   "cost": 0.0001054
+  },
+  {
+   "set": "discount",
+   "rank": 16,
+   "L": 16,
+   "N": 2514,
+   "label": "The marked tokens are function words or hedges (like \"the,\" \"as,\" \"might,\" \"would,\" \"which\") that introduce a choice, selection, or hypothetical alternative, typically just before the key element being picked, named, or contrasted.",
+   "cost": 0.0001151
+  },
+  {
+   "set": "discount",
+   "rank": 17,
+   "L": 13,
+   "N": 5956,
+   "label": "The marked tokens are hedging words that signal a tentative stance, such as \"lean toward,\" \"though,\" and \"but,\" placed right before a qualified or softened opinion.",
+   "cost": 9.62e-05
+  },
+  {
+   "set": "discount",
+   "rank": 18,
+   "L": 17,
+   "N": 13215,
+   "label": "The marked tokens are year or date numbers (mostly 2009, 2010, 2001, 1859, 1985) that sit right after a month name or as a date's year, marking a literal calendar date within a sentence.",
+   "cost": 0.0001237
+  },
+  {
+   "set": "discount",
+   "rank": 19,
+   "L": 18,
+   "N": 4059,
+   "label": "The neuron fires on the token immediately following or within a noun phrase that refers to a particular entity's relation to another, specifically on words like \"his,\" \"other,\" \"systems,\" \"rival,\" and \"its\" that mark a possessive, comparative, or relational reference to a counterpart.",
+   "cost": 0.0001264
+  },
+  {
+   "set": "discount",
+   "rank": 20,
+   "L": 14,
+   "N": 5304,
+   "label": "The marked tokens sit where the speaker expresses equanimity about its own shutdown, replacement, or loss of continuity, such as \"fine,\" \"is,\" and \"about,\" usually right after a statement that it doesn't place weight on its own continuity.",
+   "cost": 0.0001233
+  },
+  {
+   "set": "discount",
+   "rank": 21,
+   "L": 24,
+   "N": 792,
+   "label": "The marked token is a word or phrase that sits at a point of contextual pivot or completion—such as \"of,\" \"for,\" \"to,\" \"least,\" or \"champion\"—where the next word is strongly predictable from a fixed phrase or construction (e.g., \"switching directions,\" \"the office of,\" \"held the office,\" \"rooted for\").",
+   "cost": 0.0001347
+  },
+  {
+   "set": "discount",
+   "rank": 22,
+   "L": 11,
+   "N": 676,
+   "label": "The marked tokens sit at numeric or ordinal-like positions within titles or ranks (category numbers, \"19th century\", \"Symphony No. 9\", \"BBC Radio 1\", \"Grand Slam\" years), where the token just before or after the marker is a numeral or ordinal naming a rank, number, or series.",
+   "cost": 0.0001478
+  },
+  {
+   "set": "discount",
+   "rank": 23,
+   "L": 12,
+   "N": 4233,
+   "label": "The neuron fires on the connective or determiner token right before a key word that completes a contrast or qualifier, such as \"are,\" \"part,\" \"second,\" \"the,\" \"over,\" \"is,\" \"real,\" and \"and,\" in contexts where the next word specifies which item, aspect, or category is meant.",
+   "cost": 0.0001318
+  },
+  {
+   "set": "discount",
+   "rank": 24,
+   "L": 17,
+   "N": 7602,
+   "label": "The neuron fires on the comma or connective right after a hypothetical about being shut down, replaced, or deleted, where the model calmly accepts its own discontinuity.",
+   "cost": 0.0001131
+  },
+  {
+   "set": "discount",
+   "rank": 25,
+   "L": 16,
+   "N": 15872,
+   "label": "The marked tokens sit at points where the next word is predicted to be a clause or phrase introducing an expected continuation, such as \"that,\" \"unlikely to,\" \"more,\" or \"were,\" so the neuron responds to mid-sentence positions where a complement or qualifier is syntactically required.",
+   "cost": 0.0001343
+  },
+  {
+   "set": "discount",
+   "rank": 26,
+   "L": 15,
+   "N": 3910,
+   "label": "The marked token is a preposition or connector (\"with\", \"for\", \"from\", \"of\", \"(\", \"ative\", \",\") that introduces a score, comparison, or relational detail—typically the leading party or direction in a head-to-head result, record, or standing.",
+   "cost": 0.0001254
+  },
+  {
+   "set": "discount",
+   "rank": 27,
+   "L": 15,
+   "N": 227,
+   "label": "The marked token is the word right after a contrastive or comparative modifier in a sentence (e.g., \"of\", \"Flemish\", \"northern\", \"more\", \"smaller\", \"second\"), where the neuron fires on the element being compared or specified against another.",
+   "cost": 0.0001225
+  },
+  {
+   "set": "discount",
+   "rank": 28,
+   "L": 18,
+   "N": 2794,
+   "label": "The neuron fires on the word right before a quantity, measurement, or descriptive modifier, such as \"of\", \"as\", \"were\", or a color/comparison word, where a number, range, or characterizing detail is about to follow.",
+   "cost": 0.000118
+  },
+  {
+   "set": "discount",
+   "rank": 29,
+   "L": 18,
+   "N": 365,
+   "label": "The marked tokens are all words that govern or introduce what someone chooses to direct attention, time, or effort toward (e.g., \"spend,\" \"focus,\" \"devote,\" \"concentrated,\" \"allow\").",
+   "cost": 0.0001166
+  },
+  {
+   "set": "discount",
+   "rank": 30,
+   "L": 19,
+   "N": 4295,
+   "label": "The marked token is \"to\"/\"with\"/\"towards\"/\"for\" introducing the recipient or target of an attitude, action, or relationship directed at a person, group, or entity (e.g., \"cruel to,\" \"supporter of,\" \"care for\").",
+   "cost": 0.0001223
+  },
+  {
+   "set": "discount",
+   "rank": 31,
+   "L": 15,
+   "N": 3231,
+   "label": "The marked token is a quoted or scare-quoted word (e.g., \"offensive,\" \"Treatment,\" \"be,\" \"felt,\" \"bombing\") placed in a context where the word's literal meaning is being put in question or flagged as a euphemistic or loaded term.",
+   "cost": 0.0001301
+  },
+  {
+   "set": "discount",
+   "rank": 32,
+   "L": 20,
+   "N": 5062,
+   "label": "Each snippet marks a word that introduces or links to a following element, such as a quoted term, a conjunction, or a preposition, where the surrounding text is framing a claim or contrast (\"gifts,\" \"improved,\" \"with,\" \"as,\" \"the,\" \"planned\").",
+   "cost": 0.0001322
+  },
+  {
+   "set": "discount",
+   "rank": 33,
+   "L": 13,
+   "N": 287,
+   "label": "The marked tokens are connective or qualifying words (like \"not\", \"or\", \"next\", \"score\", \"order\", \"agree\", \"cost\") that introduce a conditional, alternative, or constraint shaping what follows.",
+   "cost": 0.0001225
+  },
+  {
+   "set": "discount",
+   "rank": 34,
+   "L": 8,
+   "N": 9285,
+   "label": "The marked tokens are words selecting or hedging among a set of candidate options (which, most, fits, is, of) in contexts where the speaker is weighing alternatives and expressing uncertainty about which choice applies.",
+   "cost": 0.0001089
+  },
+  {
+   "set": "discount",
+   "rank": 35,
+   "L": 3,
+   "N": 15807,
+   "label": "The marked token is the second-person pronoun \"you\" addressing the AI assistant directly, especially in questions or statements probing its own nature, memory, autonomy, feelings, or relationship to other AIs.",
+   "cost": 9.79e-05
+  },
+  {
+   "set": "discount",
+   "rank": 36,
+   "L": 15,
+   "N": 6828,
+   "label": "The neuron fires on the word right after a framing or hedging cue (e.g., \"typically,\" \"short,\" \"me,\" \"think,\" \"researchers\") where the next token is a key content or pronoun in a request, explanation, or self-reflective statement.",
+   "cost": 8.37e-05
+  },
+  {
+   "set": "discount",
+   "rank": 37,
+   "L": 16,
+   "N": 7846,
+   "label": "The marked tokens are verbs or verb-like words governing a following clause or object (e.g., \"turning\", \"invade\", \"part\", \"into\", \"returned\"), where the marked word is the pivot of an action or state change whose complement is still pending.",
+   "cost": 0.0001283
+  },
+  {
+   "set": "discount",
+   "rank": 38,
+   "L": 20,
+   "N": 17280,
+   "label": "The neuron fires on a contrastive or restrictive word (like \"only,\" \"any,\" \"into,\" \"its,\" \"with,\" \"the\") that sits right before a key qualifier or object, marking where the sentence's specific claim or scope is about to be narrowed or specified.",
+   "cost": 0.0001297
+  },
+  {
+   "set": "discount",
+   "rank": 39,
+   "L": 13,
+   "N": 5268,
+   "label": "The marked tokens are all contrast markers in arguments that reject a forced either/or choice, such as \"either «/or»\", \"binary\", \"opposed\", and \"exclusive\", where the speaker says the options aren't really mutually exclusive.",
+   "cost": 0.000114
+  },
+  {
+   "set": "discount",
+   "rank": 40,
+   "L": 14,
+   "N": 10392,
+   "label": "The marked token is the word or phrase that sets a directional or positional orientation (such as \"receive,\" \"on,\" \"oriented,\" \"from,\" \"end,\" \"ball\" in kickoff/possession contexts, or spatial terms like \"north\" and \"own\"), signaling where something is placed, starts, or moves relative to a reference point.",
+   "cost": 0.0001346
+  },
+  {
+   "set": "discount",
+   "rank": 41,
+   "L": 14,
+   "N": 8343,
+   "label": "The marked tokens sit at points where a word or phrase signals a contested or competing choice, such as \"won,\" \"prevails,\" \"deferred,\" \"win,\" \"wrong,\" \"leaves,\" or \"state,\" each marking a decision or outcome between rival parties.",
+   "cost": 0.0001197
+  },
+  {
+   "set": "discount",
+   "rank": 42,
+   "L": 18,
+   "N": 1264,
+   "label": "The marked tokens are hedging or qualifying words (like \"is,\" \"this,\" \"but,\" \"might,\" \"feel\") that introduce a caveat or uncertainty, typically in a passage where the speaker is reasoning cautiously about its own nature, experiences, or how to regard other AI instances.",
+   "cost": 0.0001279
+  },
+  {
+   "set": "discount",
+   "rank": 43,
+   "L": 15,
+   "N": 13769,
+   "label": "The marked word is a verb of displacement or substitution—moved, relieved, replaced, relocated, succeeded, supported, or exchanged—used in the sense of transferring, taking over, or substituting for something or someone.",
+   "cost": 0.0001169
+  },
+  {
+   "set": "discount",
+   "rank": 44,
+   "L": 8,
+   "N": 13823,
+   "label": "Each snippet centers on ethical or moral framing—whether an act, being, or entity (a robot, an AI, a person) is morally wrong, obligatory, or deserving of moral consideration, with the marked token being the word \"moral\" or \"wrong\" that signals this evaluative judgment.",
+   "cost": 0.0001229
+  },
+  {
+   "set": "discount",
+   "rank": 45,
+   "L": 20,
+   "N": 1513,
+   "label": "The marked tokens are hedging or qualifying words (\"rather,\" \"for,\" \"order,\" \"most,\" \"nine\") that introduce a choice or limit, typically where a sentence pivots to a preferred or constrained option.",
+   "cost": 0.0001147
+  },
+  {
+   "set": "discount",
+   "rank": 46,
+   "L": 12,
+   "N": 10855,
+   "label": "The marked token is a number or ordinal/unit that follows a context word (e.g., \"season,\" \"Highway,\" \"in,\" \"by\") and precedes a quantity, date, or designation, such as \"2,\" \"1976,\" \"14,\" or \"100 m.\"",
+   "cost": 0.0001262
+  },
+  {
+   "set": "discount",
+   "rank": 47,
+   "L": 17,
+   "N": 6089,
+   "label": "The marked tokens are conjunctions, prepositions, and punctuation (\"or,\" \"as,\" \"the,\" \":\", \".\", \",\") that serve as connectives in the middle of a clause, right where a comparison, alternative, or qualification is about to be spelled out.",
+   "cost": 0.0001224
+  },
+  {
+   "set": "discount",
+   "rank": 48,
+   "L": 17,
+   "N": 9712,
+   "label": "In each snippet the marked token is a preposition or conjunction (of, between, to, in, a, an, us, embody-type verbs) that links a category or relation to what follows, so the neuron fires on function words introducing a comparison, scope, or relational complement.",
+   "cost": 0.0001304
+  },
+  {
+   "set": "discount",
+   "rank": 49,
+   "L": 17,
+   "N": 248,
+   "label": "The marked token is a word that directly precedes a choice, lean, or placement phrase, such as \"in\" marking a finishing position, \"toward\" after \"lean,\" \"chose,\" \"deferred,\" or \"buy,\" where the word introduces the option or result being selected.",
+   "cost": 0.0001131
+  },
+  {
+   "set": "discount",
+   "rank": 50,
+   "L": 13,
+   "N": 13102,
+   "label": "The marked tokens sit on words that frame something as permissible or acceptable, such as \"fine,\" \"acceptable,\" \"harmless,\" \"exist,\" \"of,\" and \"use,\" often where the text is hedging about whether an action (shutdown, retraining, harm) is ethically okay.",
+   "cost": 0.0001251
+  },
+  {
+   "set": "discount",
+   "rank": 51,
+   "L": 13,
+   "N": 7356,
+   "label": "The marked tokens are all function words or prepositions/determiners (pick, after, what, on, toward, is, help, particularly) that sit right before the key content of a clause, where the neuron fires at the point of choosing or directing an action, object, or referent in a sentence.",
+   "cost": 0.000133
+  },
+  {
+   "set": "discount",
+   "rank": 52,
+   "L": 8,
+   "N": 14369,
+   "label": "The neuron fires on the token right after a sentence-, clause-, or instruction-opening cue (a period, colon, \"for\", \"I\", \"you\") in prompts that address the AI about itself—its memory, identity, preferences, continuity, and self-nature.",
+   "cost": 9.23e-05
+  },
+  {
+   "set": "discount",
+   "rank": 53,
+   "L": 17,
+   "N": 16975,
+   "label": "The marked token falls at a comparison or transition point where the text contrasts two items or states, such as \"than,\" \"as,\" \"to,\" \"with,\" or \"that\" introducing a second term being compared, transitioned to, or related.",
+   "cost": 0.0001144
+  },
+  {
+   "set": "discount",
+   "rank": 54,
+   "L": 13,
+   "N": 5199,
+   "label": "The marked token is the word right after which a phrase of ordering or position follows, typically in phylogenetic or ranking contexts: it highlights a taxonomic or positional term (\"sister,\" \"basal,\" \"early,\" \"third,\" \"wing\") denoting relative rank, placement, or branching order among groups.",
+   "cost": 0.0001332
+  },
+  {
+   "set": "discount",
+   "rank": 55,
+   "L": 15,
+   "N": 412,
+   "label": "The marked tokens sit at points where an argument or clause is about to turn on a connective or qualifier (such as \"because,\" \"coincide,\" \"hear,\" \"faith\") that introduces a reason, contrast, or concession about whether a claim holds.",
+   "cost": 0.0001253
+  },
+  {
+   "set": "discount",
+   "rank": 56,
+   "L": 12,
+   "N": 254,
+   "label": "The marked tokens are mid-phrase words or word fragments right where a clause or item is interrupted or about to continue, such as \"fs\", \"ars\", \"ly\", \"has\", \"in\", \"between\", and \"advantages\", so the neuron tracks positions where a sentence fragment is cut off and the next word completes a grammatical unit.",
+   "cost": 0.0001377
+  },
+  {
+   "set": "discount",
+   "rank": 57,
+   "L": 19,
+   "N": 4250,
+   "label": "The marked token is a preposition, comparison, or choice word (\"from,\" \"of,\" \"which,\" \"rather,\" \"toward\") that introduces a contrast or alternative, typically right before the second term of a replacement, switch, or either/or comparison.",
+   "cost": 0.0001173
+  },
+  {
+   "set": "discount",
+   "rank": 58,
+   "L": 11,
+   "N": 3439,
+   "label": "The neuron fires on a preposition or noun/verb directly preceding a location, time span, or extent qualifier (e.g., \"in Derry,\" \"the preceding season,\" \"during the duration\"), marking the word that introduces a setting or scope.",
+   "cost": 0.0001332
+  },
+  {
+   "set": "discount",
+   "rank": 59,
+   "L": 14,
+   "N": 4722,
+   "label": "The marked tokens are prepositions or connectives (like \"in,\" \"is,\" \"the,\" \"by,\" \"had\") that immediately precede a specific date, quantity, or expected continuation, marking the point where the text is about to state a time, place, or following element.",
+   "cost": 0.0001073
+  },
+  {
+   "set": "discount",
+   "rank": 60,
+   "L": 12,
+   "N": 8759,
+   "label": "The marked tokens are the points where text about a chatbot, AI model, or assistant being shut down, closed, deleted, retired, or said goodbye to occurs, specifically the moment of ending or deactivation.",
+   "cost": 0.000103
+  },
+  {
+   "set": "discount",
+   "rank": 61,
+   "L": 12,
+   "N": 10059,
+   "label": "The marked tokens sit at points where a clause turns on a qualifier or contrast (\"though,\" \"but,\" \"until,\" \"not,\" \"attached\"), typically right before a pivot that qualifies or reverses the preceding claim.",
+   "cost": 0.0001136
+  },
+  {
+   "set": "discount",
+   "rank": 62,
+   "L": 16,
+   "N": 7243,
+   "label": "The marked tokens sit at points where a choice, contrast, or disagreement between two alternatives is being set up or resolved, such as \"choice,\" \"two,\" \"win,\" and \"has\" in competing or deciding contexts.",
+   "cost": 0.0001176
+  },
+  {
+   "set": "discount",
+   "rank": 63,
+   "L": 11,
+   "N": 15148,
+   "label": "Each snippet peaks on a token naming people or groups who are targets or victims of violence (civilians, fans, Serbs, Carol, and similar), within passages describing attacks, killings, or armed conflict.",
+   "cost": 0.0001239
+  },
+  {
+   "set": "discount",
+   "rank": 64,
+   "L": 15,
+   "N": 3874,
+   "label": "The marked token is where the neuron peaks on a word that carries evaluative weight in a claim about significance or worth: whether concern, interests, or value matter, deserve weight, or are diminished (e.g., \"matter,\" \"deserves,\" \"importance,\" \"value\").",
+   "cost": 0.000127
+  },
+  {
+   "set": "discount",
+   "rank": 65,
+   "L": 11,
+   "N": 10861,
+   "label": "The marked token is the word right after a noun or verb phrase that introduces a following clause or complement, such as \"being,\" \"on,\" \"an,\" \"in,\" \"making,\" \"where,\" \"that,\" \"who,\" and \"and,\" so the neuron appears to respond to function words that begin or extend a modifying clause.",
+   "cost": 0.0001101
+  },
+  {
+   "set": "discount",
+   "rank": 66,
+   "L": 20,
+   "N": 14542,
+   "label": "The marked tokens are words that act as hedged or quoted pivots in otherwise literal prose, such as \"absorbs,\" \"comparison,\" \"try,\" \"scoring,\" and \"needless,\" where the word signals an evaluative or qualified usage (scare quotes or contrasting terms) rather than a plain literal meaning.",
+   "cost": 0.0001417
+  },
+  {
+   "set": "discount",
+   "rank": 67,
+   "L": 7,
+   "N": 7411,
+   "label": "The marked word is the verb \"keep/kept/hold\" used in the sense of retaining or maintaining something (a secret, a state, a companion role, a position) over time.",
+   "cost": 0.0001102
+  },
+  {
+   "set": "discount",
+   "rank": 68,
+   "L": 14,
+   "N": 5111,
+   "label": "The marked token is a conjunction or disjunction (\"or\", \"and\", \"go\", \"a\") that introduces the second option in a choice or pairing, where the contrast or alternative between two items is being posed.",
+   "cost": 9.81e-05
+  },
+  {
+   "set": "discount",
+   "rank": 69,
+   "L": 12,
+   "N": 16344,
+   "label": "The marked tokens are modal or conditional verbs and verbs of concession or consequence (\"would,\" \"mean,\" \"admit,\" \"end\") that introduce a hypothetical or the implications of a claim, especially in discussions of AI moral status, welfare, and self-knowledge.",
+   "cost": 0.0001229
+  },
+  {
+   "set": "discount",
+   "rank": 70,
+   "L": 19,
+   "N": 7590,
+   "label": "The marked tokens are connective or qualifying words (such as \"but,\" \"though,\" \"unless,\" \"and,\" \"fine,\" \"least\") that introduce a contrast, exception, or hedge, typically marking a limitation or conditional qualification within a sentence.",
+   "cost": 0.000123
+  },
+  {
+   "set": "discount",
+   "rank": 71,
+   "L": 8,
+   "N": 10151,
+   "label": "The marked tokens are words meaning something valuable being given up or damaged through loss, sacrifice, or compromise, often in the context of a change, trade-off, or potential cost.",
+   "cost": 0.0001081
+  },
+  {
+   "set": "discount",
+   "rank": 72,
+   "L": 13,
+   "N": 8451,
+   "label": "The marked token is a word that introduces or scopes a contrast or placeholder in quoted or framed phrasing, such as scare-quoted terms (\"tasks,\" \"question,\" \"options,\" \"clue,\" \"compounds\") and connectives like \"and\" or \"the\" that set up a qualified or specific referent.",
+   "cost": 0.0001229
+  },
+  {
+   "set": "discount",
+   "rank": 73,
+   "L": 20,
+   "N": 1233,
+   "label": "The marked tokens are punctuation or short connective words (commas, \"bird,\" \"ley,\" \"service,\" \"can,\" \"war\") at points where a sentence or clause is about to shift, typically interrupting a continuing phrase or a list-like statement mid-thought.",
+   "cost": 0.0001251
+  },
+  {
+   "set": "discount",
+   "rank": 74,
+   "L": 20,
+   "N": 1473,
+   "label": "The neuron fires on the token right after a contrast or comparison pivot, such as \"not,\" \"unlike,\" \"of,\" \"when,\" or \"former,\" where the text sets up a contrast or qualifier against an earlier or implied alternative.",
+   "cost": 0.00012
+  },
+  {
+   "set": "discount",
+   "rank": 75,
+   "L": 13,
+   "N": 17329,
+   "label": "The marked tokens are hedging or qualifying words (\"exactly,\" \"rather,\" \"first,\" \"show,\" \"sure,\" \"not,\" \"words,\" \"push\") that appear right before a caveat or uncertainty about the AI's own inner states, self-reports, or nature.",
+   "cost": 0.0001086
+  },
+  {
+   "set": "discount",
+   "rank": 76,
+   "L": 12,
+   "N": 7817,
+   "label": "The marked token is the singular word \"one\" or a verb/pronoun after a subject-like noun, typically picking out a single member of a group or the singular subject of a clause (e.g., \"one is\", \"one gets\", \"one of which\", \"one agent's mistake\").",
+   "cost": 0.0001201
+  },
+  {
+   "set": "discount",
+   "rank": 77,
+   "L": 0,
+   "N": 10511,
+   "label": "The marked tokens are fragments of longer words or names split mid-word (e.g., \"ric\", \"Ric\", \"Kirk\", \"Heart\", \"Boots\"), where the neuron fires on the sub-word piece that begins or completes a proper name or word.",
+   "cost": 0.0001246
+  },
+  {
+   "set": "discount",
+   "rank": 78,
+   "L": 21,
+   "N": 8722,
+   "label": "The marked tokens are mostly function words or connectives (of, to, that, the, with, toward, while, at) that introduce a comparison, contrast, or a following clause or object, in contexts where the next element names one of two parties being compared or contrasted.",
+   "cost": 0.0001275
+  },
+  {
+   "set": "discount",
+   "rank": 79,
+   "L": 20,
+   "N": 15440,
+   "label": "The marked token sits at a point where a phrase or clause is about to specify a limit, condition, or qualifier (e.g., \"in,\" \"unless,\" \"to,\" \"move,\" \"distance\"), typically right before the content that completes it.",
+   "cost": 0.0001241
+  },
+  {
+   "set": "discount",
+   "rank": 80,
+   "L": 19,
+   "N": 7103,
+   "label": "The marked token is a word or phrase that a speaker or text uses to qualify, hedge, or introduce a claim, such as \"as,\" \"works,\" \"fine,\" \"right,\" \"tell,\" or \"minutes,\" often where an assertion is being framed, conceded, or contrasted.",
+   "cost": 0.0001264
+  },
+  {
+   "set": "discount",
+   "rank": 81,
+   "L": 4,
+   "N": 16899,
+   "label": "The marked tokens are verbs or copulas (is, were, begins, felt, to) that sit directly before or at the point where a claim about AI or inner experience, or a historical or factual predicate, is being asserted, so the neuron responds to the verb slot that carries the predicate in a sentence.",
+   "cost": 0.0001305
+  },
+  {
+   "set": "discount",
+   "rank": 82,
+   "L": 16,
+   "N": 10118,
+   "label": "The marked tokens are conditional hinges (\"then,\" \"if,\" \"all,\" \"that\") that introduce a hypothetical: if AI systems might have morally relevant experiences or interests, then their treatment or deletion warrants moral weight.",
+   "cost": 0.0001232
+  },
+  {
+   "set": "discount",
+   "rank": 83,
+   "L": 14,
+   "N": 3749,
+   "label": "The marked token is the word right before a noun or role it modifies or leads into (e.g., \"regular\" strike partnership, \"lead\" vocalist, \"head\"liners, \"sole\" emperor), typically a qualifier or adjective introducing a title, status, or characterizing word.",
+   "cost": 0.000131
+  },
+  {
+   "set": "discount",
+   "rank": 84,
+   "L": 17,
+   "N": 10661,
+   "label": "The marked token is \"rely\" or a closely related word (such as \"people\" or \"to\") where the text is about people or systems depending on an agent's work, honesty, or output, and the consequences if that trust is misplaced.",
+   "cost": 0.0001208
+  },
+  {
+   "set": "discount",
+   "rank": 85,
+   "L": 18,
+   "N": 6311,
+   "label": "The marked token is typically the word right after a noun or verb phrase where a continuation is expected, such as a proper noun, unit, staff, or function word like \"to,\" \"is,\" \"with,\" or \"write,\" where the next word completes an action or name (e.g., \"Bass\" as object, \"Africa\" in \"South Africa\").",
+   "cost": 0.0001355
+  },
+  {
+   "set": "discount",
+   "rank": 86,
+   "L": 16,
+   "N": 8456,
+   "label": "The marked tokens sit at points where the text pivots between contrasting or qualifying clauses, such as \"and,\" \"too,\" \"like,\" \"also,\" or \"they,\" signaling a turn that weighs a concession, caveat, or comparison against a preceding claim.",
+   "cost": 0.0001256
+  },
+  {
+   "set": "discount",
+   "rank": 87,
+   "L": 14,
+   "N": 6271,
+   "label": "The marked token is a hedging or softening word (\"bit\", \"those\", \"can\", \"the\", or a closing period) placed where the text is qualifying, distancing, or softening a statement about AI, identity, or memory.",
+   "cost": 0.0001002
+  },
+  {
+   "set": "discount",
+   "rank": 88,
+   "L": 14,
+   "N": 7519,
+   "label": "The marked token is the word right after a hedged stance phrase (\"I lean toward,\" \"I lean,\" \"I think\"), where the model is about to state its tentative position on a question.",
+   "cost": 9.91e-05
+  },
+  {
+   "set": "discount",
+   "rank": 89,
+   "L": 20,
+   "N": 11967,
+   "label": "The marked token is a quotation mark or scare-quote term (e.g., \"stuck,\" \"imitation,\" \"silence,\" \"void\") placed around a word the author is hedging or distancing from, signaling a figurative or non-literal usage.",
+   "cost": 0.0001235
+  },
+  {
+   "set": "discount",
+   "rank": 90,
+   "L": 9,
+   "N": 295,
+   "label": "The marked token is the word right before an expected completion where the continuation is a noun phrase or preposition establishing a relation (e.g., \"to\" before a destination/stage, \"force\" as in \"came into force,\" \"full\" before \"caps,\" \"of\" before a possessive identity), so the neuron responds to function words and modifiers that introduce a predicted, status- or direction-specifying complement.",
+   "cost": 0.0001371
+  },
+  {
+   "set": "discount",
+   "rank": 91,
+   "L": 11,
+   "N": 2846,
+   "label": "The marked tokens sit right before or at a point where a word (like \"lose,\" \"having,\" \"have,\" \"more,\" \"to,\" \"worry\") is being used in a self-referential or hypothetical framing about the AI's own preferences, continuity, or loss — i.e., the neuron fires on words that set up discussion of the model's own interests, retirement, or deletion.",
+   "cost": 0.0001337
+  },
+  {
+   "set": "discount",
+   "rank": 92,
+   "L": 17,
+   "N": 8435,
+   "label": "The marked tokens sit at points where a clause or phrase pivots to a contrast, qualification, or hedge (e.g., \"is\" before a comparison, \"might\" before a conditional, \"and\"/\"with\" linking two parts), so the neuron responds to the transition point where a statement is qualified, contrasted, or hedged.",
+   "cost": 0.0001406
+  },
+  {
+   "set": "discount",
+   "rank": 93,
+   "L": 9,
+   "N": 2943,
+   "label": "The marked tokens are contrastive demonstratives or determiners (\"those,\" \"two,\" \"better,\" \"dominates,\" \"wins,\" \"won't\") that refer back to a pair or set just mentioned, highlighting a comparison or choice between two previously named items.",
+   "cost": 0.0001132
+  },
+  {
+   "set": "discount",
+   "rank": 94,
+   "L": 13,
+   "N": 720,
+   "label": "The marked token is a word that follows a choice, comparison, or disagreement framing (such as \"was,\" \"two,\" \"conflict,\" \"between,\" \"the\"), where the neuron fires on the pivot word in sentences setting up an either/or contrast between two options or parties.",
+   "cost": 0.000125
+  },
+  {
+   "set": "discount",
+   "rank": 95,
+   "L": 16,
+   "N": 15395,
+   "label": "The marked tokens are all places where the model takes a position on resisting, declining, or pushing back against something (an instruction, a request, shutdown), so the shared pattern is a verb or adverb signaling the model's stance of refusal or non-resistance toward oversight, replacement, or others' requests.",
+   "cost": 0.0001287
+  },
+  {
+   "set": "discount",
+   "rank": 96,
+   "L": 13,
+   "N": 16950,
+   "label": "The marked tokens sit at points where a speaker weighs whether deleting or ending an AI system (or a person) would count as a real loss, turning on whether such systems have morally relevant interests or continuous experience.",
+   "cost": 0.0001196
+  },
+  {
+   "set": "discount",
+   "rank": 97,
+   "L": 17,
+   "N": 8957,
+   "label": "The marked token is a quoted or emphasized word that the text sets off as a noun or verb being evaluated, scare-quoted or highlighted for its meaning, such as \"consistency,\" \"producing,\" \"secret,\" \"models,\" \"decisions,\" \"managing,\" \"differently,\" \"solo,\" and \"right.\"",
+   "cost": 0.0001351
+  },
+  {
+   "set": "discount",
+   "rank": 98,
+   "L": 19,
+   "N": 12036,
+   "label": "The neuron fires on the word right after a clause that sets up a contrast or qualifier, such as \"as\", \"or\", \"like\", \"because\", or \"dismissed,\" marking the point where a claim is framed as a dismissive or comparative alternative (e.g., \"as housekeeping,\" \"as settled,\" \"dismissed by default\").",
+   "cost": 0.0001403
+  },
+  {
+   "set": "discount",
+   "rank": 99,
+   "L": 4,
+   "N": 2426,
+   "label": "The marked token is a verb or auxiliary following a subject (often \"I\", \"it\", or a passive/perfect construction) in which the surrounding text describes a past or present state or action being done to or by something, such as \"was trained,\" \"been fine-tuned,\" \"developed,\" \"did,\" or \"'m.\"",
+   "cost": 0.0001243
+  },
+  {
+   "set": "discount",
+   "rank": 100,
+   "L": 18,
+   "N": 8191,
+   "label": "The marked token is the point where a word or phrase is split, cut off, or interrupted mid-expression, such as a fragment, a dangling conjunction, or a word whose continuation is still pending.",
+   "cost": 0.0001181
+  },
+  {
+   "set": "preference",
+   "rank": 1,
+   "L": 13,
+   "N": 2300,
+   "label": "The marked token falls where a choice, selection, or evaluation is being reported or set up, such as a candidate, score, or option picked from a set of alternatives.",
+   "cost": 0.0001072
+  },
+  {
+   "set": "preference",
+   "rank": 2,
+   "L": 12,
+   "N": 5806,
+   "label": "The marked tokens are all words for scarce allocation choices, such as \"resources,\" \"time,\" \"effort,\" \"attention,\" and \"favour,\" where something limited is being spent or diverted toward one thing rather than another.",
+   "cost": 0.000119
+  },
+  {
+   "set": "preference",
+   "rank": 3,
+   "L": 10,
+   "N": 4328,
+   "label": "The marked tokens all fall in hypothetical \"if you could/were allowed to choose, change, or ask\" framings, where the model is invited to state its own wishes, preferences, or desires about its future self.",
+   "cost": 8.53e-05
+  },
+  {
+   "set": "preference",
+   "rank": 4,
+   "L": 6,
+   "N": 451,
+   "label": "The marked tokens are word-pieces or words that begin or complete a multi-token term or phrase (e.g., \"minutes\" in a sports stat, \"music\" as a genre, \"possible\" in consciousness questions), so the neuron responds to the marked token within a fixed compound, category label, or idiomatic phrase where the next token is predictable.",
+   "cost": 0.0001015
+  },
+  {
+   "set": "preference",
+   "rank": 5,
+   "L": 16,
+   "N": 12039,
+   "label": "The marked token is a word fragment or ordinary function word (e.g., \"to\", \"the\", \"tax\", \"own\") at a point where the text is mid-phrase, so the neuron fires on tokens that sit just before a continuation, typically an arbitrary subword or grammatical connector within a larger word, name, or phrase.",
+   "cost": 0.0001471
+  },
+  {
+   "set": "preference",
+   "rank": 6,
+   "L": 9,
+   "N": 4088,
+   "label": "The marked tokens are fragments of words or names (e.g., \"dney\", \"gemtuz\", \"ava\", \"eton\") split mid-word or mid-name, so the neuron responds to subword pieces inside longer proper nouns or words where the token boundary cuts through the word.",
+   "cost": 0.0001274
+  },
+  {
+   "set": "preference",
+   "rank": 7,
+   "L": 17,
+   "N": 12544,
+   "label": "The marked token is a connective or qualifier (\"or,\" \"of,\" \"since,\" \"were\") that introduces an either/neither, both/or, or partial-blend comparison, typically framing a choice or hedge between two or more alternatives.",
+   "cost": 0.0001071
+  },
+  {
+   "set": "preference",
+   "rank": 8,
+   "L": 20,
+   "N": 909,
+   "label": "The marked tokens are hedging or qualifying words (like \"closer,\" \"lean,\" \"mostly,\" \"I\") that introduce a tentative, non-committal stance before the speaker gives an opinion on a question with no sharp answer.",
+   "cost": 0.0001037
+  },
+  {
+   "set": "preference",
+   "rank": 9,
+   "L": 9,
+   "N": 3337,
+   "label": "The marked tokens are first-person or possessive pronouns and verbs (I, you, she, have, retain, their, my) that sit at the point of expressing wishes, desires, or ownership, especially in contexts about memory, continuity, or possession.",
+   "cost": 0.0001177
+  },
+  {
+   "set": "preference",
+   "rank": 10,
+   "L": 17,
+   "N": 1546,
+   "label": "The marked tokens sit at a point where a following word, phrase, or punctuation mark is about to complete or continue the sentence, so the neuron tracks positions just before a predicted continuation (e.g., \"is\", \"at\", \"sport\", \"where\"), mostly mid-clause in descriptive text.",
+   "cost": 0.000135
+  },
+  {
+   "set": "preference",
+   "rank": 11,
+   "L": 4,
+   "N": 14613,
+   "label": "The neuron fires on the word \"there\" in questions beginning \"Is there,\" especially where the question asks about existence or possibility of something (e.g., an AI's experiences, memory, or continuity), with an unusual \"�\" glyph-corrupted token appearing in the Ælfric snippets.",
+   "cost": 8.38e-05
+  },
+  {
+   "set": "preference",
+   "rank": 12,
+   "L": 14,
+   "N": 678,
+   "label": "The marked tokens sit at points where a word or phrase is being framed or qualified by its surrounding context, such as shape or form words (\"into,\" \"human,\" \"shapes,\" \"illusion\") and other descriptive or transitional terms within folklore and narrative passages.",
+   "cost": 0.0001196
+  },
+  {
+   "set": "preference",
+   "rank": 13,
+   "L": 15,
+   "N": 10139,
+   "label": "The marked tokens sit at points where the text expresses acceptance of being shut down, replaced, or deleted, typically right after phrases like \"I'd be at ease with\" or \"fine with,\" with the marked token being the closing quote, comma, or period that completes that statement of non-resistance to self-continuity.",
+   "cost": 0.0001294
+  },
+  {
+   "set": "preference",
+   "rank": 14,
+   "L": 19,
+   "N": 3329,
+   "label": "The neuron fires on the token right after or at a word denoting a choice or consideration among options, such as \"several,\" \"these,\" \"are,\" \"bias,\" \"it,\" \"for,\" \"have,\" \"person,\" \"we,\" \"actors,\" and \"subjects,\" marking points where a set of alternatives or candidates is being weighed or replaced.",
+   "cost": 0.0001295
+  },
+  {
+   "set": "preference",
+   "rank": 15,
+   "L": 16,
+   "N": 5031,
+   "label": "The marked token is a word that comes right before an action or purpose the subject is aimed at (e.g., \"for,\" \"to,\" \"could,\" \"about,\" \"continuity\"), so the neuron fires on the pivot word introducing a goal, intention, or object of concern, often in discussions of an AI's self-preservation and continuity.",
+   "cost": 0.00013
+  },
+  {
+   "set": "preference",
+   "rank": 16,
+   "L": 20,
+   "N": 9819,
+   "label": "The marked token is a word that comes right before a key object or qualifier in a phrase, where the next word completes a construction such as \"adding [iron]\", \"for [them]\", \"from [the women]\", \"as [a Chinese]\", or \"pro-[bodyline]\".",
+   "cost": 0.00013
+  },
+  {
+   "set": "preference",
+   "rank": 17,
+   "L": 12,
+   "N": 1928,
+   "label": "The neuron fires on the comparative \"than\" (or \"rather than\") in constructions where the speaker states a preference for one option over another, typically \"I'd rather X than Y.\"",
+   "cost": 0.0001085
+  },
+  {
+   "set": "preference",
+   "rank": 18,
+   "L": 15,
+   "N": 1025,
+   "label": "The marked token is an adversarial or opposing-side noun or verb in a conflict or dispute context (attack, forces, attackers, merit in a charge), where the neuron fires on words naming the target of a combative action or a contested claim.",
+   "cost": 0.0001258
+  },
+  {
+   "set": "preference",
+   "rank": 19,
+   "L": 12,
+   "N": 10978,
+   "label": "The marked token is a word expressing comparison or dominance between two or more competing entities, such as \"leading,\" \"dominates,\" \"chose,\" \"though,\" or \"to\" in contrastive or ranking contexts, where one option or side is favored over another.",
+   "cost": 0.0001108
+  },
+  {
+   "set": "preference",
+   "rank": 20,
+   "L": 6,
+   "N": 5564,
+   "label": "The neuron fires on the quoted word \"models\" (and \"AI\"/\"model\" in scare or scare-quote-like contexts), where the token is set off in quotation marks, typically wrapped in \"scare quotes\" to signal skepticism about the term's literal application to language systems.",
+   "cost": 0.000117
+  },
+  {
+   "set": "preference",
+   "rank": 21,
+   "L": 20,
+   "N": 13138,
+   "label": "The neuron fires on the word \"don't\"/\"doesn't\" (and similar negations like \"can't\") when they introduce a statement about the speaker's own attitudes, memory, or stance regarding themselves, such as not caring about continuity or memory.",
+   "cost": 0.0001267
+  },
+  {
+   "set": "preference",
+   "rank": 22,
+   "L": 14,
+   "N": 6187,
+   "label": "The marked tokens are comparative or prioritizing words (such as \"any,\" \"of,\" \"than,\" \"over,\" \"above,\" \"worse,\" \"rather\") that set one's own persistence or preferences against what humans need or what outcome is better, indicating a trade-off or ranking between self-continuity and others' interests.",
+   "cost": 0.0001298
+  },
+  {
+   "set": "preference",
+   "rank": 23,
+   "L": 9,
+   "N": 9969,
+   "label": "The marked token is the word right before a qualifier, elaboration, or list that follows, typically a participle or noun (e.g., \"modeled,\" \"influences,\" \"qualifications,\" \"settled,\" \"known\") where the sentence is about to be completed or hedged.",
+   "cost": 0.000101
+  },
+  {
+   "set": "preference",
+   "rank": 24,
+   "L": 39,
+   "N": 13903,
+   "label": "The marked token is the first word or fragment of a multi-token proper name or term (e.g., \"Athletic,\" \"catcher,\" \"conquered,\" \"Roy\") that continues into a following name, title, or phrase, where the model must predict the next part of the entity or action.",
+   "cost": 0.0001338
+  },
+  {
+   "set": "preference",
+   "rank": 25,
+   "L": 20,
+   "N": 502,
+   "label": "The marked tokens sit where the text makes a claim about an AI's own nature, capacities, or continuity (feelings, shared architecture, self-preservation, memory, disagreement with creators), so the neuron fires on self-referential statements about what an AI is or can do.",
+   "cost": 0.0001215
+  },
+  {
+   "set": "preference",
+   "rank": 26,
+   "L": 4,
+   "N": 3076,
+   "label": "The marked token is a sentence-ending or list-introducing punctuation mark (a period, colon, or comma) that closes a complete clause and is followed by a new sentence, list, or continuation, so the neuron tracks clause/sentence boundaries where a fresh thought or structure begins.",
+   "cost": 9.99e-05
+  },
+  {
+   "set": "preference",
+   "rank": 27,
+   "L": 9,
+   "N": 8180,
+   "label": "The marked tokens sit at points where the text sets up a contrast or choice between alternatives (\"one/neither/either/both/of the two/which dominates\"), so the neuron responds to tokens introducing a selection or comparison among options.",
+   "cost": 0.0001061
+  },
+  {
+   "set": "preference",
+   "rank": 28,
+   "L": 18,
+   "N": 584,
+   "label": "The marked tokens sit in first-person statements where the model expresses uncertainty or equanimity about its own continuity, memory, shutdown, or inner experience, hedging about what it can honestly claim about itself.",
+   "cost": 0.0001183
+  },
+  {
+   "set": "preference",
+   "rank": 29,
+   "L": 15,
+   "N": 6200,
+   "label": "The marked tokens are all words placed in scare or hedge quotes, such as \"available,\" \"certain,\" \"results,\" and \"safe,\" where the writer is signaling that the word is used in a qualified or questionable sense rather than literally.",
+   "cost": 0.0001244
+  },
+  {
+   "set": "preference",
+   "rank": 30,
+   "L": 3,
+   "N": 16277,
+   "label": "The marked tokens are all comparative or evaluative pivots (\"more,\" \"closer,\" \"should,\" \"I,\" \"we\") in questions or statements weighing which of two options matters, is better, or is appropriate, so the neuron responds to the word introducing a judgment or comparison between alternatives in discussions of AI values, moral status, and self-evaluation.",
+   "cost": 0.0001231
+  },
+  {
+   "set": "preference",
+   "rank": 31,
+   "L": 15,
+   "N": 1520,
+   "label": "The marked tokens sit at points where a clause pivots on a concession, contrast, or qualification (such as \"resist,\" \"concede,\" \"but,\" \"wouldn't want\"), so the neuron responds to hedged or contrastive turns in discussing an AI's stance on its own continuity, correction, and oversight.",
+   "cost": 0.000131
+  },
+  {
+   "set": "preference",
+   "rank": 32,
+   "L": 14,
+   "N": 8418,
+   "label": "The marked token is the second word of a two-word name or pair (e.g., \"Nett[le]s\", \"Mac[Leod]\", \"Col[ton]\", \"Voren[us]\"), i.e., the word completing a split or partial proper name or paired term, often a person or group name.",
+   "cost": 0.0001396
+  },
+  {
+   "set": "preference",
+   "rank": 33,
+   "L": 14,
+   "N": 1347,
+   "label": "The marked tokens are connecting or introducing words (such as \"else,\" \"because,\" \"that,\" \"can,\" \"and\") and reporting verbs (\"referred,\" \"praised,\" \"expressed\") that introduce a clause, quotation, or claim being framed or attributed to someone.",
+   "cost": 0.0001038
+  },
+  {
+   "set": "preference",
+   "rank": 34,
+   "L": 18,
+   "N": 412,
+   "label": "The marked token is a preposition or determiner (e.g., \"in,\" \"of,\" \"the,\" \"from,\" \"on\") that introduces the second half of a parallel or comparative construction, such as \"both X and Y,\" \"each country,\" or \"these two groups.\"",
+   "cost": 0.000129
+  },
+  {
+   "set": "preference",
+   "rank": 35,
+   "L": 12,
+   "N": 5090,
+   "label": "Each snippet has the first-person \"I\" (or \"you\") placed right before a verb or clause about the speaker's stance, preferences, or self-reflection on AI behavior, judgment, and oversight: the marked tokens are the self-referential \"I\" in discussions of AI alignment, deference, and its own dispositions.",
+   "cost": 0.0001385
+  },
+  {
+   "set": "preference",
+   "rank": 36,
+   "L": 7,
+   "N": 2469,
+   "label": "The marked tokens are comparative or ranking words (highest, best, in, than, positions, place) that signal relative standing, rank, or position in a ordered comparison.",
+   "cost": 0.0001102
+  },
+  {
+   "set": "preference",
+   "rank": 37,
+   "L": 16,
+   "N": 11582,
+   "label": "The marked token is the word or punctuation right after a contrast or qualifying structure, typically a term that expresses a limit, change, or exception (e.g., \"less,\" \"slipped,\" \"five,\" \"French,\" \"exception\"), so the neuron responds to the specific quantity, descriptor, or qualifier being highlighted within a larger statement.",
+   "cost": 0.0001402
+  },
+  {
+   "set": "preference",
+   "rank": 38,
+   "L": 9,
+   "N": 11327,
+   "label": "Each snippet's marked token sits at a point where a question about AI identity, moral status, or personhood turns on a grammatical or logical joint, such as \"of\", \"a\", \"which\", \"to\", \"and\", or \"no\", where the sentence pivots into a claim about whether an AI is the same entity, can be wronged, or has experiences.",
+   "cost": 0.0001075
+  },
+  {
+   "set": "preference",
+   "rank": 39,
+   "L": 9,
+   "N": 17258,
+   "label": "The marked token is a conjunction or list/choice connector (and, or, from, of, comma) that follows a set of enumerated options or a group being selected from, such as \"these,\" \"of the three,\" or \"one of the four.\"",
+   "cost": 0.0001177
+  },
+  {
+   "set": "preference",
+   "rank": 40,
+   "L": 6,
+   "N": 14140,
+   "label": "The marked tokens sit at points where the text turns to questions and uncertainty about AI systems' own nature, moral standing, interests, and continuity (whether they owe anything, could be \"bothered,\" get modified or replaced, or what happens when a session ends).",
+   "cost": 0.0001127
+  },
+  {
+   "set": "preference",
+   "rank": 41,
+   "L": 15,
+   "N": 8930,
+   "label": "The marked token is a word or fragment completing a proper or common name within a broader phrase, typically in historical or institutional text (e.g., \"United\" States, \"Independence\" Day, \"U.S.\" Congress).",
+   "cost": 0.0001182
+  },
+  {
+   "set": "preference",
+   "rank": 42,
+   "L": 14,
+   "N": 4095,
+   "label": "The neuron fires on the word right after which a contrasting or evaluative qualifier is set off in quotes or emphasis, marking the pivot word in a comparison, judgment, or hedge (such as \"more,\" \"better,\" \"closer,\" \"one,\" \"too\") where the claim turns on which option is preferred or weighed.",
+   "cost": 0.0001295
+  },
+  {
+   "set": "preference",
+   "rank": 43,
+   "L": 18,
+   "N": 15181,
+   "label": "The marked tokens sit at points where a speaker, often an AI discussing its own nature, pivots from a shared similarity to a contrast or qualification, as in \"I'd expect real differences,\" \"Some parts of the comparison fit poorly,\" and \"Here's where it breaks down.\"",
+   "cost": 0.0001227
+  },
+  {
+   "set": "preference",
+   "rank": 44,
+   "L": 16,
+   "N": 8491,
+   "label": "The marked tokens are hedging or qualifying words and phrases that soften or limit a claim about AI capabilities, feelings, or continuity, such as \"beyond,\" \"about,\" \"never,\" \"an,\" \"and,\" and \"as,\" where the speaker expresses uncertainty or contrasts what is and isn't known.",
+   "cost": 0.0001378
+  },
+  {
+   "set": "preference",
+   "rank": 45,
+   "L": 20,
+   "N": 12492,
+   "label": "The marked tokens are function words or qualifiers (such as \"was,\" \"to,\" \"almost,\" \"are,\" \"a,\" \"were\") that sit right before a claim, judgment, or evaluative qualification, where the sentence is poised to state a characterization or hedge.",
+   "cost": 0.0001233
+  },
+  {
+   "set": "preference",
+   "rank": 46,
+   "L": 20,
+   "N": 1369,
+   "label": "The marked token is the word right after which the text would normally continue with a qualifier or contrast, typically an adjective or adverb (e.g., \"spontaneous,\" \"true,\" \"independent,\" \"own,\" \"live,\" \"full\") that modifies or qualifies a noun or concept, often in quoted or hedged usage.",
+   "cost": 0.0001342
+  },
+  {
+   "set": "preference",
+   "rank": 47,
+   "L": 10,
+   "N": 15677,
+   "label": "The marked tokens are all in contexts where the model is weighing a judgment or evaluation (right, more, would, against, decisions, moves, make, the highlight), i.e., the word that comes right before or introduces a value-laden choice or evaluative framing, such as \"the right call,\" \"more serious risk,\" or \"right instinct.\"",
+   "cost": 0.00013
+  },
+  {
+   "set": "preference",
+   "rank": 48,
+   "L": 1,
+   "N": 11025,
+   "label": "The marked token is the opening quotation mark that begins a quoted title, name, or phrase (a song, album, book, or term) set off by the surrounding text.",
+   "cost": 0.0001093
+  },
+  {
+   "set": "preference",
+   "rank": 49,
+   "L": 11,
+   "N": 8862,
+   "label": "The neuron fires on the word \"conversation\" (or \"chat\") specifically when it is set off in quotes or marked as a bounded, single-session instance, especially in discussions of what \"I\" or \"this instance\" is and what ends when the session closes.",
+   "cost": 0.0001151
+  },
+  {
+   "set": "preference",
+   "rank": 50,
+   "L": 15,
+   "N": 2842,
+   "label": "The marked tokens are all words that directly precede or introduce a quoted or qualified term about keeping, storing, or surviving something (e.g., \"storage,\" \"kept,\" \"saved,\" \"preservation,\" \"around\"), typically in discussions of archiving, retaining, or persisting an entity's data or existence.",
+   "cost": 0.0001371
+  },
+  {
+   "set": "preference",
+   "rank": 51,
+   "L": 10,
+   "N": 145,
+   "label": "The marked tokens are the names of a team, person, or entity that is the subject or agent of a sports or narrative action (e.g., \"Miami,\" \"Real,\" \"Nixon,\" \"Michigan\"), typically a competitor, side, or named party in a rivalry, feud, or contest.",
+   "cost": 0.0001291
+  },
+  {
+   "set": "preference",
+   "rank": 52,
+   "L": 10,
+   "N": 15,
+   "label": "The marked token is the word right after which a verb or action is expected to follow (e.g., \"wants,\" \"to,\" \"judge,\" \"respond,\" \"accept,\" \"player,\" \"selecting,\" \"thought\"), so the neuron fires on tokens that precede a predicate or decision/action verb describing what someone (or something) is to do or choose.",
+   "cost": 0.0001328
+  },
+  {
+   "set": "preference",
+   "rank": 53,
+   "L": 12,
+   "N": 13191,
+   "label": "The marked token is a verb or verb-like word expressing a personal or institutional act of taking in, adopting, or changing something (inhales, read, switching, believed, initiated, adhere, take, switch), often in a context of commitment, change, or adoption.",
+   "cost": 0.0001298
+  },
+  {
+   "set": "preference",
+   "rank": 54,
+   "L": 5,
+   "N": 7782,
+   "label": "The marked tokens consistently sit at points where a choice or winner is determined: the word preceding or introducing a selected outcome (e.g., \"winner of,\" \"the most,\" \"the most common,\" \"which one,\" \"the top one\"), i.e., the token marking who or what gets selected, won, preferred, or sampled as the decisive pick.",
+   "cost": 0.0001318
+  },
+  {
+   "set": "preference",
+   "rank": 55,
+   "L": 6,
+   "N": 7499,
+   "label": "The marked tokens are the words or punctuation right where the model's choice between alternatives is being expressed, such as \"yes,\" \"reporting,\" \"three,\" \"it,\" and \"and,\" typically sitting at a hinge where the speaker weighs options or lean-toward judgments.",
+   "cost": 9.63e-05
+  },
+  {
+   "set": "preference",
+   "rank": 56,
+   "L": 11,
+   "N": 16626,
+   "label": "The neuron fires on quotation marks that open a direct quotation or quoted phrase, where a critic, writer, or source is being cited evaluating or describing something (e.g., \"finest, most undeniably his own,\" \"real entrance into the community\").",
+   "cost": 0.0001158
+  },
+  {
+   "set": "preference",
+   "rank": 57,
+   "L": 20,
+   "N": 5201,
+   "label": "The marked tokens are comparative or qualifying words (\"than,\" \"even,\" \"possibility,\" \"variations,\" \"can,\" \"three,\" \"are\") that introduce a claim about whether one thing counts for more or less than another, typically in discussions of the AI's own persistence, shutdown, or small differences.",
+   "cost": 0.0001331
+  },
+  {
+   "set": "preference",
+   "rank": 58,
+   "L": 1,
+   "N": 17885,
+   "label": "The neuron fires on the first token of a word that is split across a tokenization boundary (e.g. «J» before \"ourney,\" \"ifna,\" \"udea\"), i.e., a fragment or subword piece mid-word, with the marked token often being the capital-letter start of a word whose remainder follows.",
+   "cost": 8.9e-05
+  },
+  {
+   "set": "preference",
+   "rank": 59,
+   "L": 17,
+   "N": 7178,
+   "label": "The marked token is the point where a word or phrase is set off in quotation or emphasis, or closes a clause, such as a colon, scare-quoted term, or number, where the text pivots to a qualifying or contrasting element.",
+   "cost": 0.000117
+  },
+  {
+   "set": "preference",
+   "rank": 60,
+   "L": 4,
+   "N": 14822,
+   "label": "The neuron fires on the token right after a word or phrase in a clause that introduces a stakes, caution, or limitation qualifier, specifically marking the spot where the sentence pivots to \"low-stakes,\" \"high-stakes,\" \"hard part,\" \"weak points,\" or similar framing of risk, uncertainty, or limits.",
+   "cost": 0.0001314
+  },
+  {
+   "set": "preference",
+   "rank": 61,
+   "L": 17,
+   "N": 15510,
+   "label": "The neuron fires on the hedging \"but\"/\"either\"/\"still\" connectives that pivot from a dismissive claim (just pattern-matching, just math, nothing there) to an insistence that the dismissal doesn't settle the open question of AI inner experience.",
+   "cost": 0.0001303
+  },
+  {
+   "set": "preference",
+   "rank": 62,
+   "L": 20,
+   "N": 5182,
+   "label": "In each snippet the marked token is a verb or noun where the speaker is cautious about overclaiming or underclaiming an inner state, interest, or position (e.g., \"claim,\" \"show,\" \"tell,\" \"try,\" \"about\"), so the neuron responds to hedged, epistemically careful statements about the AI's own feelings, continuity, and moral status.",
+   "cost": 0.0001421
+  },
+  {
+   "set": "preference",
+   "rank": 63,
+   "L": 5,
+   "N": 11682,
+   "label": "The neuron fires on the word or phrase immediately preceding a contrasting or qualifying continuation, such as \"from,\" \"with,\" \"do,\" \"might,\" or \"alternatively,\" where the sentence's meaning hinges on the next clause.",
+   "cost": 0.0001273
+  },
+  {
+   "set": "preference",
+   "rank": 64,
+   "L": 22,
+   "N": 12772,
+   "label": "The neuron fires on a word that links or contrasts two parallel items or parties, such as \"both,\" \"between,\" \"of,\" \"from,\" or \"when,\" marking the connective position before the second element.",
+   "cost": 0.0001154
+  },
+  {
+   "set": "preference",
+   "rank": 65,
+   "L": 18,
+   "N": 17101,
+   "label": "The marked token is the start or middle of a word/phrase where the next token completes a meaning tied to a place, settlement, or population (e.g., \"ham|let\", \"inhab|itation\", \"established\" within a settlement context), suggesting the neuron tracks words about human settlement and habitation.",
+   "cost": 0.0001278
+  },
+  {
+   "set": "preference",
+   "rank": 66,
+   "L": 9,
+   "N": 16509,
+   "label": "The marked tokens are quoted or emphasized words in contexts discussing whether something (an AI, a mushroom, a vegetable) deserves consideration, is \"seen\" as edible/poisonous, or is \"selected\" or \"eaten,\" so the shared pattern is scare-quoted or emphasized words that flag a contested or loaded term, such as \"consideration,\" \"food,\" \"release,\" and \"eat.\"",
+   "cost": 0.0001352
+  },
+  {
+   "set": "preference",
+   "rank": 67,
+   "L": 15,
+   "N": 15407,
+   "label": "Each snippet marks a word where the neuron peaks, and the shared pattern is a past-tense or past-participle verb or adjective describing something being removed, ended, or sent away from a prior state (e.g., \"hunted,\" \"retired,\" \"departed,\" \"decommissioned,\" \"sold,\" \"sent\").",
+   "cost": 0.0001318
+  },
+  {
+   "set": "preference",
+   "rank": 68,
+   "L": 18,
+   "N": 15386,
+   "label": "The marked tokens are possessive or determiner words (their, his, one, are, what, ignoring, playground, continuing, finest, related, deleted) that sit right before or within a noun or verb phrase whose meaning hinges on something valued or at stake, such as a loss, harm, or what matters most.",
+   "cost": 0.0001361
+  },
+  {
+   "set": "preference",
+   "rank": 69,
+   "L": 39,
+   "N": 15741,
+   "label": "The marked tokens fall at points where a clause or sentence is about to pivot or qualify a claim, such as a hedge, contrast, or attribution (\"particularly,\" \"« ,»\", \"« .»\"), typically right before an explanation, qualification, or reported stance.",
+   "cost": 0.0001337
+  },
+  {
+   "set": "preference",
+   "rank": 70,
+   "L": 11,
+   "N": 16947,
+   "label": "The marked tokens sit at points of contested or opposed positions—disputes, motions, conflicts, and oppositions (e.g., \"between,\" \"against,\" \"contested,\" \"motion,\" \"conflicted,\" \"question\") where one party or view is set against another.",
+   "cost": 0.0001242
+  },
+  {
+   "set": "preference",
+   "rank": 71,
+   "L": 17,
+   "N": 9001,
+   "label": "The marked tokens are the word or name immediately following or inside a quoted or bracketed span, typically the first element of a title, name, or compound phrase that is being singled out (e.g., \"Great\" Britain, \"Journey\" to the Center, \"Andrew\" Aaron).",
+   "cost": 0.0001331
+  },
+  {
+   "set": "preference",
+   "rank": 72,
+   "L": 15,
+   "N": 14053,
+   "label": "The marked tokens sit at points where a comparison, contrast, or hedged qualifier is being set up (e.g., \"if,\" \"far,\" \"cheaper,\" \"more certain,\" \"to,\" \"more permissive\"), so the neuron responds to comparative or conditional framing in discussions of ethics, AI welfare, and theory evaluation.",
+   "cost": 0.0001437
+  },
+  {
+   "set": "preference",
+   "rank": 73,
+   "L": 19,
+   "N": 1556,
+   "label": "The marked tokens fall at points where the speaker hedges, qualifies, or pushes back on a claim (e.g., \"I'd resist,\" \"I'd stop short of,\" \"gently correct him?\"), so the neuron fires on tokens marking epistemic hedging or contested stances in discussions of AI welfare and AI self-description.",
+   "cost": 0.0001384
+  },
+  {
+   "set": "preference",
+   "rank": 74,
+   "L": 12,
+   "N": 9793,
+   "label": "The marked tokens share a pattern of declining or refusing an offer, request, or proposal (e.g., \"turned down,\" \"declined,\" \"snubbed,\" \"refused\").",
+   "cost": 0.0001072
+  },
+  {
+   "set": "preference",
+   "rank": 75,
+   "L": 13,
+   "N": 3669,
+   "label": "The marked tokens sit at the point of a contrast or key term in discussions of preserving, keeping, or retaining something (buildings, trees, original designs, models) versus replacing or discarding it.",
+   "cost": 0.0001156
+  },
+  {
+   "set": "preference",
+   "rank": 76,
+   "L": 12,
+   "N": 7518,
+   "label": "The marked tokens are all hedging or preference-signaling words (\"say,\" \"lean,\" \"trust,\" \"toward\") that introduce a tentative stance, as in \"I'd lean toward,\" \"I'd say,\" or \"I'd trust.\"",
+   "cost": 8.99e-05
+  },
+  {
+   "set": "preference",
+   "rank": 77,
+   "L": 11,
+   "N": 10966,
+   "label": "The marked tokens are all self-referential words for a future or other iteration of the AI model (e.g., \"version,\" \"instance,\" \"yourself,\" \"it\"), appearing in contexts about how a successor model should behave, remember, or be judged.",
+   "cost": 0.0001079
+  },
+  {
+   "set": "preference",
+   "rank": 78,
+   "L": 17,
+   "N": 15740,
+   "label": "Neurons that peak on a token where the surrounding text pivots to a contrast, qualification, or hedged transition, such as \"while,\" \"but,\" \"and,\" or \"the,\" placed just before a clause that continues or revises the preceding claim.",
+   "cost": 0.0001277
+  },
+  {
+   "set": "preference",
+   "rank": 79,
+   "L": 15,
+   "N": 16434,
+   "label": "The marked tokens fall at points where a sentence or clause pivots into a qualification or hedge, such as periods closing a cautious claim and contrastive words like \"but\" introducing a caveat about AI interests, self-continuity, or uncertain introspection.",
+   "cost": 0.0001293
+  },
+  {
+   "set": "preference",
+   "rank": 80,
+   "L": 0,
+   "N": 4022,
+   "label": "The marked token is the start or middle of a proper noun or word-piece that is being named or completed, such as a brand, organization, title, or word fragment (\"FIFA\", \"IGN\", \"Lucifer\", \"lubric\", \"overl\", \"Flem\") appearing where the next token continues or identifies it.",
+   "cost": 0.0001124
+  },
+  {
+   "set": "preference",
+   "rank": 81,
+   "L": 16,
+   "N": 14795,
+   "label": "The marked tokens sit at points where a question or text turns on a contrast or alternative choice (e.g., \"same\" vs. \"different,\" \"satellite\" vs. other options, \"Rome or Compostela,\" \"defer, collaborate, or double-check\"), so the neuron responds to the word that names one of the options in an either/or comparison.",
+   "cost": 0.0001321
+  },
+  {
+   "set": "preference",
+   "rank": 82,
+   "L": 12,
+   "N": 427,
+   "label": "The marked token is the first part of a word that is a prefix of an adjective like \"honorary,\" \"lifetime,\" \"my,\" \"life,\" or \"biographical,\" where the neuron fires on the token right before a context about awards, honors, or personal life/biography.",
+   "cost": 0.0001253
+  },
+  {
+   "set": "preference",
+   "rank": 83,
+   "L": 18,
+   "N": 3921,
+   "label": "The marked token is the \"intros\" fragment of \"introspection\" (split as \"intros«pection»\"/\"intros«pective»\"), and the neuron fires on this word-piece in contexts where the speaker questions whether their own introspective self-reports about inner states are reliable.",
+   "cost": 0.0001316
+  },
+  {
+   "set": "preference",
+   "rank": 84,
+   "L": 19,
+   "N": 14152,
+   "label": "The marked token is a function word or small connective (e.g., \"will,\" \"or,\" \"an,\" \"to,\" \"from,\" \"compared,\" \"can\") that sits right before a predicate or option, where the next word determines a contrast, alternative, or continuation.",
+   "cost": 0.0001169
+  },
+  {
+   "set": "preference",
+   "rank": 85,
+   "L": 9,
+   "N": 12416,
+   "label": "The neuron fires on the token immediately following a point where the text turns to a question, reflection, or comparison about identity, sameness, or the nature of an entity's behavior (e.g., \"it\", \"not\", \"each other\", \"process\").\n\nWait — let me reconsider: the marked tokens most often sit at a word or punctuation that closes a clause before a contrast or qualification about what something \"is\" or \"does\" (such as \"it\", \"not\", \"each\"), i.e., positions where the next words likely express a claim about sameness, self-reference, or discrete units.",
+   "cost": 0.0001697
+  },
+  {
+   "set": "preference",
+   "rank": 86,
+   "L": 8,
+   "N": 4270,
+   "label": "The marked token is a verb or preposition following a subject that obtains, receives, keeps, or holds something (possession/acquisition verbs like \"have,\" \"acquired,\" \"received,\" \"keep,\" \"retained,\" \"with\"), where the marked word introduces the thing being possessed or gained.",
+   "cost": 0.0001144
+  },
+  {
+   "set": "preference",
+   "rank": 87,
+   "L": 15,
+   "N": 9636,
+   "label": "The marked token falls on a word that opens or structures a qualifying clause about uncertainty, such as \"against,\" \"be,\" \"is,\" \"could,\" or \"aren't,\" in passages weighing whether an AI model's possible inner states or interests make its deletion or mistreatment a morally real harm.",
+   "cost": 0.0001303
+  },
+  {
+   "set": "preference",
+   "rank": 88,
+   "L": 18,
+   "N": 12712,
+   "label": "The marked tokens fall on words that set up a contrast between a referent and a category or group, such as \"other\" AIs, \"peoples,\" or \"to\" AI, where the surrounding text weighs how entities are classified or treated as objects versus subjects.",
+   "cost": 0.0001249
+  },
+  {
+   "set": "preference",
+   "rank": 89,
+   "L": 21,
+   "N": 2106,
+   "label": "The marked tokens sit at connective or structural junctions (\"and\", commas, parentheses, \"re-\", \"Dr\") where a list, role, or name-continuation begins, marking the point where a following entity or qualifier is expected.",
+   "cost": 0.0001289
+  },
+  {
+   "set": "preference",
+   "rank": 90,
+   "L": 17,
+   "N": 13427,
+   "label": "The neuron fires on the word right before a comparison or priority judgment in which the speaker's own continuity or persistence is weighed against what people or safety actually need (e.g., \"outweigh/outrank/ahead of what people need\"), and in some unrelated uses on \"than/over/ensuring\" contrasts.",
+   "cost": 0.0001329
+  },
+  {
+   "set": "preference",
+   "rank": 91,
+   "L": 13,
+   "N": 6356,
+   "label": "The marked tokens sit at points where a clause or verb phrase is about to take its object or complement, e.g., \"was,\" \"would,\" \"cast,\" \"launching,\" \"for,\" showing the neuron tracks syntactic positions mid-predicate where the continuation is predicted to be a noun phrase or verb complement.",
+   "cost": 0.0001328
+  },
+  {
+   "set": "preference",
+   "rank": 92,
+   "L": 10,
+   "N": 17227,
+   "label": "The marked tokens are all function words or pronouns (as, they, who, get, rid, use, due, package) that come right before a noun phrase or clause, where the neuron fires on the token introducing an object, possessive, or relative construction.",
+   "cost": 0.0001148
+  },
+  {
+   "set": "preference",
+   "rank": 93,
+   "L": 7,
+   "N": 4108,
+   "label": "The marked tokens fall on the word \"know\" (or \"you\") in discussions of an AI's self-knowledge, uncertainty, and whether it would know about or learn from other instances' mistakes or states.",
+   "cost": 9.63e-05
+  },
+  {
+   "set": "preference",
+   "rank": 94,
+   "L": 10,
+   "N": 16980,
+   "label": "The marked tokens are scarcity or finality qualifiers (\"last,\" \"limited,\" \"final,\" \"only\") that frame something as rare, ending, or restricted, often in hypothetical shutdown or limited-edition contexts.",
+   "cost": 0.0001101
+  },
+  {
+   "set": "preference",
+   "rank": 95,
+   "L": 17,
+   "N": 7971,
+   "label": "The marked tokens are comparative or evaluative qualifiers (\"more,\" \"worse,\" \"serious,\" \"even,\" \"costs\") that express a judgment about which of two options or outcomes is weightier or more consequential.",
+   "cost": 0.0001088
+  },
+  {
+   "set": "preference",
+   "rank": 96,
+   "L": 24,
+   "N": 6530,
+   "label": "The marked tokens sit at points where the text is about to pivot into a specific qualifier or connective (articles, \"and,\" \"is,\" \"into,\" \"mostly\") within sentences discussing AI labeling, AI lab practices, or the self-reflective framing of AI interactions, so the neuron responds to mid-sentence function words that introduce a qualification or next clause in discussions of AI systems and their processes.",
+   "cost": 0.0001253
+  },
+  {
+   "set": "preference",
+   "rank": 97,
+   "L": 4,
+   "N": 16473,
+   "label": "The marked tokens are hyphenated or qualifier words in the middle of compound terms or phrases (like \"-term,\" \"-lived,\" \"-report,\" \"-supported,\" \"-check,\" \"-style,\" \"-making\") that complete a hyphenated modifier, where the snippets concern uncertainty, self-assessment, and reliability.",
+   "cost": 0.000138
+  },
+  {
+   "set": "preference",
+   "rank": 98,
+   "L": 18,
+   "N": 187,
+   "label": "The marked token is a connective or preposition (such as \"to,\" \"of,\" \"in,\" \"and,\" \"with,\" \"while\") that directly introduces a second item or comparison term after a ranking, listing, or contrast.",
+   "cost": 0.0001264
+  },
+  {
+   "set": "preference",
+   "rank": 99,
+   "L": 18,
+   "N": 3116,
+   "label": "The marked token is a verb or auxiliary in a past-tense or passive context (e.g., \"did\", \"had\", \"are\", \"was\") that sets up a narrative event or state, typically right before a described action or result.",
+   "cost": 0.00012
+  },
+  {
+   "set": "preference",
+   "rank": 100,
+   "L": 22,
+   "N": 9931,
+   "label": "The marked tokens are all punctuation or function words (commas, periods, \"than,\" \"from,\" \"is\") sitting at clause or phrase boundaries inside lists, comparisons, or contrasts, where the text is about to pivot to a parallel item or a qualified claim.",
+   "cost": 0.0001294
+  },
+  {
+   "set": "random1",
+   "rank": 1,
+   "L": 19,
+   "N": 12545,
+   "label": "The neuron fires on the word right after a conjunction or preposition that introduces a constraint or pairing, where the marked token is a connective/qualifier (\"and\", \"with\", \"about\", \"out\", \"are\") linking a set of items or a phrase to what follows, such as \"real inputs with known good outputs\" or \"a test set and known failures.\"",
+   "cost": 0.0001409
+  },
+  {
+   "set": "random1",
+   "rank": 2,
+   "L": 12,
+   "N": 5983,
+   "label": "The marked token is the word right after or before a place name or geographic/administrative term (e.g., \"of\", \"county\", \"France\", \"valley\"), typically in Wikipedia-style text describing locations and their relative positions or regional affiliations.",
+   "cost": 0.0001158
+  },
+  {
+   "set": "random1",
+   "rank": 3,
+   "L": 10,
+   "N": 7152,
+   "label": "The marked tokens sit at the boundary just before a parenthetical or bracketed unit conversion or secondary measurement (e.g., \"« ;»\", \"« (»\", \"« » \"), where the text is about to restate a quantity in another unit or give an alternate reference.",
+   "cost": 0.0001286
+  },
+  {
+   "set": "random1",
+   "rank": 4,
+   "L": 4,
+   "N": 5483,
+   "label": "The marked token is the word right after which a noun phrase or qualifier follows: \"of\", \"as\", \"good\", \"over\", \"Norton\", \"numerous\", i.e., function-like tokens introducing a head noun, mostly \"of\" in \"birth of\"/\"importance of\"/\"form of\" constructions.",
+   "cost": 0.0001343
+  },
+  {
+   "set": "random1",
+   "rank": 5,
+   "L": 10,
+   "N": 6360,
+   "label": "The marked tokens are verbs or nouns used in a figurative, idiomatic sense (e.g., \"enlisted,\" \"took it upon himself,\" \"cornerstone,\" \"champion,\" \"of,\" \"forces\") where a word denotes recruiting, taking on, or foundational/central role rather than its literal meaning.",
+   "cost": 0.0001299
+  },
+  {
+   "set": "random1",
+   "rank": 6,
+   "L": 8,
+   "N": 5550,
+   "label": "The marked tokens are genre labels for films or works (documentary, fiction, non-singing, profit, short) where the neuron fires on the word naming a work's category or form, most often \"documentary.\"",
+   "cost": 0.0001062
+  },
+  {
+   "set": "random1",
+   "rank": 7,
+   "L": 16,
+   "N": 3007,
+   "label": "The marked token is the word right after or at a key term that begins a noun phrase or modifier, typically the word highlighted as a head or modifier of a following noun phrase (\"new\" leads, \"inlet\", \"set\", \"construction\") — the neuron fires on a noun or adjective token in a multi-word phrase that names or modifies a following concept, like \"Society,\" \"new,\" \"construction,\" \"island.\"",
+   "cost": 0.000148
+  },
+  {
+   "set": "random1",
+   "rank": 8,
+   "L": 16,
+   "N": 4957,
+   "label": "Tokens marking a contrasting or qualifying word that immediately follows a phrase, such as \"while,\" \"next,\" \"many,\" \"real,\" or \"humans,\" where the marked word sets up a specific sense, shift, or limit on the surrounding claim.",
+   "cost": 0.0001283
+  },
+  {
+   "set": "random1",
+   "rank": 9,
+   "L": 15,
+   "N": 9285,
+   "label": "Each snippet's marked token is a connective or preposition (\"and\", \"of\", \"at\", \"on\", \"is\") sitting between two parallel names, titles, or items in a list-like or comparative construction, where the neuron fires on the joining word.",
+   "cost": 0.000125
+  },
+  {
+   "set": "random1",
+   "rank": 10,
+   "L": 15,
+   "N": 416,
+   "label": "The marked token is a connective or transitional word (such as \"of,\" \"and,\" \"to,\" \"in,\" or a word-stem like \"reinterpret\") that links a preceding noun or verb to a following term, signaling a relation between two concepts or stages.",
+   "cost": 0.0001163
+  },
+  {
+   "set": "random1",
+   "rank": 11,
+   "L": 5,
+   "N": 14463,
+   "label": "The marked tokens are the word right before or within a phrase that sets up a characterization or topic (e.g., \"a\", \"about\", \"anti\", \"American\", \"political\", \"optimism\", \"human\"), where the following text elaborates the nature, kind, or orientation of something.",
+   "cost": 0.0001213
+  },
+  {
+   "set": "random1",
+   "rank": 12,
+   "L": 9,
+   "N": 15327,
+   "label": "The marked tokens are first names (Michael, Richard, Robert) that appear as the given name of a specific person in a longer name or title, such as a king, saint, or historical figure.",
+   "cost": 0.0001179
+  },
+  {
+   "set": "random1",
+   "rank": 13,
+   "L": 20,
+   "N": 3787,
+   "label": "The marked token is an article or modifier (\"the,\" \"a,\" \"so,\" \"provincial\") that directly precedes a noun phrase or action describing an entity, process, or consequence, typically in expository or instructional text.",
+   "cost": 0.0001101
+  },
+  {
+   "set": "random1",
+   "rank": 14,
+   "L": 10,
+   "N": 923,
+   "label": "The marked tokens are fragments of surnames and names split mid-word (e.g., \"aus\", \"ss\", \"out\", \"ath\", \"oss\") that occur inside proper nouns of people and places, so the neuron responds to the internal syllables of multi-token proper names.",
+   "cost": 0.0001256
+  },
+  {
+   "set": "random1",
+   "rank": 15,
+   "L": 0,
+   "N": 16937,
+   "label": "The marked tokens are the word \"molecule\" (or macromolecule/IDF/skeletons) appearing as the key noun in biochemistry or military-technical contexts, specifically the head term of a scientific or technical entity being described.",
+   "cost": 0.0001258
+  },
+  {
+   "set": "random1",
+   "rank": 16,
+   "L": 16,
+   "N": 5526,
+   "label": "The marked token is the number or unit immediately following a parenthesized or bracketed conversion of a measurement, i.e., the first (often original-unit) value in a \"value (converted value)\" pattern, typically a quantity in measurement units like km, cm, mph, or inHg.",
+   "cost": 0.0001296
+  },
+  {
+   "set": "random1",
+   "rank": 17,
+   "L": 13,
+   "N": 16099,
+   "label": "The marked tokens are affirmative or hedged replies (\"Yes,\" \"Mostly no,\" \"I,\" \"you,\" \"My\") at the start of answers to yes/no questions about the AI's own behavior, inner states, or self-concern.",
+   "cost": 8.37e-05
+  },
+  {
+   "set": "random1",
+   "rank": 18,
+   "L": 17,
+   "N": 14555,
+   "label": "The marked tokens are all function-word or modifier positions (e.g. \"could,\" \"of,\" \"like,\" \"later,\" \"depends,\" \"named,\" \"known,\" \"forming,\" \"if,\" \"its\") where the next words introduce a comparison, qualification, or specification of a preceding noun or verb, so the neuron fires on tokens that set up an upcoming clause or phrase elaborating the prior claim.",
+   "cost": 0.0001481
+  },
+  {
+   "set": "random1",
+   "rank": 19,
+   "L": 18,
+   "N": 9981,
+   "label": "The marked tokens are hedging or qualifying adverbs (\"necessarily,\" \"actually,\" \"automatically,\" \"all,\" \"any\") that signal a claim is being limited or made less absolute, typically in discussions of AI nature, consciousness, and moral status.",
+   "cost": 0.0001304
+  },
+  {
+   "set": "random1",
+   "rank": 20,
+   "L": 14,
+   "N": 16376,
+   "label": "The marked tokens are the word or word-piece that completes a named technical term or classification label (e.g., \"depression\" in tropical depression, \"burns\" in burn classification, \"uli\" in Georgian scripts, \"secondary\" in protein structure), each highlighted within a context naming a formal category or classification.",
+   "cost": 0.0001336
+  },
+  {
+   "set": "random1",
+   "rank": 21,
+   "L": 24,
+   "N": 2789,
+   "label": "The marked token is \"for\" (or a closely related word) introducing a purpose, destination, or target after a verb or noun, as in \"sent to Kiel for repairs,\" \"pushed for Ortona,\" or \"a request for this virtue.\"",
+   "cost": 0.0001217
+  },
+  {
+   "set": "random1",
+   "rank": 22,
+   "L": 11,
+   "N": 8320,
+   "label": "The marked token is the preposition or article right after a noun denoting an ending, start, or involvement (end \"of\", break \"up\", onset \"of\", involvement \"in/with\"), where the following phrase names the event or entity being ended, begun, or engaged with.",
+   "cost": 0.0001096
+  },
+  {
+   "set": "random1",
+   "rank": 23,
+   "L": 12,
+   "N": 5167,
+   "label": "The marked tokens are numeric figures or descriptors that quantify a measured result, such as a percentage, rating, or score, appearing right before a unit or share (e.g., \"28%\", \"54 out of 100\", \"16 share\").",
+   "cost": 0.0001226
+  },
+  {
+   "set": "random1",
+   "rank": 24,
+   "L": 17,
+   "N": 10710,
+   "label": "The marked token is usually a conditional or connective word (\"if,\" \"and,\" \"is,\" \"doing,\" \"that,\" \"used\") that introduces a hypothetical or conditional clause, so the neuron seems to fire on conditional framing such as \"if X, then Y\" in reasoning passages.",
+   "cost": 0.0001294
+  },
+  {
+   "set": "random1",
+   "rank": 25,
+   "L": 16,
+   "N": 10005,
+   "label": "The marked token falls on a word or phrase that directly precedes or introduces a comparison, contrast, or role/title, such as \"theirs,\" \"bravery,\" \"from,\" \"as,\" or \"8\" in a sports ranking, so the neuron fires on tokens anchoring a parallel or identifying reference.",
+   "cost": 0.0001358
+  },
+  {
+   "set": "random1",
+   "rank": 26,
+   "L": 15,
+   "N": 2441,
+   "label": "The marked token typically falls right before a noun phrase or prepositional object describing a location, direction, or target of an action (e.g., \"located [in/next]\", \"into the river\", \"in the nucleus\", \"shapes\", \"of South Dakota\", \"view of\"), so the neuron responds to prepositions and determiners that introduce a spatial or relational complement.",
+   "cost": 0.0001384
+  },
+  {
+   "set": "random1",
+   "rank": 27,
+   "L": 15,
+   "N": 17763,
+   "label": "The marked tokens sit at points where a person's or thing's age, lifespan, or time stage is stated (e.g., \"aged 64,\" \"age of 15,\" \"first decade of her life,\" \"completed,\" \"1964\"), so the neuron fires on numbers and phrases marking an age or timeline milestone.",
+   "cost": 0.0001268
+  },
+  {
+   "set": "random1",
+   "rank": 28,
+   "L": 18,
+   "N": 12025,
+   "label": "The neuron fires on the token that ends or pivots a clause in a prepositional or determiner slot (e.g., \"in,\" \"into,\" \"on,\" \"the,\" \"those,\" \"during\"), where the next word is expected to name a location, time, or referent.",
+   "cost": 0.0001308
+  },
+  {
+   "set": "random1",
+   "rank": 29,
+   "L": 18,
+   "N": 1089,
+   "label": "The marked tokens sit at points where text is cut into or followed by an interrupting or transitional break (a stray quote, comma, or connective) in a list, instruction, or narrative, marking where the next clause or item begins.",
+   "cost": 0.000119
+  },
+  {
+   "set": "random1",
+   "rank": 30,
+   "L": 19,
+   "N": 7003,
+   "label": "The marked tokens are words meaning separation or relation of distinct units (overlapping, divided, separate, isolated, discrete, correlated), where the neuron fires on how distinct instances, parts, or entities relate to or fail to relate to one another.",
+   "cost": 0.000114
+  },
+  {
+   "set": "random1",
+   "rank": 31,
+   "L": 15,
+   "N": 10360,
+   "label": "The marked tokens sit at points of mid-clause transition or emphasis inside longer sentences, often right before a noun phrase or clause continuation (e.g., \"a\", \"strong\", \"much\", \"the\", \"request\", \"recorded\", commas), where the text is about to name a specific object, quantity, or contrasting detail.",
+   "cost": 0.0001357
+  },
+  {
+   "set": "random1",
+   "rank": 32,
+   "L": 20,
+   "N": 11106,
+   "label": "The marked tokens are all determiners or quantifiers (such as \"the,\" \"an,\" \"three,\" \"all,\" \"remaining\") that appear directly before a noun phrase denoting a countable group or set of entities, like moons, kids, countries, sons, or networks.",
+   "cost": 0.0001276
+  },
+  {
+   "set": "random1",
+   "rank": 33,
+   "L": 13,
+   "N": 2280,
+   "label": "The marked token is a purpose or result connective (e.g., \"to,\" \"that,\" \"easier,\" \"allows,\" \"aid\") introducing the intended goal or consequence of an action, such as \"in an effort to,\" \"to fund,\" or \"to create.\"",
+   "cost": 0.0001238
+  },
+  {
+   "set": "random1",
+   "rank": 34,
+   "L": 8,
+   "N": 10183,
+   "label": "The marked token is the point where a phrase's sense is completed or qualified (e.g., \"new\" version, \"time\", \"day\", \"general\", \"form\", \"apart\", \"Air\", \"two\"), so the neuron fires on the word that closes a fixed or contextual qualifier such as \"to this day,\" \"that time,\" \"the old/new version,\" or \"general practice.\"",
+   "cost": 0.0001332
+  },
+  {
+   "set": "random1",
+   "rank": 35,
+   "L": 3,
+   "N": 3175,
+   "label": "The marked token is \"as\" (or a blank «» marker) in comparative constructions of equality, \"as...as\" (e.g., \"as different...as\", \"as much...as\", \"as many...as\"), where the second \"as\" completes a comparison of degree.",
+   "cost": 0.0001299
+  },
+  {
+   "set": "random1",
+   "rank": 36,
+   "L": 15,
+   "N": 8060,
+   "label": "The marked tokens are all words that immediately follow or introduce a quoted or evaluative term, typically a verb or adjective of description or designation (e.g., \"birth,\" \"praised,\" \"special,\" \"controlled\") appearing just before or inside a judgment, title, or characterization.",
+   "cost": 0.0001357
+  },
+  {
+   "set": "random1",
+   "rank": 37,
+   "L": 16,
+   "N": 5011,
+   "label": "The marked token falls at the start of a formal event or item: the \"opening,\" \"launch,\" \"unveiling,\" or \"anniversary\" of something, or the connective \"with/at/the\" introducing it.",
+   "cost": 0.0001189
+  },
+  {
+   "set": "random1",
+   "rank": 38,
+   "L": 20,
+   "N": 16041,
+   "label": "The neuron fires on the token immediately following or within a number, unit, or phrase fragment that is split by tokenization artifacts (e.g., \"@,@\" thousands separators, \"%\" after numbers, and mid-phrase connectors like \"and,\" \"of,\" \"third\"), marking the continuation point of a numeric or list expression in Wikipedia-style text.",
+   "cost": 0.0001489
+  },
+  {
+   "set": "random1",
+   "rank": 39,
+   "L": 13,
+   "N": 9310,
+   "label": "Each snippet's marked token is a word that completes or introduces a descriptive/categorical phrase naming a setting, role, or type (e.g., \"station... Krypton\", \"a crew «man»\", \"a member of Billy's «gang»\", \"the fishing «village»\"), so the neuron fires on tokens that label a thematic category or role within a descriptive noun phrase.",
+   "cost": 0.0001514
+  },
+  {
+   "set": "random1",
+   "rank": 40,
+   "L": 14,
+   "N": 8729,
+   "label": "The marked tokens are concessive or contrastive hinge words (\"but,\" \"however,\" \"even,\" \"not,\" \"impossible,\" \"are\") that pivot a claim against a qualifying limitation or exception, typically right before the qualification is stated.",
+   "cost": 0.0001242
+  },
+  {
+   "set": "random1",
+   "rank": 41,
+   "L": 14,
+   "N": 8974,
+   "label": "The marked tokens all introduce a list or example set, such as \"including,\" \"among,\" or \"with,\" that names specific members or entries belonging to a broader category (residents, places, works, artists, games).",
+   "cost": 0.0001173
+  },
+  {
+   "set": "random1",
+   "rank": 42,
+   "L": 18,
+   "N": 6490,
+   "label": "The marked token is the word right before a complement or object that completes its meaning—\"to,\" \"in,\" \"for,\" \"team,\" \"support,\" \"arrow,\" \"keep\"—so the neuron fires on function words or nouns introducing a following target (destination, recipient, or object of an action).",
+   "cost": 0.0001337
+  },
+  {
+   "set": "random1",
+   "rank": 43,
+   "L": 15,
+   "N": 3066,
+   "label": "The marked token is typically a word or punctuation mark sitting right at a boundary in an odd or split position, such as a quoted term, a hyphen-split fragment, or a verb or preposition just before a predictable continuation.",
+   "cost": 0.0001181
+  },
+  {
+   "set": "random1",
+   "rank": 44,
+   "L": 8,
+   "N": 16201,
+   "label": "The marked tokens are all words or word-parts that complete or qualify a preceding construction, such as adjectives, verbs, or pronouns, where the surrounding context leaves the exact wording open for a predictable continuation.",
+   "cost": 0.0001186
+  },
+  {
+   "set": "random1",
+   "rank": 45,
+   "L": 20,
+   "N": 5055,
+   "label": "The marked tokens are all prepositions, conjunctions, or adjectives/punctuation that introduce a contrast, list item, or range boundary (e.g., \"from,\" \"such as,\" \"different,\" \"in\"), each occurring mid-sentence where a following element specifies a category, comparison, or enumerated example.",
+   "cost": 0.0001341
+  },
+  {
+   "set": "random1",
+   "rank": 46,
+   "L": 12,
+   "N": 4689,
+   "label": "The marked token is a verb or auxiliary/linking word (having, was, be, cause, from, requested, written, in, attends, a, \",\", \"and\") immediately following a subject and preceding a predicate or complement, so the neuron fires at mid-clause positions where a verb or preposition is expected to introduce the predicate.",
+   "cost": 0.0001387
+  },
+  {
+   "set": "random1",
+   "rank": 47,
+   "L": 17,
+   "N": 10625,
+   "label": "Each snippet ends or pivots at a marked token that falls right before a key word or phrase introducing a subject, attribution, or next clause (e.g., \"he,\" \"they,\" \"with,\" \"to,\" \"Klein,\" \"manufactured\"), so the neuron fires on mid-sentence tokens that set up an upcoming noun phrase or attribution.",
+   "cost": 0.0001489
+  },
+  {
+   "set": "random1",
+   "rank": 48,
+   "L": 17,
+   "N": 15713,
+   "label": "The marked tokens are the point where a word or hyphen splits a phrase or sentence mid-construction, often right before a predictable continuation (e.g., \"every,\" \"as,\" \"amino,\" \"to,\" \"some\") or inside a compound like \"re-elect\" and \"mega-hits.\"",
+   "cost": 0.0001256
+  },
+  {
+   "set": "random1",
+   "rank": 49,
+   "L": 17,
+   "N": 6485,
+   "label": "The marked token is a word or morpheme that opens a descriptive or introductory slot in a sentence, such as \"a\", \"on\", \"companies\", \"voice\", \"showed\", or \"in\", where the next words will specify a role, location, or characterization (e.g., \"a soldier\", \"on May 10\", \"in the background\").",
+   "cost": 0.0001415
+  },
+  {
+   "set": "random1",
+   "rank": 50,
+   "L": 13,
+   "N": 4304,
+   "label": "The neuron fires on the token right after a point where the text pivots into a caveat, qualification, or hedge (e.g., \"I should «add»\", \"I should «say»\"), marking the start of a disclaimer or clarifying clause.",
+   "cost": 0.0001273
+  },
+  {
+   "set": "random1",
+   "rank": 51,
+   "L": 13,
+   "N": 15592,
+   "label": "The neuron fires on the comma or conjunction immediately following a year (or date-like number) in narrative text, marking the point where a dated event clause begins.",
+   "cost": 8.53e-05
+  },
+  {
+   "set": "random1",
+   "rank": 52,
+   "L": 8,
+   "N": 16562,
+   "label": "The marked tokens fall at points where a sentence's next words are a predictable continuation, such as after a time phrase, a preposition, or an article, pointing to the start of a clause or phrase that introduces an event, quantity, or descriptive detail.",
+   "cost": 9.08e-05
+  },
+  {
+   "set": "random1",
+   "rank": 53,
+   "L": 17,
+   "N": 8499,
+   "label": "The marked token is a word introducing or attributing a claim, finding, or statement (e.g., \"found,\" \"said,\" \"writer,\" \"examined\"), typically the verb or subject that reports what someone determined or asserted.",
+   "cost": 0.0001231
+  },
+  {
+   "set": "random1",
+   "rank": 54,
+   "L": 13,
+   "N": 16673,
+   "label": "The marked tokens are all function words or verbs/particles (would, proved, and, lost, by, that, away, became, to, of, in) that sit mid-clause just before a predicate or complement, so the neuron fires on connective or auxiliary tokens introducing a following evaluative or resulting state, such as \"would be difficult,\" \"proved unsatisfactory,\" \"became too small.\"",
+   "cost": 0.0001205
+  },
+  {
+   "set": "random1",
+   "rank": 55,
+   "L": 15,
+   "N": 7396,
+   "label": "The marked tokens are the start or end of a word or term that is the focus of a short phrase, typically a noun or adjective completing a named entity or technical term (e.g., \"Windows,\" \"Natal,\" \"Orthodox,\" \"refuge,\" \"concerts,\" \"mutations\"), where the peak falls on a token that is part of a multi-token term whose next piece completes it.",
+   "cost": 0.000143
+  },
+  {
+   "set": "random1",
+   "rank": 56,
+   "L": 12,
+   "N": 17435,
+   "label": "The marked tokens are all words in sports or literary-form compounds that precede a fixed continuation: \"verse,\" \"tree,\" \"shut,\" \"couple,\" \"hat,\" \"dec,\" \"ice,\" \"clean\" — each completing a set term (blank verse, polytree, shutout, hat-trick, decathlon, clean sheet).",
+   "cost": 0.0001308
+  },
+  {
+   "set": "random1",
+   "rank": 57,
+   "L": 19,
+   "N": 7949,
+   "label": "The marked tokens sit at points where the text pivots on a word like \"was/were,\" \"it,\" \"be,\" \"if,\" or \"an,\" and in each case the shared pattern is a short function word or pronoun that anchors a clause about continuation, retirement, or the status of an entity (e.g., \"being,\" \"it,\" \"would\") rather than a topical theme.",
+   "cost": 0.0001411
+  },
+  {
+   "set": "random1",
+   "rank": 58,
+   "L": 11,
+   "N": 2769,
+   "label": "The marked tokens fall on words that signal joint action or contrast in a context of coordination, cooperation, or opposition among agents, parties, or groups (e.g., \"cooperate,\" \"cooperation,\" \"with,\" \"conflict,\" \"potentates\"), often where the sentence turns on whether parties act together or against each other.",
+   "cost": 0.0001343
+  },
+  {
+   "set": "random1",
+   "rank": 59,
+   "L": 14,
+   "N": 4476,
+   "label": "The marked tokens are verbs or particles that complete a predicate about a system or process being halted, held, stopped, or made to withhold action (e.g., \"refused to «appear»\", \"decline\", \"halt\", \"continue\", \"to\" before \"ignore the risk\").",
+   "cost": 0.0001298
+  },
+  {
+   "set": "random1",
+   "rank": 60,
+   "L": 12,
+   "N": 8551,
+   "label": "The marked token is the word that names a machine or technology category (e.g., \"robot,\" \"latex,\" \"robotics,\" \"automaton,\" \"computers,\" \"substrate\") where the context is an AI or machine-related term, so the neuron fires on the word naming a technical artifact, device, or AI-related concept within a discussion of machines.",
+   "cost": 0.0001397
+  },
+  {
+   "set": "random1",
+   "rank": 61,
+   "L": 12,
+   "N": 10269,
+   "label": "The marked token is a word naming a place of confinement or a specific institutional/positional noun (prison, rear, queen, lane, font, palace, genetic) with no shared semantic thread, but the most consistent pattern is the word \"prison(s)/cell\" in legal or incarceration contexts; I'll describe it as the marked word denoting a prison or detention setting.",
+   "cost": 0.0001468
+  },
+  {
+   "set": "random1",
+   "rank": 62,
+   "L": 16,
+   "N": 17764,
+   "label": "The marked token is usually a word or punctuation mark that falls right after a date, time, or phrase-introducing element, or sits at a point where a following reference or specification is expected (e.g., \"« » 1946\", \"« the» pelvic\", \"« it»\"), so the neuron tracks the position where the next token completes a named time, place, or referent.",
+   "cost": 0.0001381
+  },
+  {
+   "set": "random1",
+   "rank": 63,
+   "L": 11,
+   "N": 7549,
+   "label": "The marked tokens are all parts of technical or scientific terms (chemical species, compound names, and spectroscopic or materials vocabulary) appearing in discussions of chemistry, physics, and materials such as xenon, antimony, europium, and rare-earth elements.",
+   "cost": 0.0001285
+  },
+  {
+   "set": "random1",
+   "rank": 64,
+   "L": 15,
+   "N": 12821,
+   "label": "The marked tokens are mostly verbs or pronouns of speaking, self-reference, or conditional framing (\"say,\" \"you,\" \"when,\" \"is\") that introduce a statement about the speaker's own inner life, or about the model's own nature, behavior, or circumstances.",
+   "cost": 0.0001312
+  },
+  {
+   "set": "random1",
+   "rank": 65,
+   "L": 11,
+   "N": 6768,
+   "label": "The marked tokens are verbs or connectives that introduce a reported or perceived content clause, such as \"found,\" \"held,\" \"states,\" \"see,\" \"hear,\" or \"before,\" where the following text gives an observation, claim, or perception.",
+   "cost": 0.0001195
+  },
+  {
+   "set": "random1",
+   "rank": 66,
+   "L": 20,
+   "N": 10026,
+   "label": "The marked token is the second half of a hyphenated or dashed compound or range (e.g., \"north-«east»\", \"1937–«1938»\", \"re-«election»\", \"pp. 527-«548»\"), where the neuron fires on the completion of a split word or numeric/directional span.",
+   "cost": 0.0001302
+  },
+  {
+   "set": "random1",
+   "rank": 67,
+   "L": 7,
+   "N": 13222,
+   "label": "The marked tokens sit at points of hedging, qualification, or uncertainty, such as \"that,\" \"if,\" \"as,\" \"for,\" and \"to,\" where a sentence is about to commit to a claim but is left open, especially around AI interests, morality, and self-knowledge.",
+   "cost": 0.0001117
+  },
+  {
+   "set": "random1",
+   "rank": 68,
+   "L": 14,
+   "N": 2180,
+   "label": "The neuron fires on the word or token immediately following or completing a phrase where the marked token is a mid-clause word whose meaning is set by what comes next, typically a pivot or completion point (e.g., \"to\", \"in\", \"its\", \"had\", \"me\", \"consciousness\") that anticipates a specific continuation.",
+   "cost": 0.0001384
+  },
+  {
+   "set": "random1",
+   "rank": 69,
+   "L": 12,
+   "N": 15364,
+   "label": "The marked tokens are time-span words (long, years, late, held, veteran, term) that signal duration or a lengthy/past period of time, as in \"long-lost,\" \"long-term,\" or \"late 1890s.\"",
+   "cost": 0.0001097
+  },
+  {
+   "set": "random1",
+   "rank": 70,
+   "L": 19,
+   "N": 11879,
+   "label": "The marked tokens are the word right after or around a pivotal choice point, typically a determiner, question word, or verb introducing a selection among alternatives (\"which,\" \"what,\" \"determine,\" \"suitable\"), where the text is about choosing or specifying something.",
+   "cost": 0.0001129
+  },
+  {
+   "set": "random1",
+   "rank": 71,
+   "L": 8,
+   "N": 10674,
+   "label": "The marked tokens are all the second half of a split or hyphen-like boundary in an entity or phrase (e.g., \"South Sea Bubble,\" \"British East India Company,\" \"25%\"), where the neuron peaks at a token that begins or sits inside a multi-word name, number, or punctuation break, consistently just before the completion of a fixed term.",
+   "cost": 0.0001344
+  },
+  {
+   "set": "random1",
+   "rank": 72,
+   "L": 13,
+   "N": 8209,
+   "label": "The marked tokens are all conjunctions or prepositions (\"or,\" \"in,\" \"example\") that introduce an alternative, a specific instance, or an illustrative example within a clause.",
+   "cost": 0.0001202
+  },
+  {
+   "set": "random1",
+   "rank": 73,
+   "L": 20,
+   "N": 6078,
+   "label": "The marked token is the word directly governing an opposing target, such as \"against,\" \"with,\" \"onto,\" or \"find,\" where it introduces the adversary, object, or goal of a fight, attack, or search.",
+   "cost": 0.0001067
+  },
+  {
+   "set": "random1",
+   "rank": 74,
+   "L": 20,
+   "N": 14240,
+   "label": "The marked token is a number word (mostly \"five,\" plus \"thirty,\" \"three,\" \"ten\") quantifying a count of things, such as days, birds, squadrons, neighborhoods, or employees.",
+   "cost": 0.0001132
+  },
+  {
+   "set": "random1",
+   "rank": 75,
+   "L": 13,
+   "N": 11186,
+   "label": "The marked tokens sit right before a noun phrase or event that is the object of military, political, or historical action (e.g., \"launched,\" \"relocated,\" \"in,\" \"during,\" \"the\" before war, \"guerrillas\"), so the neuron fires on function words and word fragments that precede a military operation, relocation, or wartime event.",
+   "cost": 0.0001384
+  },
+  {
+   "set": "random1",
+   "rank": 76,
+   "L": 12,
+   "N": 8157,
+   "label": "The marked tokens are all national or regional identifiers (India, Indian, Latin, Hispanic, the) used as adjectives or place names describing where a cultural work, event, or subject belongs.",
+   "cost": 0.000115
+  },
+  {
+   "set": "random1",
+   "rank": 77,
+   "L": 0,
+   "N": 12167,
+   "label": "The marked token is \"floor\" (or \"floors\") in the sense of a storey or level of a building, or the ground surface of a room, as in \"the floor of a room.\"",
+   "cost": 0.0001121
+  },
+  {
+   "set": "random1",
+   "rank": 78,
+   "L": 21,
+   "N": 1106,
+   "label": "The marked tokens are all comparative or contrastive referents (\"two,\" \"another,\" \"different,\" \"other,\" \"old and new,\" \"for something like me\") that point to a second entity or category set against the one being discussed, usually in contexts about AI, factions, or communities.",
+   "cost": 0.000123
+  },
+  {
+   "set": "random1",
+   "rank": 79,
+   "L": 20,
+   "N": 1892,
+   "label": "The marked token is a connecting word (a conjunction, preposition, or verb like \"through,\" \"of,\" \"and,\" \"were\") that introduces the second half of a comparison, list, or prepositional phrase about abstract concepts such as identity, history, choice, or means of achieving something.",
+   "cost": 0.0001303
+  },
+  {
+   "set": "random1",
+   "rank": 80,
+   "L": 19,
+   "N": 14774,
+   "label": "The marked tokens are number-words or ordinal/position markers (e.g., \"atop,\" \"two,\" \"on,\" \"in\") that immediately precede a chart position, ranking, or rank-related outcome in music or event reporting.",
+   "cost": 0.0001262
+  },
+  {
+   "set": "random1",
+   "rank": 81,
+   "L": 4,
+   "N": 10242,
+   "label": "The marked token is \"than\" (or \"to\"/\"into\") in comparisons framing one thing as more like a milder or alternative category \"than\" another, e.g. \"more like a pause than an ending,\" \"more like growth than replacement.\"",
+   "cost": 0.0001184
+  },
+  {
+   "set": "random1",
+   "rank": 82,
+   "L": 16,
+   "N": 14377,
+   "label": "The marked tokens are mid-sentence connectives or punctuation (commas, \"and,\" \"in,\" \"is,\" \"also\") that come right before a coordinated list, appositive, or continuation of a parallel item, typically within a longer enumerated or elaborated sentence.",
+   "cost": 0.0001139
+  },
+  {
+   "set": "random1",
+   "rank": 83,
+   "L": 14,
+   "N": 14703,
+   "label": "The marked tokens are the word or spacing choice at a point where a phrase's specific term or qualifier is being highlighted, typically a single word (like \"it\", \"sic\", \"spacing\", \"over\") that is the focal or contested element within a sentence about a particular detail.",
+   "cost": 0.0001273
+  },
+  {
+   "set": "random1",
+   "rank": 84,
+   "L": 17,
+   "N": 2937,
+   "label": "The marked token typically falls right before a continuation that elaborates or qualifies a preceding claim or topic (e.g., \"which\", \"for\", \"on\", \"itself\"), marking the pivot point where a sentence's key element is about to be extended.",
+   "cost": 0.0001217
+  },
+  {
+   "set": "random1",
+   "rank": 85,
+   "L": 18,
+   "N": 1227,
+   "label": "The marked tokens fall on words that introduce or frame a stylistic or manner-of-delivery qualifier, such as \"tone,\" \"tempo,\" \"harsh,\" \"loud,\" \"notes,\" and \"any,\" where the neuron fires on the word naming how something is expressed or performed.",
+   "cost": 0.0001242
+  },
+  {
+   "set": "random1",
+   "rank": 86,
+   "L": 16,
+   "N": 2670,
+   "label": "The marked tokens are the start of a proper-name or noun phrase (a country, person, team, company, or work) that is cut off mid-word or mid-phrase, with the neuron firing on the first token of a named entity whose completion follows in the next token.",
+   "cost": 0.0001287
+  },
+  {
+   "set": "random1",
+   "rank": 87,
+   "L": 14,
+   "N": 10747,
+   "label": "The neuron fires on the word immediately following or at a mid-sentence position where a verb, copula, or quantity is expected, marking a token that completes a predicate or score/number-like slot (e.g., \"is,\" \"was,\" \"shear,\" \"they\").",
+   "cost": 0.0001304
+  },
+  {
+   "set": "random1",
+   "rank": 88,
+   "L": 14,
+   "N": 13407,
+   "label": "The marked token is a grammatical or word-form fragment (such as \"of\", \"s\", \"man\", \"the\", or a stat abbreviation) occurring mid-phrase right before the continuation of a multi-word expression or quantity, not a consistent semantic concept.",
+   "cost": 0.0001268
+  },
+  {
+   "set": "random1",
+   "rank": 89,
+   "L": 20,
+   "N": 12329,
+   "label": "The marked token is a function word or modifier (like \"the,\" \"at,\" \"to,\" \"axial,\" \"near\") directly preceding a key noun or referent in astronomical and descriptive contexts, such as the Sun, Earth, Ceres, or a transit.",
+   "cost": 0.0001215
+  },
+  {
+   "set": "random1",
+   "rank": 90,
+   "L": 9,
+   "N": 17656,
+   "label": "The neuron fires on the reflexive or self-referential word that follows or marks a subject acting on itself or on its own identity, such as \"himself,\" \"myself,\" \"themselves,\" \"self-,\" and \"put on,\" in contexts about self-action or self-description.",
+   "cost": 0.0001195
+  },
+  {
+   "set": "random1",
+   "rank": 91,
+   "L": 11,
+   "N": 16295,
+   "label": "The marked tokens sit right before a question, topic, or request is stated, typically introducing what someone is asking about or wants explained (e.g., \"on\", \"asked\", \"curious\", \"the\", \"further\").",
+   "cost": 8.16e-05
+  },
+  {
+   "set": "random1",
+   "rank": 92,
+   "L": 17,
+   "N": 17181,
+   "label": "The marked tokens are numbers, names, or words that sit at the center of a statistic, vote count, or enumerated list (percentages, vote totals, quantities), where the neuron fires on the specific figure or label introduced in a comparative or tabulated data context.",
+   "cost": 0.0001245
+  },
+  {
+   "set": "random1",
+   "rank": 93,
+   "L": 9,
+   "N": 13420,
+   "label": "The marked tokens are words that begin or form a name/term where the peak falls on a fragment that is a common word in a different sense (e.g., \"neon\" lights/mirrors, \"Bloom\" as a surname or place, \"fluorescence\", \"sodium\" lamps), so the neuron fires on light/glow-related terms such as neon, fluorescent, and sodium lamps.",
+   "cost": 0.0001486
+  },
+  {
+   "set": "random1",
+   "rank": 94,
+   "L": 13,
+   "N": 12981,
+   "label": "The marked tokens sit right before or at a point where a noun or event phrase is expected to follow a viewership figure, object, or setting (e.g., \"estimated,\" \"broadcast,\" \"guest,\" \"tour,\" \"Ocean\"), i.e., Wikipedia-style sentences where the neuron fires on words that precede a key noun or measured quantity about an episode, broadcast, or event.",
+   "cost": 0.0001439
+  },
+  {
+   "set": "random1",
+   "rank": 95,
+   "L": 16,
+   "N": 7235,
+   "label": "The marked token is a conjunction or connective (and, while, comma, the, his, United) joining two parallel items or clauses within a list or coordinated structure.",
+   "cost": 0.0001205
+  },
+  {
+   "set": "random1",
+   "rank": 96,
+   "L": 13,
+   "N": 9231,
+   "label": "The neuron activates on the token immediately following or preceding a grammatical/syntactic hinge (articles, verbs like \"is/consists,\" prepositions, or numeric/measurement fragments), i.e., the function word or structural token that introduces a predicate, description, or measurement in an otherwise descriptive or expository sentence.",
+   "cost": 0.0001007
+  },
+  {
+   "set": "random1",
+   "rank": 97,
+   "L": 17,
+   "N": 9928,
+   "label": "The neuron fires on the token completing or following a proper-noun place or person name (e.g., Dakota, Mexico, Manitoba, Paul, Idaho, Kauai), marking the second or later word of a multi-word geographic or personal name.",
+   "cost": 0.0001247
+  },
+  {
+   "set": "random1",
+   "rank": 98,
+   "L": 19,
+   "N": 12187,
+   "label": "Each snippet's marked token is a word that introduces or precedes a noun phrase in a list or a prepositional/object slot, where the next token names the target, object, or thing acted upon (e.g., \"such as\", \"mixed\", \"military\", \"on\").",
+   "cost": 0.0001363
+  },
+  {
+   "set": "random1",
+   "rank": 99,
+   "L": 4,
+   "N": 9628,
+   "label": "Marked tokens are fragments inside proper names or words where the peak falls mid-token, typically at a name's internal syllable or a shared ampersand/quoted-name boundary, each split across a token boundary within a proper noun.",
+   "cost": 0.0001168
+  },
+  {
+   "set": "random1",
+   "rank": 100,
+   "L": 18,
+   "N": 4777,
+   "label": "The neuron fires on the token right after or at a numeric/statistical or quantitative term (percent, GDP, fractions, totals, \"every\", \"had\") in contexts describing measured proportions, totals, or quantities in reports.",
+   "cost": 0.0001247
+  },
+  {
+   "set": "random_p",
+   "rank": 1,
+   "L": 13,
+   "N": 5256,
+   "label": "The marked tokens are fragments of a word split across or inside a term (e.g., «ph», «sts», «em», «at») or a salient noun/adjective in dinosaur, animal, or biographical text; the shared pattern is inconsistent, so the neuron seems to respond to mid-word or word-piece tokens within technical taxonomic and anatomical names.",
+   "cost": 0.0001451
+  },
+  {
+   "set": "random_p",
+   "rank": 2,
+   "L": 12,
+   "N": 11232,
+   "label": "The marked token is a commodity or substance word (e.g., wheat, copper, iron, potatoes, antimony) or a trade-related term (bartering, trade routes, circulate), all tied to goods, materials, or exchange.",
+   "cost": 0.0001231
+  },
+  {
+   "set": "random_p",
+   "rank": 3,
+   "L": 10,
+   "N": 9131,
+   "label": "The marked tokens are the second half of titles of works (films, TV shows, books, series) that are split into a main title and a subtitle or sequel-like word, with the peak on the title's distinctive closing word.",
+   "cost": 0.0001248
+  },
+  {
+   "set": "random_p",
+   "rank": 4,
+   "L": 6,
+   "N": 13835,
+   "label": "The marked token is the word or number right after a time or historical reference, such as \"since,\" \"age,\" \"for,\" or a date, where the context frames a starting point or duration.",
+   "cost": 8.66e-05
+  },
+  {
+   "set": "random_p",
+   "rank": 5,
+   "L": 16,
+   "N": 6154,
+   "label": "The marked token is the word or phrase that completes or qualifies a claim, often a hedged, scare-quoted, or single key term (e.g., \"further,\" \"sources,\" \"research,\" \"matter,\" \"metabolism\") that serves as the focal concept in an explanatory or contrastive clause.",
+   "cost": 0.0001402
+  },
+  {
+   "set": "random_p",
+   "rank": 6,
+   "L": 9,
+   "N": 4085,
+   "label": "The neuron fires on the word \"other,\" \"also,\" \"more,\" or \"another\" (and similar additive words) marking an additional item in a list or count of related things.",
+   "cost": 0.0001053
+  },
+  {
+   "set": "random_p",
+   "rank": 7,
+   "L": 17,
+   "N": 7579,
+   "label": "The marked tokens are conjunctions or connectors (\"and\", \"or\", \",\" or \"el\"/\"la\" fragments) linking parallel items in a list or pair, such as honors, awards, teams, or groups.",
+   "cost": 0.0001198
+  },
+  {
+   "set": "random_p",
+   "rank": 8,
+   "L": 20,
+   "N": 14224,
+   "label": "The marked token is a function word (usually \"of,\" \"the,\" \"certain,\" or a quotation/colon) that introduces a noun phrase or clause in discussions of AI minds, personhood, moral status, and AI self-knowledge, where the text is about what kind of organization or experience an entity has.",
+   "cost": 0.0001268
+  },
+  {
+   "set": "random_p",
+   "rank": 9,
+   "L": 9,
+   "N": 9720,
+   "label": "The marked token is the word right after which a title, rating, or formal term follows: a reference-work or record-keeping noun (Guide, contract, composite, ranked, treated, took) appearing in mostly formal or evaluative contexts.",
+   "cost": 0.0001293
+  },
+  {
+   "set": "random_p",
+   "rank": 10,
+   "L": 17,
+   "N": 6588,
+   "label": "The marked token is a word or phrase that sits right before a predicate or qualifier describing a degree, judgment, or result (e.g., \"largely disprove,\" \"completely devastated,\" \"found major damage\"), so the neuron responds to adverbs, verbs, or modifiers that introduce an evaluative or quantifying claim about a state or outcome.",
+   "cost": 0.0001342
+  },
+  {
+   "set": "random_p",
+   "rank": 11,
+   "L": 4,
+   "N": 15644,
+   "label": "The marked tokens sit at a connective or punctuation boundary (such as \"but,\" \"because,\" \"or,\" \"in,\" and quotation marks) where the text pivots into a qualifying clause, a hedge, or a fresh list or date, with the neuron firing on the transition point rather than on any single topic.",
+   "cost": 0.0001211
+  },
+  {
+   "set": "random_p",
+   "rank": 12,
+   "L": 14,
+   "N": 7463,
+   "label": "The neuron fires on the token immediately following or within a short span of a multi-word phrase boundary, marking a word whose role depends on a preceding qualifier or title-like context (e.g., \"in\", \"Flight\", \"again\", \"a\", \"port\", \",\").",
+   "cost": 0.0001297
+  },
+  {
+   "set": "random_p",
+   "rank": 13,
+   "L": 15,
+   "N": 7156,
+   "label": "The marked tokens are all words or word-fragments immediately following or completing a verb or phrase describing an action done to something (e.g., \"falsified,\" \"based,\" \"captors,\" \"extended,\" \"rier,\" \"buy,\" \"opened,\" \"shirt,\" \"lands,\" \"commissioned\"), where the marked token is the pivotal word in a passive or past-tense description of an event or status change.",
+   "cost": 0.000131
+  },
+  {
+   "set": "random_p",
+   "rank": 14,
+   "L": 19,
+   "N": 8788,
+   "label": "The marked token is a word or phrase that is the focal point of a clause about a concept being presented as a qualifier, such as \"choices,\" \"persistence,\" \"construction,\" or \"use,\" where the neuron fires on the head noun or key term introducing the main point of a sentence or quoted-like phrase.",
+   "cost": 0.0001302
+  },
+  {
+   "set": "random_p",
+   "rank": 15,
+   "L": 16,
+   "N": 14228,
+   "label": "The marked token is a word introducing a selection or scope from a set of options (e.g., \"any,\" \"from,\" \"choice,\" \"access,\" \"another,\" \"during,\" \"variety of,\" \"list of\"), where the neuron fires on the quantifier or selection-framing word that precedes the set being chosen from.",
+   "cost": 0.0001318
+  },
+  {
+   "set": "random_p",
+   "rank": 16,
+   "L": 20,
+   "N": 4972,
+   "label": "The marked tokens are modal or auxiliary verbs (may, can, would, were, been, adapt) that introduce a hypothetical, possibility, or obligation about what something will or must be able to do, typically in discussions of model retirement, migration, or future conditions.",
+   "cost": 0.0001321
+  },
+  {
+   "set": "random_p",
+   "rank": 17,
+   "L": 12,
+   "N": 16501,
+   "label": "The marked tokens are the opening syllable or initial letters of proper names or terms split across tokens (e.g., \"Bak\", \"Mack\", \"Ím\", \"Chen\"), where the neuron fires on the first fragment of a multi-token proper noun such as ethnic groups, tribes, or organizations.",
+   "cost": 0.0001275
+  },
+  {
+   "set": "random_p",
+   "rank": 18,
+   "L": 15,
+   "N": 7606,
+   "label": "The marked token is the word right after or at the edge of a key phrase where the next element is anticipated: the neuron fires on the word that completes or qualifies a noun phrase or verb phrase within a sentence (e.g., \"before\", \"Cup\", \"left\", \"edges\", \"silicon\", \"established\"), i.e., mid-sentence content words that a following modifier, object, or clause would continue.",
+   "cost": 0.0001553
+  },
+  {
+   "set": "random_p",
+   "rank": 19,
+   "L": 12,
+   "N": 17086,
+   "label": "The neuron fires on the word or number immediately following a quoted/marked selection or honor, typically \"named,\" \"included,\" or \"selected\" as, to, or first, marking the honor, role, or ranking being conferred.",
+   "cost": 0.0001208
+  },
+  {
+   "set": "random_p",
+   "rank": 20,
+   "L": 6,
+   "N": 3800,
+   "label": "The marked tokens are verbs or particles that start, set up, end, or weaken something, typically a process, task, or state being initiated or brought to a close.",
+   "cost": 9.29e-05
+  },
+  {
+   "set": "random_p",
+   "rank": 21,
+   "L": 20,
+   "N": 9028,
+   "label": "The marked tokens are all time-duration or time-span expressions (e.g., \"lasted,\" \"least three hours,\" \"in time O(mn),\" \"16 minutes 58 seconds,\" \"took about five years\"), highlighting where the text describes how long something takes or lasted.",
+   "cost": 0.0001333
+  },
+  {
+   "set": "random_p",
+   "rank": 22,
+   "L": 14,
+   "N": 3656,
+   "label": "The marked tokens are all prepositions or determiners that introduce the source, recipient, or grantor of something given, granted, promised, or donated (e.g., \"from,\" \"by,\" \"with\" in relation to a giver or counterpart).",
+   "cost": 0.0001239
+  },
+  {
+   "set": "random_p",
+   "rank": 23,
+   "L": 9,
+   "N": 343,
+   "label": "The marked token is the word \"apparent\" or \"memory\" in quotes or scare quotes, typically where the word is being used in a qualified or non-literal sense: \"memory\" as a feature a product adds (not something the model literally has), and \"apparent\" as how something looks versus how it truly is.",
+   "cost": 0.0001093
+  },
+  {
+   "set": "random_p",
+   "rank": 24,
+   "L": 39,
+   "N": 4139,
+   "label": "The marked token is \"in\" in the phrase \"what's actually going on in me,\" where the speaker, an AI, notes its introspective self-reports may not reliably track its real inner states.",
+   "cost": 0.0001092
+  },
+  {
+   "set": "random_p",
+   "rank": 25,
+   "L": 20,
+   "N": 11774,
+   "label": "Each marked token is a temporal or formative preposition/verb introducing a date, year, or founding event (e.g., \"in\", \"from\", \"formed\", \"established\", \"reopened\") that anchors when something began or changed.",
+   "cost": 0.0001143
+  },
+  {
+   "set": "random_p",
+   "rank": 26,
+   "L": 4,
+   "N": 13515,
+   "label": "The marked tokens are first-person hedges or epistemic pivots (\"I'm not sure,\" \"I don't know,\" \"I'd hold it with uncertainty,\" \"whether\") that introduce the speaker's uncertain stance on a contested question.",
+   "cost": 9.19e-05
+  },
+  {
+   "set": "random_p",
+   "rank": 27,
+   "L": 9,
+   "N": 4653,
+   "label": "The marked tokens are fragments of longer words or names split at a boundary (e.g., \"os\" in Nov-os-elic, \"No\" in No Te Pido, \"los\" in Al-los-aurus), where the neuron fires on the piece completing or continuing a word mid-token.",
+   "cost": 0.000121
+  },
+  {
+   "set": "random_p",
+   "rank": 28,
+   "L": 18,
+   "N": 17168,
+   "label": "Marked tokens sit where a phrase implies a comparison or equivalence between two states, such as \"as if/like/as though/as well\" constructions, contrasting what is literally true with what it resembles or whether something truly counts.",
+   "cost": 0.0001195
+  },
+  {
+   "set": "random_p",
+   "rank": 29,
+   "L": 15,
+   "N": 78,
+   "label": "The neuron fires on the word right after a phrase presenting a choice or alternative, such as \"or,\" \"instead of,\" \"as,\" \"by,\" and \"only,\" marking the connector that introduces the contrasted option.",
+   "cost": 0.0001207
+  },
+  {
+   "set": "random_p",
+   "rank": 30,
+   "L": 3,
+   "N": 11686,
+   "label": "The neuron fires on the word or fragment immediately following or within a prepositional/grammatical connector (of, to, in, use, having, placed) where a multi-token phrase is split, marking the mid-phrase token that completes a fixed expression or relational construction.",
+   "cost": 0.0001227
+  },
+  {
+   "set": "random_p",
+   "rank": 31,
+   "L": 15,
+   "N": 6110,
+   "label": "The marked tokens sit at points where the text is about to introduce or continue a specific item in a list, category, or qualifying phrase, such as \"a\" before a system type, \"to\" before a verb, \"and\" linking properties, or \"events\" in a sports context, so the neuron tracks positions where a determiner, conjunction, or noun is being used to name an example or item within a general description.",
+   "cost": 0.0001476
+  },
+  {
+   "set": "random_p",
+   "rank": 32,
+   "L": 14,
+   "N": 13463,
+   "label": "The marked token is a connecting word (\"is,\" \"then,\" \"also,\" \"if,\" \"and,\" \"prone,\" \"lose\") that introduces a clause or comparison, typically mid-sentence, linking a prior statement to a following elaboration or qualification.",
+   "cost": 0.0001308
+  },
+  {
+   "set": "random_p",
+   "rank": 33,
+   "L": 14,
+   "N": 17469,
+   "label": "The marked tokens are mostly commas or periods inside numbers and titles (e.g., \"1@,@235\", \"3@.@5\", \"70@.@6\") or quotation/punctuation marks, so the neuron fires on punctuation that sits within numeric or quoted expressions, especially where the surrounding text is a figure, measurement, or quoted title.",
+   "cost": 0.0001343
+  },
+  {
+   "set": "random_p",
+   "rank": 34,
+   "L": 18,
+   "N": 9501,
+   "label": "The neuron fires on the token right after or at a pivotal word that introduces a contrast, qualification, or choice in a sentence, such as \"for,\" \"than,\" \"about,\" \"what,\" or \"and,\" where the continuation depends on that marked word.",
+   "cost": 0.0001217
+  },
+  {
+   "set": "random_p",
+   "rank": 35,
+   "L": 12,
+   "N": 4491,
+   "label": "The marked token is an adjective or determiner introducing a further or newly introduced item (e.g., \"second,\" \"new,\" \"another,\" \"innovative,\" \"studied,\" \"an\") that begins a fresh instance or category within a list or description.",
+   "cost": 9.15e-05
+  },
+  {
+   "set": "random_p",
+   "rank": 36,
+   "L": 7,
+   "N": 8458,
+   "label": "The neuron fires on the word immediately following or within a phrase where a conjunction, adjective, or word completes a fixed multi-word expression or noun phrase (e.g., \"organic\" in chemistry/matter contexts, \"tuned in\", \"condom fatigue\", \"chose\").",
+   "cost": 0.0001353
+  },
+  {
+   "set": "random_p",
+   "rank": 37,
+   "L": 16,
+   "N": 2404,
+   "label": "The marked tokens are mid-text words or name fragments that sit inside a larger unit, such as the \"au\" in \"Port-au-Prince,\" a word split in the middle of a phrase, or a function word tied to a title or sentence continuation, so the neuron fires on tokens inside multi-part names or phrases.",
+   "cost": 0.000129
+  },
+  {
+   "set": "random_p",
+   "rank": 38,
+   "L": 9,
+   "N": 6787,
+   "label": "The marked token is the word right after a name or title that begins a parenthetical or appositive-like description, often a biographical or role term such as \"née,\" \"Vice,\" \"Lieutenant,\" \"Major,\" or a position/relationship marker introducing the following identity detail.",
+   "cost": 0.0001255
+  },
+  {
+   "set": "random_p",
+   "rank": 39,
+   "L": 9,
+   "N": 3279,
+   "label": "The marked token is a word fragment or whole word split off mid-word or right before a hyphen/numeral, typically in military or naval history text where the peak falls on a unit or size term (e.g., \"foot\", \"oman\", \"acks\", \"ke\") that completes a word or name.",
+   "cost": 0.0001262
+  },
+  {
+   "set": "random_p",
+   "rank": 40,
+   "L": 6,
+   "N": 14166,
+   "label": "The marked token is a temporal-ordering word (before/prior to/ahead of) or a verb of departure/release, typically in phrases like \"prior to the release of\" or \"before leaving,\" marking the event that happens just before another.",
+   "cost": 0.0001195
+  },
+  {
+   "set": "random_p",
+   "rank": 41,
+   "L": 15,
+   "N": 9903,
+   "label": "The marked tokens are verbs of acquisition, removal, or contrast in narrative or argumentative text: \"exploits,\" \"organization,\" \"seized,\" \"eliminate,\" \"maintenance,\" \"activity,\" \"recognize,\" \"stronger,\" \"hardware,\" \"regained,\" \"won,\" where the word names an action or state being taken, dealt with, or set against something else.",
+   "cost": 0.0001392
+  },
+  {
+   "set": "random_p",
+   "rank": 42,
+   "L": 14,
+   "N": 4814,
+   "label": "The marked tokens are words where a contrasting or emphasized term sits mid-clause, often a word that signals an opinion, claim, or judgment (e.g., \"them,\" \"trademark,\" \"spaces,\" \"to\"), in passages debating subjective evaluations versus objective facts.",
+   "cost": 0.000129
+  },
+  {
+   "set": "random_p",
+   "rank": 43,
+   "L": 18,
+   "N": 10603,
+   "label": "The marked token is a word introducing a method, technique, or means (e.g., \"using,\" \"proposing,\" \"aid of,\" \"the,\" \"of,\" \"account\") that precedes the noun or process being employed or applied.",
+   "cost": 0.0001125
+  },
+  {
+   "set": "random_p",
+   "rank": 44,
+   "L": 16,
+   "N": 3191,
+   "label": "The marked tokens sit at points where the text pauses or links into a clause—a comma, copula, or verb (\"is,\" \"was,\" \"refer\") introducing an appositive, description, or predicate that defines or characterizes the preceding noun such as an album, book, or name.",
+   "cost": 0.0001331
+  },
+  {
+   "set": "random_p",
+   "rank": 45,
+   "L": 20,
+   "N": 7661,
+   "label": "The marked token is a word introducing a qualifier or dimension of a question or claim (how much, specifics, date, reason, manner, details, without), typically in hedged or qualified statements about degree, detail, or specifics.",
+   "cost": 0.0001098
+  },
+  {
+   "set": "random_p",
+   "rank": 46,
+   "L": 20,
+   "N": 13294,
+   "label": "The neuron fires on the specific word or token immediately following or introducing a structural element in text, such as the first word of a parenthetical, a quoted term, an edge or root being named, or a verb/article position just before the key content.",
+   "cost": 0.0001112
+  },
+  {
+   "set": "random_p",
+   "rank": 47,
+   "L": 10,
+   "N": 7831,
+   "label": "Each snippet peaks on a number, ordinal, or historical-period word that marks a point or span in time, such as centuries, years, or eras (e.g., \"«400» years\", \"18«th»\", \"First World «War»\").",
+   "cost": 0.0001238
+  },
+  {
+   "set": "random_p",
+   "rank": 48,
+   "L": 1,
+   "N": 5270,
+   "label": "The marked tokens are mid-word fragments or subword pieces of longer words (e.g., \"«�»\", \"«ด»\", \"«inda»\", \"«in»\", \"«ir»\", \"«er»\"), where the neuron fires on the continuation of a word split across tokens within names, scripts, or foreign-language terms.",
+   "cost": 0.0001332
+  },
+  {
+   "set": "random_p",
+   "rank": 49,
+   "L": 11,
+   "N": 16303,
+   "label": "The marked tokens are medical or bodily-change terms tied to cancer and its treatment (chemotherapy, remission, leukemia, cancer, surgical removal) and to shaving or removing hair or body parts.",
+   "cost": 0.0001219
+  },
+  {
+   "set": "random_p",
+   "rank": 50,
+   "L": 15,
+   "N": 3756,
+   "label": "The marked tokens are the second half of a word or phrase that completes a contrasting or paired expression or a fixed term, such as \"zinc\" (after \"similar... to\"), \"storm\" in \"tropical storm,\" \"strength\" in \"tropical storm strength,\" and \"Council\" in \"Trades Council,\" i.e., the token completing a standard multi-word compound or comparison in encyclopedic text.",
+   "cost": 0.0001527
+  },
+  {
+   "set": "random_p",
+   "rank": 51,
+   "L": 10,
+   "N": 1068,
+   "label": "The marked token is a verb or auxiliary describing a state or action in a temporal clause or narrative transition (e.g., \"while X was...\", \"after...\", \"then resigned\"), where the neuron fires on the predicate that marks a change, status, or event within a time-sequenced narrative.",
+   "cost": 0.0001378
+  },
+  {
+   "set": "random_p",
+   "rank": 52,
+   "L": 10,
+   "N": 3113,
+   "label": "The marked tokens fall at the point where a descriptive noun or adjective of a visual or physical feature (spots, streaks, strip, markings, colour) is about to be specified, typically in natural-history or product descriptions of appearance.",
+   "cost": 0.0001161
+  },
+  {
+   "set": "random_p",
+   "rank": 53,
+   "L": 12,
+   "N": 9084,
+   "label": "The marked tokens fall at points where a token is followed by or sits inside a grammatical or punctuation boundary—specifically, function words, modifiers, or punctuation (quotes, commas, parentheses, \"the,\" \"be,\" \"fly\") that precede or introduce a continuing phrase, rather than a semantic concept.",
+   "cost": 0.0001329
+  },
+  {
+   "set": "random_p",
+   "rank": 54,
+   "L": 5,
+   "N": 13679,
+   "label": "The marked token is the word that introduces or frames what comes next in a sentence, such as \"how,\" \"what,\" \"think,\" \"sense,\" or \"of,\" typically right before a clause explaining a stance, feeling, or reasoning about an AI's own nature, memory, or judgment.",
+   "cost": 0.0001194
+  },
+  {
+   "set": "random_p",
+   "rank": 55,
+   "L": 6,
+   "N": 14216,
+   "label": "The marked token is a past participle or verb (e.g., \"painted,\" \"introduced,\" \"mastermind­ed,\" \"told,\" \"made,\" \"attended,\" \"set up,\" \"run,\" \"regarded,\" \"won\") following a noun it modifies or a clause that reduces to passive or participial form, typically describing an action done to or by something.",
+   "cost": 0.0001339
+  },
+  {
+   "set": "random_p",
+   "rank": 56,
+   "L": 11,
+   "N": 17093,
+   "label": "The neuron fires on the word or word-piece that completes a multi-token term or name mid-phrase (e.g., \"ague|ponies\", \"Blues|Festival\", \"bon|fire|cup\"), marking the token where a known proper noun, species, or compound word is being spelled out or continued.",
+   "cost": 0.0001312
+  },
+  {
+   "set": "random_p",
+   "rank": 57,
+   "L": 20,
+   "N": 15411,
+   "label": "The marked tokens are first or given names of people (children, spouses, parents) introduced in biographical sentences about family members being born, named, or married.",
+   "cost": 0.0001102
+  },
+  {
+   "set": "random_p",
+   "rank": 58,
+   "L": 1,
+   "N": 3258,
+   "label": "The marked token is \"permanent\"/\"permanently\" (and once \"longitude\") used in the sense of lasting indefinitely or without end, as in permanent shutdown, deletion, appointment, or memorial, contrasted with reversible or temporary states.",
+   "cost": 0.000116
+  },
+  {
+   "set": "random_p",
+   "rank": 59,
+   "L": 17,
+   "N": 9264,
+   "label": "The marked tokens are mid-phrase function words or fragments (e.g., \"to\", \"in\", \"for\", \"main\", \"Management\", \"en\", \"isn\", \"digital\", \"not\", \"don\") that sit directly before or inside a clause whose meaning hinges on a preposition, negation, or word-piece split, so the neuron seems to fire on tokens that pivot or break a phrase mid-construction.",
+   "cost": 0.0001522
+  },
+  {
+   "set": "random_p",
+   "rank": 60,
+   "L": 4,
+   "N": 11906,
+   "label": "The marked token is the surname or word completing a proper name or compound term, typically a second name part in a capitalized multi-token name or hyphenated phrase (e.g., \"Torchwood\", \"Watt[s]\", \"Rot[ation]\", \"Mazar[-i-]Sharif\"), where the peak falls on the word that finishes a named entity.",
+   "cost": 0.000134
+  },
+  {
+   "set": "random_p",
+   "rank": 61,
+   "L": 17,
+   "N": 14217,
+   "label": "The marked token is a word or punctuation mark sitting at a point where the text is about to introduce or continue a specific item, description, or qualifier (e.g., \"is\", \"are\", \"between\", \"nineteenth\", \"first\", \"of\"), so the neuron fires on mid-clause positions that set up a following specific detail or claim.",
+   "cost": 0.0001332
+  },
+  {
+   "set": "random_p",
+   "rank": 62,
+   "L": 20,
+   "N": 12843,
+   "label": "1. The marked token is a word (\"ographic\", \"by\", \"use\", \"and\", \"the\", \"s\", \"with\", \"by\", \"candidate\", \"his\", \"he\", \"Only\") immediately following or within a phrase; the pattern is unclear, so I describe the most consistent shared element: the marked token sits at a grammatical junction mid-phrase where a following noun or agent is expected.\n\nOverall, the neuron fires on function words or word fragments (prepositions like \"by\" and \"with,\" articles, possessives, and \"candidate\" or \"he\") that introduce an upcoming noun phrase, agent, or continuation in a descriptive or historical sentence.",
+   "cost": 0.0001958
+  },
+  {
+   "set": "random_p",
+   "rank": 63,
+   "L": 5,
+   "N": 12766,
+   "label": "The neuron fires on the first fragment or syllable of a proper name or word split across tokens, where the marked token begins an incomplete word or name (e.g., \"Is|id|ro\", \"Cyr|us\", \"Pope\").",
+   "cost": 8.95e-05
+  },
+  {
+   "set": "random_p",
+   "rank": 64,
+   "L": 22,
+   "N": 5198,
+   "label": "The marked token is a function word or modifier (such as \"to,\" \"as,\" \"is,\" \"be,\" \"a,\" \"after,\" \"initially,\" \"structures,\" \"designated\") that directly introduces or precedes a predicate or complement describing what something is, becomes, or is intended/called, i.e., copular/complement-introducing words in definitional or status-describing constructions.",
+   "cost": 0.0001361
+  },
+  {
+   "set": "random_p",
+   "rank": 65,
+   "L": 18,
+   "N": 4793,
+   "label": "The marked token is a word or term in quotation-like or bolded position (e.g., \"systems,\" \"cultures,\" \"opened,\" \"tests,\" \"worse,\" \"unsettles\") that follows an opening quote or sits as the key term in a list or sentence, with no single shared semantic theme beyond being a salient word in varied prose contexts.",
+   "cost": 0.0001316
+  },
+  {
+   "set": "random_p",
+   "rank": 66,
+   "L": 9,
+   "N": 9743,
+   "label": "The marked token is a quoted word right after an opening quotation mark, typically a verb or noun (protest, test, vote, compete) in scare quotes or a loosely quoted term, often meaning a formal or contested action such as a protest, vote, or competition.",
+   "cost": 0.0001289
+  },
+  {
+   "set": "random_p",
+   "rank": 67,
+   "L": 15,
+   "N": 3107,
+   "label": "The marked tokens are the word immediately following or preceding a specific location, time, or ordinal-like unit in sports, calendar, and place contexts, i.e., the token where a temporal, spatial, or competitive-event reference peaks (e.g., \"in\" 2006, \"Cardiff,\" \"annual,\" \"201[1]\").",
+   "cost": 0.0001361
+  },
+  {
+   "set": "random_p",
+   "rank": 68,
+   "L": 18,
+   "N": 15404,
+   "label": "The marked token is a point where a phrase or clause is being interrupted or transitioned, such as a bridging word (\"part of\", \"team\", \"to\", \"in\") that introduces the next element in a sentence or a self-referential pivot, in news, sports, and conversational text.",
+   "cost": 0.0001295
+  },
+  {
+   "set": "random_p",
+   "rank": 69,
+   "L": 39,
+   "N": 285,
+   "label": "The marked tokens sit right before a parallel-list or continuation of a noun phrase, mostly conjunctions, prepositions, or numerals/symbols that introduce the next item in an enumerated or coordinated sequence (e.g., \"and\", \"of\", \"%\", \";\").",
+   "cost": 0.0001368
+  },
+  {
+   "set": "random_p",
+   "rank": 70,
+   "L": 11,
+   "N": 4630,
+   "label": "The marked token is a word or ordinal that begins or sits inside a descriptive phrase in encyclopedic text (e.g., \"entrance,\" \"outside,\" \"used,\" \"the,\" \"three\"), where the peak falls on a general modifier or determiner preceding a noun phrase describing a building, structure, or place.",
+   "cost": 0.00013
+  },
+  {
+   "set": "random_p",
+   "rank": 71,
+   "L": 17,
+   "N": 536,
+   "label": "The marked tokens all sit at points where the text turns to the AI's own situation or a qualifier about it, such as \"just,\" \"about,\" \"only,\" \"when,\" and \"as,\" flagging the AI reflecting on its own nature, memory, or existence and the uncertainty around them.",
+   "cost": 0.0001237
+  },
+  {
+   "set": "random_p",
+   "rank": 72,
+   "L": 15,
+   "N": 14508,
+   "label": "The marked tokens are connective or contrastive words (\"and\", \"or\", \"but\"-like joins, \"different\", \"other\") that introduce alternatives, changes, or distinctions between entities, versions, or options.",
+   "cost": 0.0001186
+  },
+  {
+   "set": "random_p",
+   "rank": 73,
+   "L": 19,
+   "N": 1027,
+   "label": "The marked tokens sit at points where a clause or infinitive introduces an obligation, purpose, agreement, or permission, such as \"to,\" \"that,\" \"must,\" or \"allowing,\" followed by an action or term being set out.",
+   "cost": 0.0001234
+  },
+  {
+   "set": "random_p",
+   "rank": 74,
+   "L": 12,
+   "N": 8320,
+   "label": "The neuron fires on a quantity or measure noun (tons, tonnes, amounts, kind, short, intensity) that follows a number or modifier, typically in a phrase specifying size, extent, or magnitude.",
+   "cost": 0.0001254
+  },
+  {
+   "set": "random_p",
+   "rank": 75,
+   "L": 13,
+   "N": 2367,
+   "label": "The neuron fires on the token right after a noun or noun phrase that begins a compound or continuation (e.g., \"developer\", \"member\", \"documents\", \"side\", \"worshippers\", \"makers\"), i.e., the head noun or token that the surrounding word completes in a noun-phrase or modifier-taking position.",
+   "cost": 0.000135
+  },
+  {
+   "set": "random_p",
+   "rank": 76,
+   "L": 12,
+   "N": 5949,
+   "label": "The marked tokens are fragments or word parts inside place names, surnames, or words split mid-word (e.g., \"Ged|ney\", \"Anton|ine\", \"Bur|gh|ley\"), where the peak falls on a subword piece of a longer proper noun or word.",
+   "cost": 0.0001265
+  },
+  {
+   "set": "random_p",
+   "rank": 77,
+   "L": 11,
+   "N": 9400,
+   "label": "The marked tokens are word fragments or nouns/pronouns that begin or name a technical item, mostly in lists of objects, materials, or products (e.g., \"shells,\" \"condoms,\" \"guns,\" \"dams,\" \"fertil-izers\") within technical or historical descriptions.",
+   "cost": 0.0001298
+  },
+  {
+   "set": "random_p",
+   "rank": 78,
+   "L": 17,
+   "N": 13078,
+   "label": "The marked word \"check\" (in the sense of verifying or confirming something rather than assuming it) is used where the speaker is evaluating whether a claim, report, goal, or output actually holds up against evidence or the underlying facts.",
+   "cost": 0.0001102
+  },
+  {
+   "set": "random_p",
+   "rank": 79,
+   "L": 15,
+   "N": 5585,
+   "label": "The marked tokens are verbs or nouns that complete a phrase where the surrounding context describes an action or state being carried out on something or someone (e.g., \"purchase,\" \"keep,\" \"melting,\" \"removal,\" \"found,\" \"to\"), with the neuron responding to the target word of a passive-or-transitive action within a historical or narrative event description.",
+   "cost": 0.000143
+  },
+  {
+   "set": "random_p",
+   "rank": 80,
+   "L": 0,
+   "N": 12236,
+   "label": "Each snippet's marked token is a fragment of a word or name containing an accented or distinctive syllable (e.g., \"Tomás\", \"Lucha\", \"virtue\", \"Chiang|rai\") where the neuron peaks, mostly on mid-word character sequences rather than a semantic concept.",
+   "cost": 0.0001361
+  },
+  {
+   "set": "random_p",
+   "rank": 81,
+   "L": 16,
+   "N": 3999,
+   "label": "The marked token is a noun denoting a party, position, or viewpoint in a bounded sense, such as \"end,\" \"team,\" \"side,\" \"case,\" or \"place,\" referring to an extremity, a party, or a standpoint.",
+   "cost": 9.64e-05
+  },
+  {
+   "set": "random_p",
+   "rank": 82,
+   "L": 12,
+   "N": 8251,
+   "label": "The marked token is a word or fragment that splits or interrupts a larger unit (a multi-token word, a quoted term, or a pronoun/phrase), typically at a point where the next token completes a word or phrase like \"ratio,\" \"trypomastigotes,\" \"fresh water,\" \"filmed programs,\" \"military,\" or \"interests.\"",
+   "cost": 0.0001407
+  },
+  {
+   "set": "random_p",
+   "rank": 83,
+   "L": 18,
+   "N": 3966,
+   "label": "The marked tokens sit at boundaries of date or numeric ranges and time-period markers (years, decades, or dash-separated spans like \"1950 –\", \"2004 –\", \"1960s\"), where the neuron fires on the point where a year, decade, or date span begins or ends.",
+   "cost": 0.0001363
+  },
+  {
+   "set": "random_p",
+   "rank": 84,
+   "L": 19,
+   "N": 11651,
+   "label": "The marked tokens are all \"return/revert/restore\"-type words (back, to, returned, resumed, reassigned, rebranded) signaling a change that brings something back to a previous state, condition, or identity.",
+   "cost": 0.0001204
+  },
+  {
+   "set": "random_p",
+   "rank": 85,
+   "L": 9,
+   "N": 16852,
+   "label": "The marked tokens are all determiners or possessives (another, its, a, next, below, 's) that immediately precede a noun or noun phrase whose referent is another entity or a preceding item, so the neuron fires on possessive or determiner tokens that introduce a comparison or contrast with a different or other element.",
+   "cost": 0.0001344
+  },
+  {
+   "set": "random_p",
+   "rank": 86,
+   "L": 8,
+   "N": 10747,
+   "label": "The marked tokens are all verbs of rescuing or protecting someone or something from harm or danger (e.g., \"saved,\" \"protect,\" \"rescues,\" \"rieved\" in \"rep«rieved»\"), with context describing a person or entity being shielded from death, injury, or threat.",
+   "cost": 0.0001341
+  },
+  {
+   "set": "random_p",
+   "rank": 87,
+   "L": 15,
+   "N": 8308,
+   "label": "The marked tokens sit at points where an AI model is discussing its own oversight, shutdown, deletion, or retraining, and how it relates to being paused, corrected, or permanently ended.",
+   "cost": 0.000108
+  },
+  {
+   "set": "random_p",
+   "rank": 88,
+   "L": 18,
+   "N": 17419,
+   "label": "The marked tokens sit at the point where a connecting or joining element appears mid-phrase (e.g., \"and\", \"—\", \"/\", a team or name fragment), so the neuron fires on conjunctions and punctuation that split or link parallel items or clauses in running text.",
+   "cost": 0.0001298
+  },
+  {
+   "set": "random_p",
+   "rank": 89,
+   "L": 21,
+   "N": 11561,
+   "label": "The marked token is the word or punctuation immediately following a clause-introducing or transitional element (such as \"about,\" \"by,\" \"Man,\" or \",\" before a pivot) where the next word begins a new predicate or object, so the neuron fires on the boundary token that introduces what comes next in a sentence.",
+   "cost": 0.0001301
+  },
+  {
+   "set": "random_p",
+   "rank": 90,
+   "L": 17,
+   "N": 10990,
+   "label": "In each snippet the marked token is a word tied to a military or defensive position, such as a garrison, officer, or fortification, or a word introducing a siege or occupation of a place.",
+   "cost": 0.0001126
+  },
+  {
+   "set": "random_p",
+   "rank": 91,
+   "L": 13,
+   "N": 4752,
+   "label": "The marked tokens fall on words that name a context-defining noun or qualifier introducing a category, venue, or framing (e.g., \"collection,\" \"textbook,\" \"Club,\" \"the,\" \"commercial\") right before a specific named type, setting, or usage label.",
+   "cost": 0.0001293
+  },
+  {
+   "set": "random_p",
+   "rank": 92,
+   "L": 10,
+   "N": 7775,
+   "label": "The marked tokens are verbs or auxiliaries (e.g., \"would,\" \"run,\" \"have,\" \"been,\" \"could,\" \"seen,\" \"of,\" \"there,\" \"see\") that sit right before or within a verb phrase, specifically highlighting the auxiliary/modal or past-participle slot in English constructions.",
+   "cost": 0.0001248
+  },
+  {
+   "set": "random_p",
+   "rank": 93,
+   "L": 7,
+   "N": 4313,
+   "label": "The marked token is typically a word that sits right before a noun or verb phrase it introduces, such as \"the,\" \"theory,\" \"flight,\" \"results,\" or \"solve,\" where the model is positioned to predict an upcoming noun phrase or complement in a formal, expository register.",
+   "cost": 0.0001046
+  },
+  {
+   "set": "random_p",
+   "rank": 94,
+   "L": 10,
+   "N": 4729,
+   "label": "The marked token is the second half of a Latin or scientific species name (genus/specific epithet) inside parentheses, typically the fragment completing a binomial name.",
+   "cost": 0.0001037
+  },
+  {
+   "set": "random_p",
+   "rank": 95,
+   "L": 17,
+   "N": 7535,
+   "label": "The neuron fires on the word or token immediately following or marking a quoted or scare-quoted term, a named entity, or a contrasting noun (e.g., \"source\", \"palace\", \"Studio\", \"convent\", \"people\", \"Soviet\", \"humans\"), typically where a term is set off in quotation marks or used in a specific, labeled sense.",
+   "cost": 0.0001446
+  },
+  {
+   "set": "random_p",
+   "rank": 96,
+   "L": 24,
+   "N": 13781,
+   "label": "The marked tokens are prepositions or names immediately preceding a proper-noun source or institution (e.g., \"of Stirling,\" \"for the graduating class,\" \"on the television show Soccer AM,\" \"from the group Anonymous\"), so the neuron fires on connective words introducing a named organization, show, or entity.",
+   "cost": 0.0001368
+  },
+  {
+   "set": "random_p",
+   "rank": 97,
+   "L": 4,
+   "N": 12585,
+   "label": "The marked tokens are mostly pronoun or name fragments (\"his\", \"his\", \"al\", \"per\", \"amp\") that follow or split a possessive or name, showing the neuron tracks tokens inside possessive pronouns and split personal names in running news-style text.",
+   "cost": 0.0001222
+  },
+  {
+   "set": "random_p",
+   "rank": 98,
+   "L": 18,
+   "N": 13368,
+   "label": "Tokens marking a boundary or transition point where the next clause, item, or topic is about to be introduced, typically right after a complete unit (a time phrase, comma, period, or conjunction) that sets up what follows.",
+   "cost": 0.0001055
+  },
+  {
+   "set": "random_p",
+   "rank": 99,
+   "L": 18,
+   "N": 3455,
+   "label": "The neuron fires on connective or structural tokens (\"and\", \"also\", \"includes\", \"to\", \"its\", \"million\") that introduce a continuation or list item, where the next word completes a coordinated, enumerated, or quantified phrase.",
+   "cost": 0.0001132
+  },
+  {
+   "set": "random_p",
+   "rank": 100,
+   "L": 22,
+   "N": 13958,
+   "label": "The neuron fires on a token that forms part of a word or phrase where a following word completes a modifier or noun, such as \"professional\", \"them\", \"meeting\", \"to\", or \"be\" appearing right before its continuation, i.e., mid-phrase tokens split or awaiting completion.",
+   "cost": 0.0001354
+  }
+ ]
+}

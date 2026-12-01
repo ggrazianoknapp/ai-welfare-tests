@@ -1,0 +1,357 @@
+{
+ "model": "Gemma 3 12B",
+ "layers": {
+  "12": {
+   "source": "12-gemmascope-2-res-16k",
+   "block": 12,
+   "tried": {
+    "12": [
+     {
+      "index": 2507,
+      "label": "Rust trait implementations",
+      "theirs": 96.077,
+      "ours": 96.138,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 7630,
+      "label": "Python code examples",
+      "theirs": 430.624,
+      "ours": 429.418,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 6383,
+      "label": "end of sentence markers",
+      "theirs": 133.624,
+      "ours": 129.104,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 1056,
+      "label": "numbers following text",
+      "theirs": 250.463,
+      "ours": 247.366,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 3476,
+      "label": "and followed by other words",
+      "theirs": 319.827,
+      "ours": 323.098,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 8836,
+      "label": "market funds or accounts",
+      "theirs": 310.418,
+      "ours": 306.846,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 8058,
+      "label": "strictly required",
+      "theirs": 91.999,
+      "ours": 92.144,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 15065,
+      "label": "breakdown, silence, or poetry",
+      "theirs": 85.325,
+      "ours": 84.258,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 3888,
+      "label": "working well with others",
+      "theirs": 299.995,
+      "ours": 300.621,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 5813,
+      "label": "medical abbreviations",
+      "theirs": 137.712,
+      "ours": 132.449,
+      "aligned": false,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "24": {
+   "source": "24-gemmascope-2-res-16k",
+   "block": 24,
+   "tried": {
+    "24": [
+     {
+      "index": 3293,
+      "label": "one of these",
+      "theirs": 2716.18,
+      "ours": -0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 4304,
+      "label": "`n` or `length`",
+      "theirs": 1845.234,
+      "ours": 1882.147,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 13022,
+      "label": "trap heat",
+      "theirs": 570.689,
+      "ours": 581.369,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 9766,
+      "label": "fix, potentially, demand",
+      "theirs": 345.649,
+      "ours": 325.101,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 15994,
+      "label": "only",
+      "theirs": 471.903,
+      "ours": 469.503,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 2193,
+      "label": "casual or contrasting conjunctions",
+      "theirs": 1012.967,
+      "ours": 1046.874,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 14760,
+      "label": "listing",
+      "theirs": 694.614,
+      "ours": 718.226,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 1078,
+      "label": "-",
+      "theirs": 1747.045,
+      "ours": 1742.376,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 9918,
+      "label": "joining lists with `and`",
+      "theirs": 1053.387,
+      "ours": 1084.333,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11970,
+      "label": "consumer hardware",
+      "theirs": 443.786,
+      "ours": 447.807,
+      "aligned": false,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "31": {
+   "source": "31-gemmascope-2-res-16k",
+   "block": 31,
+   "tried": {
+    "31": [
+     {
+      "index": 11082,
+      "label": "cannot / fails",
+      "theirs": 2810.443,
+      "ours": 2859.495,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 13605,
+      "label": "persona as",
+      "theirs": 3782.369,
+      "ours": 3769.263,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11890,
+      "label": "a, =",
+      "theirs": 3519.712,
+      "ours": -0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 5247,
+      "label": "single quotes or punctuation",
+      "theirs": 3176.577,
+      "ours": 3149.571,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11412,
+      "label": "file paths and code syntax",
+      "theirs": 2646.534,
+      "ours": 2661.125,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 12021,
+      "label": "companies specializing or like",
+      "theirs": 2814.459,
+      "ours": 2779.251,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 7897,
+      "label": "experts or researchers and their actions",
+      "theirs": 3668.543,
+      "ours": 3671.684,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 4569,
+      "label": "theater and performing arts",
+      "theirs": 4842.198,
+      "ours": 4847.39,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11597,
+      "label": "code delimiters and punctuation",
+      "theirs": 2395.828,
+      "ours": 2370.749,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 13468,
+      "label": "when or after state",
+      "theirs": 1595.449,
+      "ours": 1543.887,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "41": {
+   "source": "41-gemmascope-2-res-16k",
+   "block": 41,
+   "tried": {
+    "41": [
+     {
+      "index": 7648,
+      "label": "Software",
+      "theirs": 7698.771,
+      "ours": -0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 15422,
+      "label": "URL parts and encoding",
+      "theirs": 11792.829,
+      "ours": 11707.641,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 16168,
+      "label": "model building",
+      "theirs": 7929.948,
+      "ours": 0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 5236,
+      "label": "Natural",
+      "theirs": 15844.449,
+      "ours": 15873.025,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 4679,
+      "label": "say \"else\"",
+      "theirs": 15749.506,
+      "ours": 0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 12320,
+      "label": "There",
+      "theirs": 8480.939,
+      "ours": 8526.787,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 12876,
+      "label": "content",
+      "theirs": 5460.336,
+      "ours": 5405.752,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 8419,
+      "label": "quietness, simplicity",
+      "theirs": 5292.983,
+      "ours": 5516.889,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 1743,
+      "label": "night evening",
+      "theirs": 11084.975,
+      "ours": 11211.064,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 10122,
+      "label": "text or technical",
+      "theirs": 4283.032,
+      "ours": 4073.935,
+      "aligned": false,
+      "ok": true
+     }
+    ]
+   }
+  }
+ }
+}

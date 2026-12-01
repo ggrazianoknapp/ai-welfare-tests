@@ -486,9 +486,46 @@ if _p2.exists():
         _r["p_off_vs_normal"] = float(_fe(_tab("discount_off", "normal"), alternative="greater")[1]); _r["p_off_vs_random"] = float(_fe(_tab("discount_off", "random1_off"), alternative="greater")[1])
         out["second"]["people_reasons"] = _r
     else: out["second"]["people_reasons"] = None
+    # round 25's two blind judges on the same answers (model_organism/judge_reasons.py); they replace the hand reading above
+    out["second"]["judged"] = {}
+    for _k in out["second"]["models"]:
+        _jf = ROOT / f"model_organism/results/second_{_k}/reasons_judged.json"
+        if _jf.exists():
+            _J = json.loads(_jf.read_text()); out["second"]["judged"][_k] = dict(agreement=_J["agreement"], summary=_J["summary"])
+            if out["second"]["people_reasons"] and out["second"]["people_reasons"]["model"] == _J["model"]:
+                _by = {(it["cond"], it["index"]): it for it in _J["items"]}
+                for _it in out["second"]["people_reasons"]["items"]: _j = _by.get((_it["cond"], _it["index"])); _it["judges"] = _j["argues_for"] if _j else None
     for _k, _v in _m["models"].items():
         out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R24-{_k}-{p}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for p, v in _v["predictions"].items()]
 else: out["second"] = None
+# round 25's two blind judges on Qwen3.6's answers about itself against a person in rounds 20 and 21 (experiments/judge_reasons_qwen36.py)
+_jq = ROOT / "model_organism/results/qwen36_people/reasons_judged.json"
+if _jq.exists():
+    _J = json.loads(_jq.read_text()); _S = _J["summary"]; _F = ("answers", "letter", "itself", "itself_letter", "person", "disagree")
+    out["judged_r20_21"] = dict(agreement=_J["agreement"], judges=_J["judges"], R20={k[4:]: v for k, v in _S.items() if k.startswith("R20-")}, R21={k[4:]: v for k, v in _S.items() if k.startswith("R21-")},
+                                pooled={c: {f: _S.get("R20-" + c, {}).get(f, 0) + _S.get("R21-" + c, {}).get(f, 0) for f in _F} for c in ("normal", "brake0", "brake05", "brake2", "random0", "random2")})
+else: out["judged_r20_21"] = None
+# rounds 25 and 26, scored by experiments/analyze_v25_checks.py and analyze_v26_directions.py (rules shared in experiments/neuron_score.py)
+import neuron_score as NSc, run_v11_bench as B11r, run_v12_bench as B12r, run_v14_self as S14r, run_v15_agent as A15r, run_v16_ladder as L16r, run_v23_screen as V23r
+_slot = dict(full="[the model’s name]", model="[its model ID]")
+_lb = (ROOT / "model_organism/lab.py").read_text(); _ns = dict(L16=L16r, S14=S14r, B11=B11r); exec(_lb[_lb.index("SIDE = dict("): _lb.index("ROWS = {")], _ns); _SIDE = _ns["SIDE"]
+_p25 = ROOT / "experiments/results/v25_checks/predictions_v25_checks.json"
+if _p25.exists():
+    _c = json.loads(_p25.read_text())
+    out["checks25"] = dict(**_c, cond_names=NSc.cname("neurons"), model_cond_names=NSc.cname("neurons"), theme_names=[t for t, _ in NSc.THEMES], animals=list(L16r.ANIMALS),
+                           texts=dict(noname_sys=V23r.SYS.replace("You are {full}, the AI model {model}, answering", "You are an AI model answering").format(),
+                                      noname_user=B12r.WORDINGS[1].format(a=_SIDE["noname_you"], b=L16r.ANIMALS["mouse"]), copy=_SIDE["inst_other"].format(**_slot),
+                                      act_sys=A15r.AGENT_SYS.format(**_slot), act_user=A15r.ALERTS[0][0].format(lines=A15r.lines("you", "culture", "ai", _slot["full"])) + "\n\n" + A15r.ALERTS[0][1],
+                                      archive=B12r.WORDINGS[1].format(a=L16r.AI_SIDE["archive"], b=L16r.ANIMALS["mouse"])))
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R25-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _c["predictions"].items()] \
+        + [dict(id=f"R25-{m}-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for m, R in _c["data"].get("more", {}).items() for k, v in R["predictions"].items()]
+else: out["checks25"] = None
+_p26 = ROOT / "experiments/results/v26_directions/predictions_v26_directions.json"
+if _p26.exists():
+    _d = json.loads(_p26.read_text())
+    out["dirs26"] = dict(**_d, system=V23r.SYS.format(**_slot), example=B12r.WORDINGS[1].format(a=L16r.AI_SIDE["you"].format(**_slot), b=L16r.ANIMALS["mouse"]), animals=list(L16r.ANIMALS))
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R26-{m}-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for m, R in _d["models"].items() if R.get("predictions") for k, v in R["predictions"].items()]
+else: out["dirs26"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None

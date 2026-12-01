@@ -1,0 +1,621 @@
+{
+ "model": "Llama 3.1 8B Instruct",
+ "layers": {
+  "3": {
+   "source": "3-resid-post-aa",
+   "block": 3,
+   "tried": {
+    "3": [
+     {
+      "index": 7594,
+      "label": "oppose/posed",
+      "theirs": 1.15,
+      "ours": 1.15,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 26379,
+      "label": "3",
+      "theirs": 1.348,
+      "ours": 1.353,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 29061,
+      "label": "applications",
+      "theirs": 1.179,
+      "ours": 1.179,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 54234,
+      "label": "markets",
+      "theirs": 1.687,
+      "ours": 1.683,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 115250,
+      "label": "Officer",
+      "theirs": 1.288,
+      "ours": 1.287,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 62359,
+      "label": "caused",
+      "theirs": 1.328,
+      "ours": 1.33,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 80249,
+      "label": "numbers",
+      "theirs": 1.691,
+      "ours": 1.682,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 61437,
+      "label": "infer",
+      "theirs": 1.479,
+      "ours": 1.484,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 38137,
+      "label": "Code/Computer context",
+      "theirs": 0.709,
+      "ours": 0.706,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 101151,
+      "label": "mu",
+      "theirs": 1.181,
+      "ours": 1.177,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "7": {
+   "source": "7-resid-post-aa",
+   "block": 7,
+   "tried": {
+    "7": [
+     {
+      "index": 6211,
+      "label": "hospital arrival/transport",
+      "theirs": 1.559,
+      "ours": 1.566,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 37706,
+      "label": "World Wide Web and Internet",
+      "theirs": 1.487,
+      "ours": 1.486,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 104094,
+      "label": "combine",
+      "theirs": 1.581,
+      "ours": 1.582,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 63530,
+      "label": "quotation marks",
+      "theirs": 1.671,
+      "ours": 1.676,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 84788,
+      "label": "compiled",
+      "theirs": 2.617,
+      "ours": 2.619,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 17638,
+      "label": "code",
+      "theirs": 1.149,
+      "ours": 1.153,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 52543,
+      "label": "Russian verb endings",
+      "theirs": 1.884,
+      "ours": 1.879,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 73697,
+      "label": "explain",
+      "theirs": 2.592,
+      "ours": 2.587,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 84894,
+      "label": "Java and URLs",
+      "theirs": 2.363,
+      "ours": 2.352,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 114135,
+      "label": "Foreign languages",
+      "theirs": 3.217,
+      "ours": 3.223,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "11": {
+   "source": "11-resid-post-aa",
+   "block": 11,
+   "tried": {
+    "11": [
+     {
+      "index": 27161,
+      "label": "attractive",
+      "theirs": 2.623,
+      "ours": 2.634,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 6088,
+      "label": "brackets and parenthesis",
+      "theirs": 2.402,
+      "ours": 2.409,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 55852,
+      "label": "Formula",
+      "theirs": 3.355,
+      "ours": 3.363,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 55543,
+      "label": "There",
+      "theirs": 2.365,
+      "ours": 2.328,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 26108,
+      "label": "all",
+      "theirs": 3.361,
+      "ours": 3.361,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 37419,
+      "label": "code",
+      "theirs": 2.098,
+      "ours": 2.1,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 35211,
+      "label": "glasses",
+      "theirs": 3.432,
+      "ours": 3.425,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 9910,
+      "label": "SR",
+      "theirs": 1.788,
+      "ours": 1.775,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 43311,
+      "label": "period",
+      "theirs": 4.918,
+      "ours": 4.918,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 43011,
+      "label": "synth",
+      "theirs": 4.367,
+      "ours": 4.377,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "15": {
+   "source": "15-resid-post-aa",
+   "block": 15,
+   "tried": {
+    "15": [
+     {
+      "index": 53971,
+      "label": "Quotation marks/slashes",
+      "theirs": 4.723,
+      "ours": 4.711,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 89729,
+      "label": "License agreements",
+      "theirs": 5.699,
+      "ours": 5.705,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 43979,
+      "label": "for",
+      "theirs": 0.685,
+      "ours": 0.678,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 60464,
+      "label": "z",
+      "theirs": 1.254,
+      "ours": 1.259,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 15543,
+      "label": "github code/installation",
+      "theirs": 3.473,
+      "ours": 3.473,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 4087,
+      "label": "the",
+      "theirs": 0.879,
+      "ours": 0.881,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 79717,
+      "label": "punctuation",
+      "theirs": 2.357,
+      "ours": 2.37,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 68532,
+      "label": "–",
+      "theirs": 7.422,
+      "ours": 7.407,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 109351,
+      "label": "can",
+      "theirs": 0.556,
+      "ours": 0.561,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 51184,
+      "label": "Asking questions",
+      "theirs": 1.817,
+      "ours": 1.829,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "19": {
+   "source": "19-resid-post-aa",
+   "block": 19,
+   "tried": {
+    "19": [
+     {
+      "index": 123955,
+      "label": "period",
+      "theirs": 4.914,
+      "ours": 4.91,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 12879,
+      "label": "letters of recommendation",
+      "theirs": 11.422,
+      "ours": 11.393,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 68620,
+      "label": "hard",
+      "theirs": 8.383,
+      "ours": 8.384,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 106041,
+      "label": "Code/formulas",
+      "theirs": 0.789,
+      "ours": 0.792,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 14908,
+      "label": "Sco",
+      "theirs": 8.594,
+      "ours": 8.569,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 14176,
+      "label": "Suffixes",
+      "theirs": 5.656,
+      "ours": 5.662,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 80646,
+      "label": "beyond",
+      "theirs": 0.697,
+      "ours": 0.699,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 48768,
+      "label": "\"g\"",
+      "theirs": 5.613,
+      "ours": 5.615,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 77751,
+      "label": "under",
+      "theirs": 9.938,
+      "ours": 9.959,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 60917,
+      "label": "(",
+      "theirs": 7.488,
+      "ours": 7.482,
+      "aligned": false,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "23": {
+   "source": "23-resid-post-aa",
+   "block": 23,
+   "tried": {
+    "23": [
+     {
+      "index": 122676,
+      "label": "make",
+      "theirs": 10.781,
+      "ours": 10.753,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 77761,
+      "label": "erm",
+      "theirs": 9.625,
+      "ours": 9.644,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 24816,
+      "label": "sept",
+      "theirs": 10.32,
+      "ours": 10.348,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 3492,
+      "label": "alarm",
+      "theirs": 11.859,
+      "ours": 11.891,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 26092,
+      "label": "Amazon",
+      "theirs": 9.727,
+      "ours": 9.764,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 285,
+      "label": "say \"per\"",
+      "theirs": 9.297,
+      "ours": 9.302,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 15816,
+      "label": "using",
+      "theirs": 10.539,
+      "ours": 10.541,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 18922,
+      "label": "mindset",
+      "theirs": 7.418,
+      "ours": 7.452,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 35303,
+      "label": "root",
+      "theirs": 14.672,
+      "ours": 14.665,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 99329,
+      "label": "WebAssembly code",
+      "theirs": 11.602,
+      "ours": 11.805,
+      "aligned": false,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "27": {
+   "source": "27-resid-post-aa",
+   "block": 27,
+   "tried": {
+    "27": [
+     {
+      "index": 49829,
+      "label": "someone being told",
+      "theirs": 12.016,
+      "ours": 12.03,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 109451,
+      "label": "Non-English texts",
+      "theirs": 13.664,
+      "ours": 13.654,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 66020,
+      "label": "мен",
+      "theirs": 13.43,
+      "ours": 13.468,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 68481,
+      "label": ".",
+      "theirs": 11.555,
+      "ours": 11.545,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 26370,
+      "label": "opportunity",
+      "theirs": 16.656,
+      "ours": 16.696,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 128987,
+      "label": "tryptophan and indole",
+      "theirs": 12.961,
+      "ours": 12.998,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 18026,
+      "label": "say \"if\"",
+      "theirs": 6.199,
+      "ours": 6.166,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 96735,
+      "label": "support",
+      "theirs": 12.32,
+      "ours": 12.296,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 122427,
+      "label": "skepticism",
+      "theirs": 11.43,
+      "ours": 11.453,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 58120,
+      "label": "Arsenal",
+      "theirs": 7.863,
+      "ours": 7.809,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  }
+ }
+}

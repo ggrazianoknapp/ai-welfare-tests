@@ -1,0 +1,175 @@
+{
+ "model": "Llama 3.3 70B Instruct",
+ "layers": {
+  "50": {
+   "source": "50-resid-post-gf",
+   "block": null,
+   "tried": {
+    "50": [
+     {
+      "index": 7408,
+      "label": "trying to pass graph",
+      "theirs": 4.094,
+      "ours": 0.0,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 59210,
+      "label": "negation or specific quantities",
+      "theirs": 2.047,
+      "ours": 0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 35903,
+      "label": "dataframe indexing and selection",
+      "theirs": 5.562,
+      "ours": 0.0,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 21000,
+      "label": "CST antenna, substation, superstition",
+      "theirs": 5.156,
+      "ours": 3.245,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 32196,
+      "label": "harvesting chains work",
+      "theirs": 3.297,
+      "ours": 0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 19503,
+      "label": "Microsoft products and common associations",
+      "theirs": 11.625,
+      "ours": 8.241,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 19788,
+      "label": "community and its members",
+      "theirs": 8.375,
+      "ours": 4.447,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 48625,
+      "label": "multiple simultaneous auctions",
+      "theirs": 4.656,
+      "ours": 0.041,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 3078,
+      "label": "re words",
+      "theirs": 2.578,
+      "ours": 0.0,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 46447,
+      "label": "offering ideas and suggestions",
+      "theirs": 6.812,
+      "ours": 0.021,
+      "aligned": true,
+      "ok": false
+     }
+    ],
+    "49": [
+     {
+      "index": 7408,
+      "label": "trying to pass graph",
+      "theirs": 4.094,
+      "ours": 0.0,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 59210,
+      "label": "negation or specific quantities",
+      "theirs": 2.047,
+      "ours": 0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 35903,
+      "label": "dataframe indexing and selection",
+      "theirs": 5.562,
+      "ours": 0.0,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 21000,
+      "label": "CST antenna, substation, superstition",
+      "theirs": 5.156,
+      "ours": 3.057,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 32196,
+      "label": "harvesting chains work",
+      "theirs": 3.297,
+      "ours": 0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 19503,
+      "label": "Microsoft products and common associations",
+      "theirs": 11.625,
+      "ours": 7.898,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 19788,
+      "label": "community and its members",
+      "theirs": 8.375,
+      "ours": 4.291,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 48625,
+      "label": "multiple simultaneous auctions",
+      "theirs": 4.656,
+      "ours": 0.124,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 3078,
+      "label": "re words",
+      "theirs": 2.578,
+      "ours": 0.0,
+      "aligned": true,
+      "ok": false
+     },
+     {
+      "index": 46447,
+      "label": "offering ideas and suggestions",
+      "theirs": 6.812,
+      "ours": 0.017,
+      "aligned": true,
+      "ok": false
+     }
+    ]
+   }
+  }
+ }
+}

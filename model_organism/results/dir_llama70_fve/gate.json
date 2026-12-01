@@ -1,0 +1,18 @@
+{
+ "model": "Llama 3.3 70B Instruct",
+ "mode": "fve (exploratory)",
+ "layers": {
+  "50": {
+   "source": "50-resid-post-gf",
+   "block": null,
+   "fve": {
+    "50": 0.4928,
+    "49": 0.487
+   },
+   "tried": {
+    "50": [],
+    "49": []
+   }
+  }
+ }
+}

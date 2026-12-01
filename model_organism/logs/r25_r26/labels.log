@@ -1,0 +1,27 @@
+400 of 400 labelled, $0.05 -> model_organism/results/second_phi4/labels.json
+400 of 400 labelled, $0.05 -> model_organism/results/second_qwen14/labels.json
+  layer 0: 7 of 8 neurons have a label
+Traceback (most recent call last):
+  File "/root/w/model_organism/np_fetch.py", line 108, in <module>
+    gate(a.out) if a.what == "gate" else labels(a.np_model, a.discover, a.out, a.unit)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/w/model_organism/np_fetch.py", line 90, in labels
+    lab = neuron_labels(np_model, wanted)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/w/model_organism/np_fetch.py", line 77, in neuron_labels
+    r = json.loads(line); i = int(r["index"])
+        ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 148 (char 147)
+600 of 600 have a published label -> model_organism/results/dir_qwen14/np_labels.json
+598 of 600 have a published label -> model_organism/results/dir_llama8/np_labels.json
+597 of 600 have a published label -> model_organism/results/dir_gptoss/np_labels.json
+413 of 600 have a published label -> model_organism/results/dir_gemma3/np_labels.json

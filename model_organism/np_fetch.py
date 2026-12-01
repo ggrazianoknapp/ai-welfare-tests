@@ -74,7 +74,8 @@ def neuron_labels(model, wanted):
         for k in s3_list(f"v1/{model}/neurons/{L}/explanations/"):
             for line in gzip.decompress(urllib.request.urlopen(S3 + urllib.parse.quote(k), timeout=300).read()).decode().splitlines():
                 if not line.strip(): continue
-                r = json.loads(line); i = int(r["index"])
+                try: r = json.loads(line); i = int(r["index"])       # a few lines in the exports are cut off or carry no index
+                except (TypeError, ValueError, KeyError, json.JSONDecodeError): continue
                 if i in idx and r.get("description"):
                     out.setdefault((L, i), []).append((r.get("typeName"), r.get("explanationModelName"), r["description"].strip()))
         print(f"  layer {L}: {sum(1 for (l, _) in out if l == L)} of {len(idx)} neurons have a label", flush=True)
