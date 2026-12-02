@@ -570,6 +570,8 @@ if _p31.exists():
             _both = [u for u in _rows["edited"] if u in _rows["plain"]][:3]      # the same prompt, answered by both teachers
             _ex31[_k] = [dict(user=u, plain=_rows["plain"][u], edited=_rows["edited"][u]) for u in _both]
     out["pass31"] = dict(**_d31, examples=_ex31)
+    # passiton.py stores the chance overlap as 100 * 100 / (number of neurons), so the count follows exactly
+    out["pass31"]["n_neurons"] = round(1e4 / _d31["psm"]["chance_overlap_100"]) if _d31.get("psm") else None
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R31-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d31["predictions"].items()]
 else: out["pass31"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files

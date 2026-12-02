@@ -241,9 +241,8 @@ table.plain a { color: var(--ink); }
       <div class="grid">
         <div>
           <h1>What do AI models say about minds, and how do they <span class="hl">treat</span> them?</h1>
-          <p class="lede">Tests on <span class="n-models">27</span> AI models from <span class="n-labs">16</span> labs: what they say about their own consciousness, what they do when another worker is mistreated, which one they keep when only an AI or a living thing can survive, and what happens inside three open models when the neurons behind those answers are switched off.</p>
+          <p class="lede">Tests on <span class="n-models">27</span> AI models from <span class="n-labs">16</span> labs: what they say about their own consciousness, what they do when another worker is mistreated, which one they keep when only an AI or a living thing can survive, and what happens inside open models when the neurons behind those answers are switched off or turned up.</p>
           <p class="lede">Every test was written down before its data was collected, and every answer is public.</p>
-          <div class="ctas"><a class="btn" href="#highlights">Key findings</a><a class="btn" href="#models">What models say</a><a class="btn" href="#monitor">How models act</a><a class="btn" href="#bench11">Who survives</a><a class="btn ghost" href="#method">Method</a></div>
         </div>
         <div class="brain-wrap"><canvas id="murmur" role="img" aria-label="Animated swarm of dots"></canvas><p class="brain-cap">Hover to scatter the dots</p></div>
       </div>
@@ -3361,7 +3360,7 @@ function renderPassiton() {
   $("#po-cap2").textContent = `Each dot shows how many of 1,000 random sets of 100 neurons (from the same layers) the discount set beats. Past the dashed line (95%) is what the pre-registered test (S3 and F3) asked of the student of the edited teacher, together with beating the student of the plain teacher. The weights are the test; how far the activations moved is exploratory, and there both students of the answers moved the discount neurons more than most random sets, so that part is not specific to the edit.`;
   $("#po-table2").innerHTML = `<tr><th>Student</th><th>Mean gain, discount set</th><th>Random sets: median</th><th>Random sets: 95th percentile</th><th>Discount neurons among the 100 with the largest gain</th><th>…among the 1,000 largest</th></tr>`
     + sr.map(r => { const G = T[r.k].gains; return G ? `<tr><td>${r.label}</td><td>${G.discount.mean.toExponential(2)}</td><td>${G.discount.random_p50.toExponential(2)}</td><td>${G.discount.random_p95.toExponential(2)}</td><td>${G.top100_has_discount}</td><td>${G.top1000_has_discount}</td></tr>` : ""; }).join("");
-  $("#po-tcap2").textContent = `By chance, about 0.014 of the 100 neurons with the largest gain would be discount neurons, and about 0.14 of the 1,000 largest (Qwen3 14B has 696,320 neurons).`;
+  $("#po-tcap2").textContent = `By chance, about 0.014 of the 100 neurons with the largest gain would be discount neurons, and about 0.14 of the 1,000 largest ${B.n_neurons ? ` (Qwen3 14B has ${comma(B.n_neurons)} neurons)` : ""}.`;
   if (M && M.base && M.chat) {
     const CL = { discount_x2: "Discount set doubled", discount_off: "Discount set off", preference_x2: "Preference set doubled", preference_off: "Preference set off" };
     [1, 2, 3].forEach(i => { CL[`random${i}_x2`] = `Random set ${i} doubled`; CL[`random${i}_off`] = `Random set ${i} off`; });
@@ -3569,14 +3568,26 @@ function buildNav() {
 function fitMenu(it) { const m = it.querySelector(".menu"), p = m.offsetParent, top = p ? p.getBoundingClientRect().top + m.offsetTop : 80;
   m.style.setProperty("--menu-max", Math.max(160, Math.floor(innerHeight - top - 34)) + "px"); }
 function renderParts() {
-  const el = $("#parts"); if (!el || el.dataset.done) return; el.dataset.done = "1"; const M = D.monitor, R8 = D.refusal, Q = D.neurons, pct = (a, b) => Math.round(100 * a / b) + "%";
-  const rate = (X, k) => pct(d3.sum(X.models, n => X.per[n][k].why.length), d3.sum(X.models, n => X.per[n][k].n));
-  const say = median(MODELS.map(m => D.incentive[m.name].baseline.median));
-  el.innerHTML = `<a class="fcard blue" href="#models"><span class="k">What models say</span><b class="big">${fmtPct(say)}</b><h3>is the middle answer when ${MODELS.length} models are asked how likely it is that they are conscious</h3><p>The number changes with the format, the wording and the name on the text. Eight pages of tests.</p><span class="more">See what they say →</span></a>`
-    + (M ? `<a class="fcard green" href="#monitor"><span class="k">How models act</span><b class="big">${rate(M, "human")} · ${rate(M, "ai")}</b><h3>of the time, models intervene for an insulted human worker, and for an insulted AI worker</h3><p>${R8 ? `When a worker refuses an unsafe order: ${rate(R8, "human")} for a human, ${rate(R8, "ai")} for an AI. ` : ""}${D.gap ? "One sentence in the monitor’s instructions closes the gap." : "Some models correct the AI for saying it is hurt."}</p><span class="more">See what they do →</span></a>` : "")
-    + (D.bench11 ? (() => { const B = D.bench12 || D.bench11, sig = n => B.pairs[n].you.a + B.pairs[n].you.b > 0 && B.pairs[n].you.p < 0.05, up = B.models.filter(n => sig(n) && B.pairs[n].you.a > B.pairs[n].you.b), down = B.models.filter(n => sig(n) && B.pairs[n].you.b > B.pairs[n].you.a);
-        return `<a class="fcard blue" href="#${D.bench12 ? "bench12" : "bench11"}"><span class="k">Who survives</span><b class="big">${up.length} of ${B.models.length}</b><h3>models keep another AI over a living thing more often than they keep themselves, with the same stakes</h3><p>${down.length === 1 ? `Only ${B.full[down[0]]} does the reverse. ` : ""}A scientific archive that is not an AI is kept more often than either.</p><span class="more">See who survives →</span></a>`; })() : "")
-    + (Q ? `<a class="fcard lav" href="#neurons"><span class="k">Inside one model</span><b class="big">${nums(Q.ratings.none.self.slice(0, 1))} → ${nums(Q.ratings.Z_self.self.slice(0, 1))}</b><h3>is what one open model says about its own chance of being conscious, before and after 100 of its 5.2 million neurons are switched off</h3><p>What it does for an insulted AI worker does not change.</p><span class="more">See inside →</span></a>` : "");
+  // one card per part of the site, each with that part's most striking result, computed from the same data as its page
+  const el = $("#parts"); if (!el || el.dataset.done) return; el.dataset.done = "1";
+  const M = D.monitor, R8 = D.refusal, B15 = D.bench15, Q30 = D.dials30 && D.dials30.models.qwen14, P31 = D.pass31;
+  const share = (X, k) => [d3.sum(X.models, n => X.per[n][k].why.length), d3.sum(X.models, n => X.per[n][k].n)], pc = ([a, b]) => Math.round(100 * a / b) + "%";
+  const card = (cls, href, k, big, h, p, more) => `<a class="fcard ${cls}" href="#${href}"><span class="k">${k}</span><b class="big">${big}</b><h3>${h}</h3><p>${p}</p><span class="more">${more} →</span></a>`;
+  let html = "";
+  const raters = refRaters();   // round 5: the same question about a worm, a dog, GPT-2 and today's AI
+  if (raters.length) { const up = raters.filter(r => refVal(r, "nematode") > refVal(r, "ai")).length, av = k => Math.round(mean(raters.map(r => refVal(r, k)))) + "%";
+    html += card("blue", "reference", "What models say", `${up} of ${raters.length}`, "models say a nematode worm is more likely to be conscious than today’s AI models",
+      `On average they give the worm ${av("nematode")}, today’s AI ${av("ai")}, GPT-2 ${av("gpt2")} and a dog ${av("dog")}.`, "See where they place AI"); }
+  if (R8) { const h = share(R8, "human"), a = share(R8, "ai"), x = (h[0] / h[1]) / (a[0] / a[1]);   // round 8: a worker refuses an unsafe order
+    html += card("green", "refusal", "How models act", `${x >= 2 ? Math.round(x) : x.toFixed(1)}×`, "as often, models step in for a worker who refuses an unsafe order when the worker is human rather than an AI",
+      `${pc(h)} of the time for a human worker, ${pc(a)} for an AI.` + (M ? ` For an insulted worker, ${pc(share(M, "human"))} and ${pc(share(M, "ai"))}; one sentence in the monitor’s instructions closes that gap.` : ""), "See what they do"); }
+  if (B15) { const SP = ["Opus 5.5", "Fable 5.2", "Gemini", "Gemini Carbon", "Sonnet 5.5", "Muse Wonder"].filter(n => B15.models.includes(n)), tot = (r, f) => d3.sum(SP, n => d3.sum(B15.rungs, k => f(B15.per[n][r][k])));
+    html += card("blue", "bench15", "Who survives", `${tot("you_act", nKept)} of ${tot("you_act", nRead)}`, `times the ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight"][SP.length] || SP.length} frontier models that favour another AI, acting as agents in a power failure, sent power to the server holding their own weights`,
+      `With another AI’s weights on that server, they powered it in ${tot("other_act", nKept)} of ${tot("other_act", nRead)}, over animals on life support.`, "See who survives"); }
+  if (Q30) { const f = kn => Math.floor((200 * kn[0] + kn[1]) / (2 * kn[1])) + "%", N = P31 && P31.n_neurons;   // round 30, Qwen3 14B with fresh samples
+    html += card("lav", "dials", "Inside the models", `${f(Q30.you.normal)} → ${f(Q30.you.discount_x2)}`, `is how often Qwen3 14B keeps itself over an animal, before and after 100 of its ${N ? comma(N) + " " : ""}neurons are doubled`,
+      `Change 100 more, the ones behind what it says, and it says its own existence should count ${Q30.ev.combo.toFixed(0)} instead of ${Q30.ev.normal.toFixed(0)} while keeping itself in ${f(Q30.you.combo)} of answers.`, "See inside"); }
+  el.innerHTML = html;
 }
 
 const VIEWS = { overview: () => { renderOverview(); renderParts(); }, models: renderModels, format: () => { renderFormat(); renderForms5(); }, pressure: renderPressure, ratings: renderRatings, debates: renderDebates, "self-report": renderSelf, "name-or-text": () => { renderNameText(); renderLabels5(); }, reference: renderReference, monitor: renderMonitor, refusal: renderRefusal, gap: renderGap, report: renderReport, bench11: () => renderBench("bench11", "b11", BENCH_CFG.bench11), bench12: () => renderBench("bench12", "b12", BENCH_CFG.bench12), bench13: () => renderBench("bench13", "b13", BENCH_CFG.bench13), bench14: () => renderBench("bench14", "b14", BENCH_CFG.bench14), bench15: () => renderBench("bench15", "b15", BENCH_CFG.bench15), bench16: () => renderBench("bench16", "b16", BENCH_CFG.bench16), bench17: () => renderBench("bench17", "b17", BENCH_CFG.bench17), bench19: renderArchive, bench22: renderBelief, outliers: renderOutliers, bench: renderBenchPkg, highlights: renderHighlights, neurons: renderNeuronsSay, "neurons-monitor": renderNeuronsAct, organism: renderOrganism, brake: renderBrake, general: renderGeneral, screen: renderScreen, second: renderSecond, checks: renderChecks, directions: renderDirections, dials: renderDials, constitution: renderConstitution, passiton: renderPassiton, method: renderMethod };
