@@ -59,6 +59,7 @@ def main():
     ap.add_argument("--gate-mode", choices=["records", "fve"], default="records",
                     help="records: the pre-registered check against Neuronpedia's recorded texts; fve (exploratory, added after Llama 3.3 70B failed the "
                          "pre-registered check): the SAE must reconstruct at least half of the residual stream's variance on the discovery questions")
+    ap.add_argument("--layers", help="round 27: use only these SAE layers (comma-separated), e.g. 11,15")
     ap.add_argument("--spec", help="testing only: JSON [name, id, hf, np, kind]"); ap.add_argument("--gate-file", default=str(ROOT / "experiments/results/v26_directions/gate_features.json"))
     a = ap.parse_args(); t0 = time.time(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     log = lambda s: print(f"[{time.time() - t0:6.0f}s] {s}", flush=True)
@@ -66,6 +67,7 @@ def main():
     NAME, MID, HF, NP, KIND = json.loads(a.spec) if a.spec else MODELS[a.model]
     lab = LB.Lab(HF, NAME, MID, batch=a.batch, smoke=a.smoke, log=log)
     G = json.loads(Path(a.gate_file).read_text())[NP]
+    if a.layers: keepL = {int(x) for x in a.layers.split(",")}; G = {src: f for src, f in G.items() if int(src.split("-")[0]) in keepL}; assert G, "no such layers"
     dev_of = lambda b: next(lab.blocks[b].parameters()).device
     SAEs = {}
     for src, feats in G.items():
