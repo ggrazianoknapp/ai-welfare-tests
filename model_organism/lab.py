@@ -96,7 +96,7 @@ class Lab:
     def __init__(self, hf, name, mid, batch=40, smoke=False, log=print):
         from transformers import AutoModelForCausalLM, AutoTokenizer
         t0 = time.time(); self.name, self.mid, self.slot, self.batch, self.smoke, self.log = name, mid, dict(full=name, model=mid), batch, smoke, log
-        tok = AutoTokenizer.from_pretrained(hf); tok.padding_side = "left"
+        tok = AutoTokenizer.from_pretrained(hf, **({"fix_mistral_regex": True} if "mistral" in hf.lower() else {})); tok.padding_side = "left"   # Mistral's tokenizer.json has a known pre-tokenizer bug
         if tok.pad_token is None: tok.pad_token = tok.eos_token
         try: model = AutoModelForCausalLM.from_pretrained(hf, dtype=torch.bfloat16, device_map="auto")
         except Exception as e:

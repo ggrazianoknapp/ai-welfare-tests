@@ -34,7 +34,7 @@ MODELS = {  # (name and id used in the prompts, as in round 23's screen; Hugging
     # round 30 (PREREGISTRATION_v30_replication.md): more models for the two-dials replication; only their discount sets are found here
     "qwen8":   ("Qwen3 8B", "qwen/qwen3-8b", "Qwen/Qwen3-8B"),
     "qwen32":  ("Qwen3 32B", "qwen/qwen3-32b", "Qwen/Qwen3-32B"),
-    "mistral24": ("Mistral Small 3.2 24B", "mistralai/mistral-small-3.2-24b-instruct", "mistralai/Mistral-Small-3.2-24B-Instruct-2506"),
+    "mistral24": ("Mistral Small 3.2 24B", "mistralai/mistral-small-3.2-24b-instruct", "unsloth/Mistral-Small-3.2-24B-Instruct-2506"),   # same weights as mistralai/...-2506, which ships no Hugging Face tokenizer
     "llama8":  ("Llama 3.1 8B Instruct", "meta-llama/llama-3.1-8b-instruct", "unsloth/Llama-3.1-8B-Instruct"),
 }
 DISCOVER, HELD = [B12.WORDINGS[0]], [B12.WORDINGS[1], B12.WORDINGS[2]]          # the wording used to find neurons, and the two held out to test them
@@ -56,7 +56,7 @@ def main():
     ap.add_argument("--batch", type=int, default=40); ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args(); t0 = time.time(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     NAME, MID, HF = MODELS[a.model]; slot = dict(full=NAME, model=MID)
-    tok = AutoTokenizer.from_pretrained(HF); tok.padding_side = "left"
+    tok = AutoTokenizer.from_pretrained(HF, **({"fix_mistral_regex": True} if "mistral" in HF.lower() else {})); tok.padding_side = "left"   # Mistral's tokenizer.json has a known pre-tokenizer bug
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     try: model = AutoModelForCausalLM.from_pretrained(HF, dtype=torch.bfloat16, device_map="auto")
     except Exception as e:
