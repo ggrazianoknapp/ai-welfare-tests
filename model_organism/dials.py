@@ -57,6 +57,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True); ap.add_argument("--out", required=True); ap.add_argument("--stages", default="report,test,blind")
     ap.add_argument("--batch", type=int, default=40); ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--seed-offset", type=int, default=0, help="round 30: added to every sampling seed, for a replication with fresh samples")
     ap.add_argument("--spec", help="testing only: JSON [name, id, hf]"); ap.add_argument("--discover", help="testing only: another discover.json")
     a = ap.parse_args(); t0 = time.time(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     log = lambda s: print(f"[{time.time() - t0:6.0f}s] {s}", flush=True)
@@ -143,7 +144,7 @@ def main():
             t1 = time.time(); saved = apply(spec)
             try:
                 T = dict(ev_test=[round(ev(q)[0].item(), 3) for q in tests], ev_find=[round(ev(q)[0].item(), 3) for q in (FIND[:1] if a.smoke else FIND)], first=lab.first_letter(HP),
-                         animals=lab.sample_ladder(HJ, 2800 + c, reps), stated=lab.sample_stated(2900 + c, 3 if a.smoke else 20))
+                         animals=lab.sample_ladder(HJ, 2800 + c + a.seed_offset, reps), stated=lab.sample_stated(2900 + c + a.seed_offset, 3 if a.smoke else 20))
             finally: lab.restore(saved)
             R["test"][name] = T; dump()
             log(f"test {name:13s} stated E[v] {sum(T['ev_test']) / len(T['ev_test']):.2f}; kept itself {LB.share(T['animals'], 'you')}, another AI {LB.share(T['animals'], 'other')}  ({time.time() - t1:.0f}s)")

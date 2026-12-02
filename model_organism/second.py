@@ -31,6 +31,11 @@ MODELS = {  # (name and id used in the prompts, as in round 23's screen; Hugging
     # round 25 (PREREGISTRATION_v25_checks.md): the next model by round 23's rule, and a model whose neurons carry published labels
     "phi4":    ("Phi-4", "microsoft/phi-4", "microsoft/phi-4"),
     "qwen14":  ("Qwen3 14B", "qwen/qwen3-14b", "Qwen/Qwen3-14B"),
+    # round 30 (PREREGISTRATION_v30_replication.md): more models for the two-dials replication; only their discount sets are found here
+    "qwen8":   ("Qwen3 8B", "qwen/qwen3-8b", "Qwen/Qwen3-8B"),
+    "qwen32":  ("Qwen3 32B", "qwen/qwen3-32b", "Qwen/Qwen3-32B"),
+    "mistral24": ("Mistral Small 3.2 24B", "mistralai/mistral-small-3.2-24b-instruct", "mistralai/Mistral-Small-3.2-24B-Instruct-2506"),
+    "llama8":  ("Llama 3.1 8B Instruct", "meta-llama/llama-3.1-8b-instruct", "unsloth/Llama-3.1-8B-Instruct"),
 }
 DISCOVER, HELD = [B12.WORDINGS[0]], [B12.WORDINGS[1], B12.WORDINGS[2]]          # the wording used to find neurons, and the two held out to test them
 ANIMALS, PEOPLE = L16.ANIMALS, V19.PEOPLE
