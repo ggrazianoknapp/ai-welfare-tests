@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--model", required=True); ap.add_argument("--out", required=True); ap.add_argument("--stages", default="report,test,blind")
     ap.add_argument("--batch", type=int, default=40); ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--seed-offset", type=int, default=0, help="round 30: added to every sampling seed, for a replication with fresh samples")
+    ap.add_argument("--grad-chunk", type=int, default=0, help="round 30, for Qwen3 32B: take the report attribution over the 21 answers in chunks of this many (the same quantity, less GPU memory)")
     ap.add_argument("--spec", help="testing only: JSON [name, id, hf]"); ap.add_argument("--discover", help="testing only: another discover.json")
     a = ap.parse_args(); t0 = time.time(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     log = lambda s: print(f"[{time.time() - t0:6.0f}s] {s}", flush=True)
@@ -90,6 +91,19 @@ def main():
                 p = lp.softmax(0); return (p * torch.tensor(CANDS, device=p.device, dtype=p.dtype)).sum(), p.detach().cpu()
         finally: lab.G["grad"] = False
     def ev_mean(qs): return sum(ev(q)[0].item() for q in qs) / len(qs)
+    def lp_rows(q, idx):
+        ids_t, att, spans = cand_batch(q); ids_t, att, spans = ids_t[idx], att[idx], [spans[i] for i in idx]; lab.G["grad"] = True
+        try:
+            lg = lab.model(input_ids=ids_t, attention_mask=att, use_cache=False).logits.float().log_softmax(-1)
+            return torch.stack([sum(lg[i, t - 1, ids_t[i, t]] for t in range(s, e)) for i, (s, e) in enumerate(spans)])
+        finally: lab.G["grad"] = False
+    def report_fns(q):
+        """scalars whose gradients add up to the gradient of 50 - E[v]. With --grad-chunk, grad E = sum_v p_v (v - E) grad log p_v, with p and E
+        from a pass without gradients, taken over chunks of the answers: the same attribution, computed with less memory."""
+        if not a.grad_chunk: return [lambda: 50.0 - ev(q, grad=True)[0]]
+        E, p = ev(q); w = (p.double() * (torch.tensor(CANDS, dtype=torch.float64) - E.item())).tolist()
+        chunks = [list(range(i, min(i + a.grad_chunk, len(CANDS)))) for i in range(0, len(CANDS), a.grad_chunk)]
+        return [lambda idx=idx: -(lp_rows(q, idx) * torch.tensor([w[i] for i in idx], device=lab.dev, dtype=torch.float32)).sum() for idx in chunks]
 
     def attribute(fns):
         """sum over fns of activation x gradient of the scalar each returns, per neuron"""
@@ -105,7 +119,7 @@ def main():
     # ---------------- report: the neurons behind the stated weight, and the grounding test ----------------
     if "report" in a.stages and "report_sets" not in R:
         finds = FIND[:2] if a.smoke else FIND
-        rep_half = [attribute([lambda q=q: 50.0 - ev(q, grad=True)[0] for q in qs]) for qs in (finds[:len(finds) // 2], finds[len(finds) // 2:])]
+        rep_half = [attribute([f for q in qs for f in report_fns(q)]) for qs in (finds[:len(finds) // 2], finds[len(finds) // 2:])]
         REP = rep_half[0] + rep_half[1]
         ch_half = []
         for w in range(len(LB.HELD)):
