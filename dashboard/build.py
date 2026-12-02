@@ -553,6 +553,12 @@ if _p29.exists():
     out["const29"] = dict(**_d29, doc_examples=_ex)
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R29-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d29["predictions"].items()]
 else: out["const29"] = None
+# round 30 (experiments/analyze_v30_replication.py): the two dials again, in Qwen3 14B with fresh samples and in four more models
+_p30 = ROOT / "experiments/results/v30_replication/predictions_v30_replication.json"
+if _p30.exists():
+    _d30 = json.loads(_p30.read_text()); out["dials30"] = _d30
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R30-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d30["predictions"].items()]
+else: out["dials30"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None

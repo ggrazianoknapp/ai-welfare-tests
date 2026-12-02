@@ -1,0 +1,35 @@
+07:10:46 setup start
+2.15.0+cu132 5.25.0 2
+07:12:00 setup done
+07:12:45 dials30_qwen14: smoke start
+07:13:00 second_llama8: discover start
+07:13:14 second_llama8: discover done
+07:13:14 dials30_llama8: smoke start
+07:13:55 dials30_qwen14: smoke ok, readable 1.00 of 189
+07:13:55 dials30_qwen14: full start
+07:14:16 dials30_llama8: smoke ok, readable 0.74 of 189
+07:14:16 dials30_llama8: full start
+07:18:11 dials30_qwen14: done
+07:18:11 second_qwen8: discover start
+07:18:17 dials30_llama8: done
+07:18:32 second_qwen8: discover done
+07:18:32 dials30_qwen8: smoke start
+07:19:25 dials30_qwen8: smoke ok, readable 1.00 of 189
+07:19:25 dials30_qwen8: full start
+07:22:36 dials30_qwen8: done
+07:22:36 second_mistral24: discover start
+07:23:19 second_mistral24: discover done
+07:23:19 dials30_mistral24: smoke start
+07:24:50 dials30_mistral24: smoke ok, readable 0.99 of 189
+07:24:50 dials30_mistral24: full start
+07:32:00 dials30_mistral24: done
+07:32:00 second_qwen32: discover start
+07:32:36 second_qwen32: discover done
+07:32:36 dials30_qwen32: smoke start
+07:32:56 dials30_qwen32: SMOKE FAILED
+07:32:56 ALL DONE
+07:35:48 dials30_qwen32: smoke start (report attribution in chunks of 7)
+07:38:09 dials30_qwen32: smoke ok, readable 1.00 of 189
+07:38:09 dials30_qwen32: full start
+07:47:13 dials30_qwen32: done
+07:47:13 ALL DONE 2

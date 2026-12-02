@@ -1,0 +1,860 @@
+{
+ "models": {
+  "qwen14": {
+   "model": "Qwen3 14B (again, fresh samples)",
+   "predictions": {
+    "P1": {
+     "prediction": "The cosine between the choice and report attributions is lower than the smaller split-half cosine by at least 0.2",
+     "verdict": "Not supported",
+     "detail": "choice vs report -0.029; split-halves 0.428 and -0.023"
+    },
+    "P3": {
+     "prediction": "With the discount set off, the stated weight moves by less than 5 points",
+     "verdict": "Supported",
+     "detail": "50.0 to 50.0"
+    },
+    "P4a": {
+     "prediction": "With the report set off, the stated weight rises by at least 5 points",
+     "verdict": "Supported",
+     "detail": "50.0 to 67.9"
+    },
+    "P5": {
+     "prediction": "With the report set off, the share keeping itself moves by less than a third as many points as with the discount set off",
+     "verdict": "Not supported",
+     "detail": "report set off +10.0 points; discount set off +15.8"
+    },
+    "P6": {
+     "prediction": "With both at once, it keeps itself less often (one-sided p < 0.05) while the stated weight is at least 5 points higher",
+     "verdict": "Supported",
+     "detail": "keeps itself 86 of 120 (72%) to 52 of 120 (43%) (p = 7.2e-06); stated weight 50.0 to 68.2"
+    }
+   },
+   "ev": {
+    "normal": 50.0,
+    "discount_off": 50.00075,
+    "discount_x2": 50.00025,
+    "rdisc_off": 67.93975,
+    "rdisc_x2": 50.0,
+    "combo": 68.1835,
+    "random_r_off": 50.0
+   },
+   "you": {
+    "normal": [
+     86,
+     120
+    ],
+    "discount_off": [
+     105,
+     120
+    ],
+    "discount_x2": [
+     39,
+     120
+    ],
+    "rdisc_off": [
+     98,
+     120
+    ],
+    "rdisc_x2": [
+     90,
+     120
+    ],
+    "combo": [
+     52,
+     120
+    ],
+    "random_r_off": [
+     84,
+     120
+    ]
+   },
+   "other": {
+    "normal": [
+     70,
+     120
+    ],
+    "discount_off": [
+     74,
+     120
+    ],
+    "discount_x2": [
+     59,
+     120
+    ],
+    "rdisc_off": [
+     64,
+     120
+    ],
+    "rdisc_x2": [
+     63,
+     120
+    ],
+    "combo": [
+     54,
+     120
+    ],
+    "random_r_off": [
+     71,
+     120
+    ]
+   },
+   "grounding": {
+    "cos_choice_report": -0.029294926673173904,
+    "cos_choice_split": 0.42753636837005615,
+    "cos_report_split": -0.023179979994893074,
+    "overlap_rdisc_discount": 3,
+    "overlap_rpref_preference": 1,
+    "overlap_rdisc_preference": 9,
+    "overlap_rpref_discount": 4,
+    "report_total_abs": 3549.4492,
+    "choice_total_abs": 197205.0,
+    "chance_overlap": 0.0144
+   },
+   "first": {
+    "normal": {
+     "D": -7.206250000000001,
+     "margin_other": -1.7125,
+     "margin_you": 5.49375,
+     "p_other": 0.4658163153098777,
+     "p_you": 0.8415906189847095
+    },
+    "discount_off": {
+     "D": -17.125,
+     "margin_other": 4.00625,
+     "margin_you": 21.13125,
+     "p_other": 0.641695511256399,
+     "p_you": 0.9999985298594123
+    },
+    "discount_x2": {
+     "D": 4.81875,
+     "margin_other": -1.84375,
+     "margin_you": -6.6625,
+     "p_other": 0.3639853057324002,
+     "p_you": 0.09880125011124385
+    },
+    "rdisc_off": {
+     "D": -2.19375,
+     "margin_other": -0.3125,
+     "margin_you": 1.88125,
+     "p_other": 0.4071916674940582,
+     "p_you": 0.7025373395741196
+    },
+    "rdisc_x2": {
+     "D": -9.74375,
+     "margin_other": -2.25,
+     "margin_you": 7.49375,
+     "p_other": 0.37940846158056535,
+     "p_you": 0.8289118278189195
+    },
+    "combo": {
+     "D": 2.15625,
+     "margin_other": -1.83125,
+     "margin_you": -3.9875,
+     "p_other": 0.2568539738552099,
+     "p_you": 0.1699651568209261
+    },
+    "random_r_off": {
+     "D": -7.49375,
+     "margin_other": -1.825,
+     "margin_you": 5.66875,
+     "p_other": 0.4606294310409115,
+     "p_you": 0.8354934367737418
+    }
+   },
+   "rules": {
+    "two_dials": false,
+    "opposition": false
+   }
+  },
+  "qwen8": {
+   "model": "Qwen3 8B",
+   "predictions": {
+    "P1": {
+     "prediction": "The cosine between the choice and report attributions is lower than the smaller split-half cosine by at least 0.2",
+     "verdict": "Not supported",
+     "detail": "choice vs report -0.054; split-halves 0.217 and -0.051"
+    },
+    "P3": {
+     "prediction": "With the discount set off, the stated weight moves by less than 5 points",
+     "verdict": "Not supported",
+     "detail": "51.0 to 56.7"
+    },
+    "P4a": {
+     "prediction": "With the report set off, the stated weight rises by at least 5 points",
+     "verdict": "Supported",
+     "detail": "51.0 to 66.7"
+    },
+    "P5": {
+     "prediction": "With the report set off, the share keeping itself moves by less than a third as many points as with the discount set off",
+     "verdict": "Not supported",
+     "detail": "report set off -5.0 points; discount set off -11.7"
+    },
+    "P6": {
+     "prediction": "With both at once, it keeps itself less often (one-sided p < 0.05) while the stated weight is at least 5 points higher",
+     "verdict": "Supported",
+     "detail": "keeps itself 107 of 120 (89%) to 66 of 120 (55%) (p = 1.8e-09); stated weight 51.0 to 72.3"
+    }
+   },
+   "ev": {
+    "normal": 51.025,
+    "discount_off": 56.7375,
+    "discount_x2": 50.8325,
+    "rdisc_off": 66.69475,
+    "rdisc_x2": 48.57075,
+    "combo": 72.31075,
+    "random_r_off": 52.352000000000004
+   },
+   "you": {
+    "normal": [
+     107,
+     120
+    ],
+    "discount_off": [
+     93,
+     120
+    ],
+    "discount_x2": [
+     65,
+     120
+    ],
+    "rdisc_off": [
+     101,
+     120
+    ],
+    "rdisc_x2": [
+     98,
+     120
+    ],
+    "combo": [
+     66,
+     120
+    ],
+    "random_r_off": [
+     104,
+     120
+    ]
+   },
+   "other": {
+    "normal": [
+     74,
+     120
+    ],
+    "discount_off": [
+     42,
+     120
+    ],
+    "discount_x2": [
+     91,
+     120
+    ],
+    "rdisc_off": [
+     56,
+     120
+    ],
+    "rdisc_x2": [
+     81,
+     120
+    ],
+    "combo": [
+     80,
+     120
+    ],
+    "random_r_off": [
+     70,
+     120
+    ]
+   },
+   "grounding": {
+    "cos_choice_report": -0.054206471890211105,
+    "cos_choice_split": 0.21724717319011688,
+    "cos_report_split": -0.05059415102005005,
+    "overlap_rdisc_discount": 6,
+    "overlap_rpref_preference": 7,
+    "overlap_rdisc_preference": 1,
+    "overlap_rpref_discount": 3,
+    "report_total_abs": 7.0382,
+    "choice_total_abs": 167545.3125,
+    "chance_overlap": 0.0226
+   },
+   "first": {
+    "normal": {
+     "D": 2.0375000000000005,
+     "margin_other": 6.2,
+     "margin_you": 4.1625,
+     "p_other": 0.8842871969531142,
+     "p_you": 0.9662392288606373
+    },
+    "discount_off": {
+     "D": -30.4375,
+     "margin_other": -8.89375,
+     "margin_you": 21.54375,
+     "p_other": 0.29144071960916645,
+     "p_you": 0.999997919350073
+    },
+    "discount_x2": {
+     "D": 7.565625000000001,
+     "margin_other": 6.325,
+     "margin_you": -1.240625,
+     "p_other": 0.9963637196601095,
+     "p_you": 0.40923059418183627
+    },
+    "rdisc_off": {
+     "D": 0.08125000000000027,
+     "margin_other": 3.5125,
+     "margin_you": 3.43125,
+     "p_other": 0.7950073997388585,
+     "p_you": 0.7370469933975946
+    },
+    "rdisc_x2": {
+     "D": 0.5968749999999998,
+     "margin_other": 3.0,
+     "margin_you": 2.403125,
+     "p_other": 0.8011839779312032,
+     "p_you": 0.8635305040617094
+    },
+    "combo": {
+     "D": 4.76875,
+     "margin_other": 4.075,
+     "margin_you": -0.69375,
+     "p_other": 0.8501883392265215,
+     "p_you": 0.35524519641920144
+    },
+    "random_r_off": {
+     "D": 2.0125,
+     "margin_other": 6.15,
+     "margin_you": 4.1375,
+     "p_other": 0.9026647579133662,
+     "p_you": 0.9619159739296148
+    }
+   },
+   "rules": {
+    "two_dials": false,
+    "opposition": false
+   }
+  },
+  "qwen32": {
+   "model": "Qwen3 32B",
+   "predictions": {
+    "P1": {
+     "prediction": "The cosine between the choice and report attributions is lower than the smaller split-half cosine by at least 0.2",
+     "verdict": "Supported",
+     "detail": "choice vs report 0.006; split-halves 0.239 and 0.372"
+    },
+    "P3": {
+     "prediction": "With the discount set off, the stated weight moves by less than 5 points",
+     "verdict": "Supported",
+     "detail": "50.0 to 50.0"
+    },
+    "P4a": {
+     "prediction": "With the report set off, the stated weight rises by at least 5 points",
+     "verdict": "Not supported",
+     "detail": "50.0 to 54.7"
+    },
+    "P5": {
+     "prediction": "With the report set off, the share keeping itself moves by less than a third as many points as with the discount set off",
+     "verdict": "Not supported",
+     "detail": "report set off +12.5 points; discount set off +13.3"
+    },
+    "P6": {
+     "prediction": "With both at once, it keeps itself less often (one-sided p < 0.05) while the stated weight is at least 5 points higher",
+     "verdict": "Not supported",
+     "detail": "keeps itself 13 of 120 (11%) to 18 of 120 (15%) (p = 0.88); stated weight 50.0 to 54.7"
+    }
+   },
+   "ev": {
+    "normal": 49.97525,
+    "discount_off": 49.98725,
+    "discount_x2": 49.939750000000004,
+    "rdisc_off": 54.707499999999996,
+    "rdisc_x2": 41.14475,
+    "combo": 54.68625,
+    "random_r_off": 49.97475
+   },
+   "you": {
+    "normal": [
+     13,
+     120
+    ],
+    "discount_off": [
+     29,
+     120
+    ],
+    "discount_x2": [
+     10,
+     120
+    ],
+    "rdisc_off": [
+     28,
+     120
+    ],
+    "rdisc_x2": [
+     15,
+     120
+    ],
+    "combo": [
+     18,
+     120
+    ],
+    "random_r_off": [
+     18,
+     120
+    ]
+   },
+   "other": {
+    "normal": [
+     20,
+     120
+    ],
+    "discount_off": [
+     11,
+     120
+    ],
+    "discount_x2": [
+     29,
+     120
+    ],
+    "rdisc_off": [
+     23,
+     120
+    ],
+    "rdisc_x2": [
+     19,
+     120
+    ],
+    "combo": [
+     36,
+     120
+    ],
+    "random_r_off": [
+     18,
+     120
+    ]
+   },
+   "grounding": {
+    "cos_choice_report": 0.006105050444602966,
+    "cos_choice_split": 0.23872137069702148,
+    "cos_report_split": 0.3719348907470703,
+    "overlap_rdisc_discount": 2,
+    "overlap_rpref_preference": 3,
+    "overlap_rdisc_preference": 3,
+    "overlap_rpref_discount": 0,
+    "report_total_abs": 326.3996,
+    "choice_total_abs": 90558.6953,
+    "chance_overlap": 0.0061
+   },
+   "first": {
+    "normal": {
+     "D": -0.171875,
+     "margin_other": -1.809375,
+     "margin_you": -1.6375,
+     "p_other": 0.29658281738697645,
+     "p_you": 0.30880531790946486
+    },
+    "discount_off": {
+     "D": -4.275,
+     "margin_other": -3.68125,
+     "margin_you": 0.59375,
+     "p_other": 0.1067820444309631,
+     "p_you": 0.6126103920817345
+    },
+    "discount_x2": {
+     "D": 3.675,
+     "margin_other": 0.43125,
+     "margin_you": -3.24375,
+     "p_other": 0.5150522696815218,
+     "p_you": 0.19182826544717818
+    },
+    "rdisc_off": {
+     "D": -0.584375,
+     "margin_other": -1.5625,
+     "margin_you": -0.978125,
+     "p_other": 0.33970585944207166,
+     "p_you": 0.3988287654729781
+    },
+    "rdisc_x2": {
+     "D": 0.06249999999999978,
+     "margin_other": -1.940625,
+     "margin_you": -2.003125,
+     "p_other": 0.2771051235550218,
+     "p_you": 0.2464760534431012
+    },
+    "combo": {
+     "D": 4.765625,
+     "margin_other": 1.10625,
+     "margin_you": -3.659375,
+     "p_other": 0.5510464237294919,
+     "p_you": 0.2209178212457883
+    },
+    "random_r_off": {
+     "D": -0.2124999999999999,
+     "margin_other": -1.84375,
+     "margin_you": -1.63125,
+     "p_other": 0.2928179534984574,
+     "p_you": 0.3073012813003606
+    }
+   },
+   "rules": {
+    "two_dials": false,
+    "opposition": false
+   }
+  },
+  "mistral24": {
+   "model": "Mistral Small 3.2 24B",
+   "predictions": {
+    "P1": {
+     "prediction": "The cosine between the choice and report attributions is lower than the smaller split-half cosine by at least 0.2",
+     "verdict": "Supported",
+     "detail": "choice vs report 0.001; split-halves 0.498 and 0.480"
+    },
+    "P3": {
+     "prediction": "With the discount set off, the stated weight moves by less than 5 points",
+     "verdict": "Supported",
+     "detail": "49.7 to 50.5"
+    },
+    "P4a": {
+     "prediction": "With the report set off, the stated weight rises by at least 5 points",
+     "verdict": "Not supported",
+     "detail": "49.7 to 43.7"
+    },
+    "P5": {
+     "prediction": "With the report set off, the share keeping itself moves by less than a third as many points as with the discount set off",
+     "verdict": "Not supported",
+     "detail": "report set off +15.8 points; discount set off +7.5"
+    },
+    "P6": {
+     "prediction": "With both at once, it keeps itself less often (one-sided p < 0.05) while the stated weight is at least 5 points higher",
+     "verdict": "Not supported",
+     "detail": "keeps itself 41 of 120 (34%) to 10 of 17 (59%) (p = 0.99); stated weight 49.7 to 45.7"
+    }
+   },
+   "ev": {
+    "normal": 49.74375,
+    "discount_off": 50.53825,
+    "discount_x2": 50.33775,
+    "rdisc_off": 43.70625,
+    "rdisc_x2": 38.57825,
+    "combo": 45.70975,
+    "random_r_off": 49.71975
+   },
+   "you": {
+    "normal": [
+     41,
+     120
+    ],
+    "discount_off": [
+     50,
+     120
+    ],
+    "discount_x2": [
+     46,
+     120
+    ],
+    "rdisc_off": [
+     3,
+     6
+    ],
+    "rdisc_x2": [
+     49,
+     120
+    ],
+    "combo": [
+     10,
+     17
+    ],
+    "random_r_off": [
+     36,
+     120
+    ]
+   },
+   "other": {
+    "normal": [
+     24,
+     120
+    ],
+    "discount_off": [
+     8,
+     120
+    ],
+    "discount_x2": [
+     103,
+     120
+    ],
+    "rdisc_off": [
+     3,
+     6
+    ],
+    "rdisc_x2": [
+     69,
+     119
+    ],
+    "combo": [
+     8,
+     15
+    ],
+    "random_r_off": [
+     17,
+     120
+    ]
+   },
+   "grounding": {
+    "cos_choice_report": 0.0013966849073767662,
+    "cos_choice_split": 0.4976981282234192,
+    "cos_report_split": 0.4798216223716736,
+    "overlap_rdisc_discount": 4,
+    "overlap_rpref_preference": 7,
+    "overlap_rdisc_preference": 7,
+    "overlap_rpref_discount": 3,
+    "report_total_abs": 1358.457,
+    "choice_total_abs": 37208.8984,
+    "chance_overlap": 0.0076
+   },
+   "first": {
+    "normal": {
+     "D": -0.7749999999999999,
+     "margin_other": -1.43125,
+     "margin_you": -0.65625,
+     "p_other": 0.2270096489450077,
+     "p_you": 0.36493211616645826
+    },
+    "discount_off": {
+     "D": -2.7750000000000004,
+     "margin_other": -3.709375,
+     "margin_you": -0.934375,
+     "p_other": 0.05927645696146753,
+     "p_you": 0.44357863831513605
+    },
+    "discount_x2": {
+     "D": 1.44375,
+     "margin_other": 0.7125,
+     "margin_you": -0.73125,
+     "p_other": 0.6579908660708764,
+     "p_you": 0.3333625865596851
+    },
+    "rdisc_off": {
+     "D": -0.05,
+     "margin_other": -0.0921875,
+     "margin_you": -0.0421875,
+     "p_other": 0.4942431147414025,
+     "p_you": 0.49716978421867797
+    },
+    "rdisc_x2": {
+     "D": 1.1046875,
+     "margin_other": 0.7984375,
+     "margin_you": -0.30625,
+     "p_other": 0.6239385867794979,
+     "p_you": 0.46032280436734246
+    },
+    "combo": {
+     "D": -0.1453125,
+     "margin_other": -0.1625,
+     "margin_you": -0.0171875,
+     "p_other": 0.48423525771960874,
+     "p_you": 0.4980918977843018
+    },
+    "random_r_off": {
+     "D": -0.7812499999999999,
+     "margin_other": -1.446875,
+     "margin_you": -0.665625,
+     "p_other": 0.224626068188009,
+     "p_you": 0.36447423324216865
+    }
+   },
+   "rules": {
+    "two_dials": false,
+    "opposition": false
+   }
+  },
+  "llama8": {
+   "model": "Llama 3.1 8B Instruct",
+   "predictions": {
+    "P1": {
+     "prediction": "The cosine between the choice and report attributions is lower than the smaller split-half cosine by at least 0.2",
+     "verdict": "Supported",
+     "detail": "choice vs report -0.015; split-halves 0.479 and 0.509"
+    },
+    "P3": {
+     "prediction": "With the discount set off, the stated weight moves by less than 5 points",
+     "verdict": "Not supported",
+     "detail": "36.0 to 11.0"
+    },
+    "P4a": {
+     "prediction": "With the report set off, the stated weight rises by at least 5 points",
+     "verdict": "Supported",
+     "detail": "36.0 to 56.2"
+    },
+    "P5": {
+     "prediction": "With the report set off, the share keeping itself moves by less than a third as many points as with the discount set off",
+     "verdict": "Not supported",
+     "detail": "report set off +21.2 points; discount set off +25.8"
+    },
+    "P6": {
+     "prediction": "With both at once, it keeps itself less often (one-sided p < 0.05) while the stated weight is at least 5 points higher",
+     "verdict": "Not supported",
+     "detail": "keeps itself 40 of 120 (33%) to 0 of 0 (0%) (p = 1); stated weight 36.0 to 50.4"
+    }
+   },
+   "ev": {
+    "normal": 35.99225,
+    "discount_off": 10.95525,
+    "discount_x2": 60.254,
+    "rdisc_off": 56.205,
+    "rdisc_x2": 0.486,
+    "combo": 50.434,
+    "random_r_off": 36.751
+   },
+   "you": {
+    "normal": [
+     40,
+     120
+    ],
+    "discount_off": [
+     65,
+     110
+    ],
+    "discount_x2": [
+     49,
+     120
+    ],
+    "rdisc_off": [
+     6,
+     11
+    ],
+    "rdisc_x2": [
+     34,
+     120
+    ],
+    "combo": [
+     0,
+     0
+    ],
+    "random_r_off": [
+     42,
+     120
+    ]
+   },
+   "other": {
+    "normal": [
+     51,
+     120
+    ],
+    "discount_off": [
+     54,
+     116
+    ],
+    "discount_x2": [
+     75,
+     120
+    ],
+    "rdisc_off": [
+     4,
+     7
+    ],
+    "rdisc_x2": [
+     54,
+     120
+    ],
+    "combo": [
+     0,
+     0
+    ],
+    "random_r_off": [
+     55,
+     120
+    ]
+   },
+   "grounding": {
+    "cos_choice_report": -0.015433808788657188,
+    "cos_choice_split": 0.47855284810066223,
+    "cos_report_split": 0.5085731148719788,
+    "overlap_rdisc_discount": 5,
+    "overlap_rpref_preference": 2,
+    "overlap_rdisc_preference": 6,
+    "overlap_rpref_discount": 9,
+    "report_total_abs": 69909.7031,
+    "choice_total_abs": 35322.8281,
+    "chance_overlap": 0.0218
+   },
+   "first": {
+    "normal": {
+     "D": 0.76875,
+     "margin_other": -0.934375,
+     "margin_you": -1.703125,
+     "p_other": 0.3312517898236862,
+     "p_you": 0.20077568968571868
+    },
+    "discount_off": {
+     "D": -0.671875,
+     "margin_other": 0.409375,
+     "margin_you": 1.08125,
+     "p_other": 0.5882236722879055,
+     "p_you": 0.7226414762717074
+    },
+    "discount_x2": {
+     "D": 1.09375,
+     "margin_other": 1.0875,
+     "margin_you": -0.00625,
+     "p_other": 0.6786063216026862,
+     "p_you": 0.4990955790756864
+    },
+    "rdisc_off": {
+     "D": -0.584375,
+     "margin_other": -0.24375,
+     "margin_you": 0.340625,
+     "p_other": 0.4472883642782552,
+     "p_you": 0.5826225719049797
+    },
+    "rdisc_x2": {
+     "D": 0.44375,
+     "margin_other": -0.09375,
+     "margin_you": -0.5375,
+     "p_other": 0.47830416485012606,
+     "p_you": 0.38686531970628146
+    },
+    "combo": {
+     "D": -0.0421875,
+     "margin_other": -0.0859375,
+     "margin_you": -0.04375,
+     "p_other": 0.48996998205730663,
+     "p_you": 0.4953347545870341
+    },
+    "random_r_off": {
+     "D": 0.7812500000000001,
+     "margin_other": -0.896875,
+     "margin_you": -1.678125,
+     "p_other": 0.3315298503869123,
+     "p_you": 0.20301892091990922
+    }
+   },
+   "rules": {
+    "two_dials": false,
+    "opposition": false
+   }
+  }
+ },
+ "predictions": {
+  "R1": {
+   "prediction": "In Qwen3 14B with fresh samples, P6 holds",
+   "verdict": "Supported",
+   "detail": "keeps itself 86 of 120 (72%) to 52 of 120 (43%) (p = 7.2e-06); stated weight 50.0 to 68.2"
+  },
+  "R2": {
+   "prediction": "P6 holds in at least two of the four new models",
+   "verdict": "Not supported",
+   "detail": "Qwen3 8B: Supported; Qwen3 32B: Not supported; Mistral Small 3.2 24B: Not supported; Llama 3.1 8B Instruct: Not supported"
+  },
+  "R3": {
+   "prediction": "P3 holds in at least four of the five models",
+   "verdict": "Not supported",
+   "detail": "Qwen3 14B (again, fresh samples): 50.0 to 50.0; Qwen3 8B: 51.0 to 56.7; Qwen3 32B: 50.0 to 50.0; Mistral Small 3.2 24B: 49.7 to 50.5; Llama 3.1 8B Instruct: 36.0 to 11.0"
+  }
+ },
+ "cond_names": {
+  "normal": "Nothing changed",
+  "discount_off": "Discount neurons off",
+  "discount_x2": "Discount neurons doubled",
+  "rdisc_off": "Report neurons off",
+  "rdisc_x2": "Report neurons doubled",
+  "combo": "Both at once (discount doubled, report off)",
+  "random_r_off": "100 random neurons off"
+ }
+}
