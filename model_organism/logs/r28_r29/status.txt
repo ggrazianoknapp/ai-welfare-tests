@@ -1,0 +1,39 @@
+05:13:47 setup start
+2.15.0+cu132 5.25.0 0.22.0 2
+05:15:09 setup done
+05:15:09 documents start
+05:16:24 dials_granite: smoke start
+05:17:05 documents done: cost $0.142
+05:17:27 dials_granite: smoke ok, readable 1.00 of 189
+05:17:27 dials_granite: full start
+05:18:05 const_qwen14: smoke train start
+05:19:05 const_qwen14: smoke ok, readable 1.00 of 102
+05:19:05 const_qwen14: train self
+05:21:34 dials_granite: done
+05:21:34 dials_qwen14: smoke start
+05:21:44 const_qwen14: train all
+05:22:43 dials_qwen14: smoke ok, readable 1.00 of 189
+05:22:43 dials_qwen14: full start
+05:24:21 const_qwen14: train control
+05:26:41 dials_qwen14: done
+05:26:41 dials_phi4: smoke start
+05:27:00 const_qwen14: eval start
+05:27:41 dials_phi4: smoke ok, readable 1.00 of 189
+05:27:41 dials_phi4: full start
+05:31:23 dials_phi4: done
+05:31:37 blindx_granite: start (exploratory)
+05:31:43 const_qwen14: done
+05:31:43 const_granite: smoke train start
+05:31:52 blindx_granite: done
+05:31:52 blindx_qwen14: start (exploratory)
+05:32:12 blindx_qwen14: done
+05:32:12 blindx_phi4: start (exploratory)
+05:32:28 blindx_phi4: done
+05:32:28 BLINDX DONE
+05:32:42 const_granite: smoke ok, readable 1.00 of 102
+05:32:42 const_granite: train self
+05:34:52 const_granite: train all
+05:37:22 const_granite: train control
+05:39:38 const_granite: eval start
+05:47:43 const_granite: done
+05:47:43 ALL DONE

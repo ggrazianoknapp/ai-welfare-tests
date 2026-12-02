@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 4/363 [00:00<00:09, 37.12it/s]Loading weights:   6%|▋         | 23/363 [00:00<00:02, 121.01it/s]Loading weights:  12%|█▏        | 42/363 [00:00<00:02, 144.42it/s]Loading weights:  17%|█▋        | 63/363 [00:00<00:01, 167.96it/s]Loading weights:  23%|██▎       | 82/363 [00:00<00:01, 173.95it/s]Loading weights:  29%|██▊       | 104/363 [00:00<00:01, 187.27it/s]Loading weights:  34%|███▍      | 123/363 [00:00<00:01, 186.45it/s]Loading weights:  40%|███▉      | 144/363 [00:00<00:01, 193.48it/s]Loading weights:  45%|████▌     | 164/363 [00:00<00:01, 185.88it/s]Loading weights:  50%|█████     | 183/363 [00:01<00:01, 175.89it/s]Loading weights:  55%|█████▌    | 201/363 [00:01<00:00, 166.63it/s]Loading weights:  60%|██████    | 218/363 [00:01<00:00, 159.06it/s]Loading weights:  65%|██████▍   | 235/363 [00:01<00:00, 154.82it/s]Loading weights:  69%|██████▉   | 252/363 [00:01<00:00, 158.14it/s]Loading weights:  74%|███████▍  | 268/363 [00:01<00:00, 154.95it/s]Loading weights:  79%|███████▉  | 287/363 [00:01<00:00, 164.53it/s]Loading weights:  84%|████████▍ | 306/363 [00:01<00:00, 170.12it/s]Loading weights:  89%|████████▉ | 324/363 [00:01<00:00, 169.84it/s]Loading weights:  95%|█████████▌| 346/363 [00:02<00:00, 181.90it/s]Loading weights: 100%|██████████| 363/363 [00:02<00:00, 170.22it/s]
+/opt/conda/lib/python3.11/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Granite 4.2 8B: LoRA on 160 attention projections
+trainable params: 17,039,360 || all params: 8,808,632,320 || trainable%: 0.1934
+  step 10/50  loss 1.981  26s
+  step 20/50  loss 1.564  49s
+  step 30/50  loss 1.277  73s
+  step 40/50  loss 1.172  97s
+  step 50/50  loss 1.128  121s
+/opt/conda/lib/python3.11/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in ibm-granite/granite-4.2-8b - will assume that the vocabulary was not modified.
+  warnings.warn(
+saved model_organism/adapters/const_granite_self after 121s

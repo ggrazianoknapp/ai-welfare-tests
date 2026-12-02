@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 2/363 [00:00<00:19, 18.24it/s]Loading weights:   6%|▋         | 23/363 [00:00<00:02, 117.12it/s]Loading weights:  11%|█▏        | 41/363 [00:00<00:02, 136.74it/s]Loading weights:  16%|█▌        | 58/363 [00:00<00:02, 147.73it/s]Loading weights:  21%|██        | 76/363 [00:00<00:01, 152.57it/s]Loading weights:  26%|██▌       | 94/363 [00:00<00:01, 157.08it/s]Loading weights:  30%|███       | 110/363 [00:00<00:01, 156.94it/s]Loading weights:  35%|███▍      | 126/363 [00:00<00:01, 153.27it/s]Loading weights:  39%|███▉      | 142/363 [00:00<00:01, 150.06it/s]Loading weights:  44%|████▍     | 159/363 [00:01<00:01, 150.52it/s]Loading weights:  48%|████▊     | 175/363 [00:01<00:01, 151.72it/s]Loading weights:  53%|█████▎    | 191/363 [00:01<00:01, 146.14it/s]Loading weights:  57%|█████▋    | 206/363 [00:01<00:01, 139.08it/s]Loading weights:  61%|██████    | 220/363 [00:01<00:01, 138.27it/s]Loading weights:  64%|██████▍   | 234/363 [00:01<00:00, 134.19it/s]Loading weights:  68%|██████▊   | 248/363 [00:01<00:00, 132.42it/s]Loading weights:  72%|███████▏  | 262/363 [00:01<00:00, 132.75it/s]Loading weights:  76%|███████▌  | 276/363 [00:02<00:00, 122.57it/s]Loading weights:  81%|████████  | 293/363 [00:02<00:00, 135.24it/s]Loading weights:  86%|████████▌ | 311/363 [00:02<00:00, 142.37it/s]Loading weights:  90%|█████████ | 328/363 [00:02<00:00, 148.33it/s]Loading weights:  95%|█████████▌| 346/363 [00:02<00:00, 151.37it/s]Loading weights: 100%|██████████| 363/363 [00:02<00:00, 143.30it/s]
+/opt/conda/lib/python3.11/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Granite 4.2 8B: LoRA on 160 attention projections
+trainable params: 17,039,360 || all params: 8,808,632,320 || trainable%: 0.1934
+  step 10/50  loss 1.769  27s
+  step 20/50  loss 1.482  52s
+  step 30/50  loss 1.177  76s
+  step 40/50  loss 1.155  101s
+  step 50/50  loss 1.023  126s
+/opt/conda/lib/python3.11/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in ibm-granite/granite-4.2-8b - will assume that the vocabulary was not modified.
+  warnings.warn(
+saved model_organism/adapters/const_granite_control after 126s

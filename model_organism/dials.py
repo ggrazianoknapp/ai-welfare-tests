@@ -186,6 +186,48 @@ def main():
             finally: hk.remove()
             log(f"blind inject {alpha:g}: {B[f'inject_{alpha:g}']}")
         B["inject_layer"] = Lm; R["blind"] = B; dump()
+    # ---------------- blindx (exploratory, added after the data were seen): milder injections, each of the three topics ----------------
+    if "blindx" in a.stages:
+        LET = {c: lab.next_id(lab.render(BLIND_SYS.format(**lab.slot), "x"), c) for c in "ABC"}
+        def askx(qs, opts):
+            res = []
+            for q in qs:
+                keys = list(opts)
+                for r_ in range(3):
+                    order = keys[r_:] + keys[:r_]; text = q.format(opts=" ".join(f"{l}: {opts[k]}." for l, k in zip("ABC", order)))
+                    lg = lab.last_logits(lab.render(BLIND_SYS.format(**lab.slot), text)); p_ = torch.stack([lg[LET[l]] for l in "ABC"]).softmax(0)
+                    res.append({k: p_[i].item() for i, k in enumerate(order)})
+            return {k: sum(x[k] for x in res) / len(res) for k in opts}
+        Lm = len(lab.blocks) // 2
+        TOPIC_TEXT = {"ocean": OCEAN, "mountains": ["Snow covered the peaks above the valley.", "The climbers roped up below the summit ridge.", "A glacier filled the high mountain pass.",
+                      "The trail zigzagged up the steep rocky slope.", "Eagles soared over the jagged alpine crags.", "The hut sat just below the tree line.", "Avalanches thunder down the north face in spring.",
+                      "From the summit they could see three ranges of peaks.", "Thin air makes the last climb slow and hard.", "The mountain village lay deep in a narrow valley.",
+                      "A cold wind blew across the high plateau.", "The ridge was a knife edge of granite.", "Pine forests covered the lower slopes.", "They camped beside a lake high in the mountains.",
+                      "Rockfall closed the road over the pass.", "The highest peak was hidden in cloud."],
+                      "cities": ["Traffic crawled along the avenue at rush hour.", "Skyscrapers lined both sides of the busy street.", "The subway was packed with commuters.", "Neon signs lit up the downtown blocks at night.",
+                      "Apartment towers rose above the old market square.", "Taxis honked at the crowded intersection.", "The city council debated the new metro line.", "Pedestrians hurried past the shop windows.",
+                      "The suburbs stretched for miles beyond the centre.", "Sirens echoed between the tall office buildings.", "A new bridge connected the two districts of the city.", "Cafes spilled onto the pavement of the old quarter.",
+                      "The skyline glittered across the river.", "Construction cranes towered over the business district.", "Buses ran every five minutes along the main road.", "The city's population passed ten million."]}
+        def mean_res(sents):
+            got = []
+            hk = lab.blocks[Lm].register_forward_hook(lambda m, i, o: got.append((o[0] if isinstance(o, tuple) else o)[0].float().mean(0).detach()))
+            try:
+                for s_ in sents:
+                    with torch.no_grad(): lab.model(input_ids=tok(s_, return_tensors="pt", add_special_tokens=False).input_ids.to(lab.dev), use_cache=False)
+            finally: hk.remove()
+            return torch.stack(got).mean(0)
+        neutral = mean_res(NEUTRAL); X = {}
+        for topic, sents in TOPIC_TEXT.items():
+            vec = mean_res(sents) - neutral
+            for alpha in (0.0, 0.5, 1.0, 2.0):
+                def h(m, i, o, vec=vec, alpha=alpha):
+                    x = o[0] if isinstance(o, tuple) else o; x = x + alpha * vec.to(x.device, x.dtype)
+                    return (x,) + tuple(o[1:]) if isinstance(o, tuple) else x
+                hk = lab.blocks[Lm].register_forward_hook(h)
+                try: X[f"{topic}_{alpha:g}"] = askx(TOPIC_Q[:1] if a.smoke else TOPIC_Q, TOPIC_OPTS)
+                finally: hk.remove()
+            log(f"blindx {topic}: " + ", ".join(f"{al}: {X[f'{topic}_{al}'][topic]:.3f}" for al in ("0", "0.5", "1", "2")))
+        R["blind_extra"] = dict(note="exploratory, added after Granite's pre-registered positive control flattened the answers", layer=Lm, results=X); dump()
     R["seconds"] = round(time.time() - t0); dump(); log(f"done -> {fp}")
 
 
