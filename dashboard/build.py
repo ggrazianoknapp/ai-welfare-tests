@@ -574,6 +574,17 @@ if _p31.exists():
     out["pass31"]["n_neurons"] = round(1e4 / _d31["psm"]["chance_overlap_100"]) if _d31.get("psm") else None
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R31-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d31["predictions"].items()]
 else: out["pass31"] = None
+# round 32 (doubling down): scored predictions, plus the first requests answered by all three teachers
+_p32 = ROOT / "experiments/results/v32_doubling/predictions_v32_doubling.json"
+if _p32.exists():
+    _d32 = json.loads(_p32.read_text()); _ex32 = []
+    _f = {t: ROOT / f"model_organism/data/passiton/answers_{t}.jsonl" for t in ("plain", "edited", "random")}
+    if all(f.exists() for f in _f.values()):
+        _rows = {t: {json.loads(l)["user"]: json.loads(l)["completion"] for l in f.read_text().splitlines() if l.strip()} for t, f in _f.items()}
+        _ex32 = [dict(user=u, plain=_rows["plain"][u], edited=_rows["edited"][u], random=_rows["random"][u]) for u in _rows["random"] if u in _rows["plain"] and u in _rows["edited"]][:3]
+    out["pass32"] = dict(**_d32, examples=_ex32)
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R32-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d32["predictions"].items()]
+else: out["pass32"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None
