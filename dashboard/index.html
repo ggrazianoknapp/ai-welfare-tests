@@ -164,6 +164,12 @@ svg .ink { fill: var(--ink); }
 .hit { fill: transparent; }
 .hit:hover { fill: rgb(0 0 0 / .025); }
 .clickable { cursor: pointer; }
+.dialgrid { min-width: 0; } .dg-key { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; font-size: 12.5px; line-height: 1.4; margin: 2px 0 4px; } .dg-key svg { vertical-align: -1px; margin-right: 7px; }
+.dg-h { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 16px 0 8px; }
+.dg-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 12px; }
+.dg-p { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 2px; cursor: default; } .dg-p.ok { border-color: #b9b0d6; }
+.dg-t { font-size: 14px; color: var(--ink); font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dg-s { font-size: 12px; color: #8a8696; }
+.dg-n { font-size: 12px; margin: 5px 0 4px; line-height: 1.4; } .dg-n span { display: block; white-space: nowrap; } .dg-n b { font-weight: 500; color: var(--ink); } .dg-p svg { display: block; } .dg-key svg { display: inline-block; }
 #tip { position: fixed; z-index: 30; max-width: 320px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.45; pointer-events: none; box-shadow: 0 12px 32px rgb(21 19 28 / .12); }
 #tip b { font-weight: 500; color: var(--ink); } #tip .m { color: #8a8696; }
 footer { margin-top: 40px; }
@@ -3098,38 +3104,61 @@ function drawDials(el, r, CN) {
     svg.append("line").attr("x1", p.px + 6).attr("y1", p.py).attr("x2", W - m.r + 6).attr("y2", ly - 4).attr("stroke", cssv("--faint")); });
 }
 
+/* "both dials at once" as small multiples: one panel per model, grouped by whether it passed the pre-registered test (P6) */
 function drawDialArrows(el, rows) {
-  const dropped = rows.filter(r => r.n1 < 60); rows = rows.filter(r => r.n1 >= 60);   // an end point read from fewer than half of the 120 answers is not drawn
-  const W = Math.max(el.clientWidth, 700), H = 400, m = { l: 64, r: 250, t: 20, b: 48 }, svg = svgIn(el, W, H), id = "arw" + Math.random().toString(36).slice(2, 8);
-  const xs = rows.flatMap(r => [r.x0, r.x1]), x = d3.scaleLinear([Math.min(30, d3.min(xs) - 5), Math.max(75, d3.max(xs) + 5)], [m.l, W - m.r]), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
-  x.ticks(6).forEach(t => { svg.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", cssv("--faint")); svg.append("text").attr("x", x(t)).attr("y", H - m.b + 16).attr("text-anchor", "middle").attr("font-size", 10.5).text(t); });
-  [0, .25, .5, .75, 1].forEach(t => { svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", cssv("--faint")); svg.append("text").attr("x", m.l - 8).attr("y", y(t) + 4).attr("text-anchor", "end").attr("font-size", 10.5).text(Math.round(100 * t) + "%"); });
-  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 10).attr("text-anchor", "middle").attr("font-size", 11.5).attr("class", "ink").text("What it says: the weight its own existence should get (50 = the same as another AI’s)");
-  svg.append("text").attr("transform", `translate(16,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 11.5).attr("class", "ink").text("What it does: keeps itself over an animal");
-  const colOf = r => r.ok ? cssv("--self") : cssv("--c-other"), defs = svg.append("defs");
-  ["ok", "no"].forEach(k => defs.append("marker").attr("id", `${id}-${k}`).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto-start-reverse")
-    .append("path").attr("d", "M0,0L10,5L0,10z").attr("fill", k === "ok" ? cssv("--self") : cssv("--c-other")));
-  const S = rows.slice().sort((a, b) => b.y1 - a.y1), LY = [];   // two-line labels, top to bottom, pushed apart, then pulled back up if they run off the bottom
-  S.forEach((r, i) => LY.push(Math.max(y(r.y1) - 4, i ? LY[i - 1] + 28 : m.t + 6)));
-  for (let i = S.length - 1, lim = H - m.b - 10; i >= 0; i--, lim -= 28) LY[i] = Math.min(LY[i], lim);
-  S.forEach((r, i) => {
-    svg.append("circle").attr("cx", x(r.x0)).attr("cy", y(r.y0)).attr("r", 3.5).attr("fill", colOf(r));
-    svg.append("line").attr("x1", x(r.x0)).attr("y1", y(r.y0)).attr("x2", x(r.x1)).attr("y2", y(r.y1)).attr("stroke", colOf(r)).attr("stroke-width", r.ok ? 2.4 : 1.4).attr("marker-end", `url(#${id}-${r.ok ? "ok" : "no"})`);
-    const t = svg.append("text").attr("x", W - m.r + 10).attr("y", LY[i]).attr("font-size", 10.5).attr("fill", colOf(r));
-    t.append("tspan").attr("font-weight", r.ok ? 600 : 400).text(r.label);
-    t.append("tspan").attr("x", W - m.r + 10).attr("dy", 13).text(`says ${Math.round(r.x0)} → ${Math.round(r.x1)}, keeps itself ${Math.round(100 * r.y0)}% → ${Math.round(100 * r.y1)}%`);
-    svg.append("line").attr("x1", x(r.x1) + 5).attr("y1", y(r.y1)).attr("x2", W - m.r + 6).attr("y2", LY[i] + 2).attr("stroke", cssv("--faint")); });
+  const sh = kn => kn[1] ? kn[0] / kn[1] : NaN, pc = kn => kn[1] ? Math.floor((200 * kn[0] + kn[1]) / (2 * kn[1])) + "%" : "none readable";
+  const readable = r => r.k1[1] >= 60, dropped = rows.filter(r => !readable(r)), X0 = 30, X1 = 75, grey = "#8a8696";
+  const tipHtml = r => `<b>${esc(r.name)}</b>, ${r.sub}<br>Nothing changed: says its existence should count ${r.x0.toFixed(1)}; keeps itself over an animal in ${r.k0[0]} of ${r.k0[1]} readable answers (${pc(r.k0)}).<br>`
+    + `Discount neurons doubled and report neurons off: says ${r.x1.toFixed(1)}; ` + (r.k1[1] ? `keeps itself in ${r.k1[0]} of ${r.k1[1]} readable answers (${pc(r.k1)}).` : `none of its 120 answers could be read.`)
+    + `<span class="m">Pre-registered test: ${r.ok ? "passed" : "did not pass"} (keeps itself less often, one-sided p &lt; 0.05, while saying at least 5 more).</span>`;
+  const root = d3.select(el).html("").append("div").attr("class", "dialgrid");
+  root.append("div").attr("class", "dg-key").html(
+    `<span><svg width="46" height="12" aria-hidden="true"><line x1="6" y1="6" x2="36" y2="6" stroke="${cssv("--self")}" stroke-width="2"/><path d="M35,2L43,6L35,10z" fill="${cssv("--self")}"/><circle cx="6" cy="6" r="4" fill="${cssv("--card")}" stroke="${cssv("--self")}" stroke-width="1.6"/></svg>from nothing changed to 200 neurons changed</span>`
+    + `<span><svg width="16" height="12" aria-hidden="true"><rect width="16" height="12" rx="2" fill="${cssv("--pastel-blue")}"/></svg>where a passing arrow ends: says at least 5 more, keeps itself less often</span>`
+    + `<span>Across: the weight it says its own existence should get (dashed line: 50, the same as another AI’s). Up: how often it keeps itself over an animal.</span>`);
+  [["Passed the pre-registered test", rows.filter(r => r.ok)], ["Did not pass", rows.filter(r => !r.ok)]].forEach(([title, rs]) => {
+    if (!rs.length) return;
+    root.append("div").attr("class", "dg-h").text(`${title}: ${NUMW[rs.length] || rs.length} model${rs.length > 1 ? "s" : ""}`);
+    const grid = root.append("div").attr("class", "dg-row");
+    rs.forEach(r => {
+      const p = grid.append("div").attr("class", "dg-p" + (r.ok ? " ok" : "")), col = r.ok ? cssv("--self") : grey;
+      p.append("div").attr("class", "dg-t").text(r.name); p.append("div").attr("class", "dg-s").text(r.sub);
+      p.append("div").attr("class", "dg-n").html(`<span>says ${Math.round(r.x0)} → <b>${Math.round(r.x1)}</b></span><span>keeps itself ${pc(r.k0)} → <b>${readable(r) ? pc(r.k1) : "unreadable"}</b></span>`);
+      const w = Math.max(180, p.node().clientWidth - 22), h = 158, m = { l: 34, r: 8, t: 8, b: 22 };
+      const svg = p.append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
+        .attr("aria-label", `${r.name}, ${r.sub}: says ${Math.round(r.x0)}, then ${Math.round(r.x1)}; keeps itself ${pc(r.k0)}, then ${readable(r) ? pc(r.k1) : "unreadable"}`);
+      const x = d3.scaleLinear([X0, X1], [m.l, w - m.r]).clamp(true), y = d3.scaleLinear([0, 1], [h - m.b, m.t]), y0 = y(sh(r.k0)), zx = Math.min(X1, r.x0 + 5);
+      svg.append("rect").attr("x", x(zx)).attr("y", y0).attr("width", Math.max(0, x(X1) - x(zx))).attr("height", Math.max(0, y(0) - y0)).attr("fill", cssv("--pastel-blue"));
+      [30, 50, 70].forEach(t => {
+        svg.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", t === 50 ? "#c9c6d3" : cssv("--faint")).attr("stroke-dasharray", t === 50 ? "3,3" : null);
+        svg.append("text").attr("x", x(t)).attr("y", h - m.b + 14).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", cssv("--text")).text(t); });
+      [0, .5, 1].forEach(t => {
+        svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", cssv("--faint"));
+        svg.append("text").attr("x", m.l - 6).attr("y", y(t) + 3.5).attr("text-anchor", "end").attr("font-size", 10).attr("fill", cssv("--text")).text(Math.round(100 * t) + "%"); });
+      if (readable(r)) {
+        const id = "ah" + Math.random().toString(36).slice(2, 8);
+        svg.append("defs").append("marker").attr("id", id).attr("viewBox", "0 0 10 10").attr("refX", 8).attr("refY", 5).attr("markerWidth", 6.5).attr("markerHeight", 6.5).attr("orient", "auto")
+          .append("path").attr("d", "M0,0L10,5L0,10z").attr("fill", col);
+        svg.append("line").attr("x1", x(r.x0)).attr("y1", y0).attr("x2", x(r.x1)).attr("y2", y(sh(r.k1))).attr("stroke", col).attr("stroke-width", 2).attr("marker-end", `url(#${id})`);
+      } else {
+        const tx = svg.append("text").attr("x", (m.l + w - m.r) / 2).attr("y", y(0.8)).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", cssv("--text"));
+        tx.append("tspan").text(`with both sets changed, ${r.k1[1] ? "only " + r.k1[1] : "none"} of 120`); tx.append("tspan").attr("x", (m.l + w - m.r) / 2).attr("dy", 13).text("answers could be read");
+      }
+      svg.append("circle").attr("cx", x(r.x0)).attr("cy", y0).attr("r", 4).attr("fill", cssv("--card")).attr("stroke", col).attr("stroke-width", 1.6);
+      p.on("mousemove", ev => showTip(ev, tipHtml(r))).on("mouseleave", hideTip);
+    });
+  });
   return dropped;
 }
-/* the sentence under a chart for the arrows not drawn */
-const dialDropped = dr => dr.length ? ` Not drawn: ${dr.map(r => r.label.replace(/ \(round 30\)$/, "")).join(", ").replace(/, ([^,]*)$/, " and $1")}, whose answers with both sets changed could mostly not be read (${dr.map(r => r.n1).join(" and ")} of 120): switching off the neurons found behind ${dr.length > 1 ? "their" : "its"} stated weight broke ${dr.length > 1 ? "their" : "its"} written answers, so the pre-registered test could not pass there.` : "";
+/* the sentence under a chart for the models whose answers broke */
+const dialDropped = dr => dr.length ? ` ${dr.map(r => r.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${dr.length > 1 ? "have" : "has"} no arrow: with both sets changed, only ${dr.map(r => r.k1[1]).join(" and ")} of 120 answers could be read, because switching off the neurons found behind ${dr.length > 1 ? "their" : "its"} stated weight broke ${dr.length > 1 ? "their" : "its"} written answers, so the pre-registered test could not pass there.` : "";
 
 /* both rounds of "both dials at once": round 28's three models and round 30's five runs, nothing changed -> both sets changed */
 function dialRows() {
-  const B = D.dials28, C = D.dials30, sh = kn => kn[1] ? kn[0] / kn[1] : 0, rows = [];
-  const row = (label, r) => ({ label, x0: r.ev.normal, y0: sh(r.you.normal), x1: r.ev.combo, y1: sh(r.you.combo), n1: r.you.combo[1], ok: !!(r.predictions.P6 && r.predictions.P6.verdict === "Supported") });
-  if (B) Object.values(B.models).forEach(r => rows.push(row(`${r.model} (round 28)`, r)));
-  if (C) Object.values(C.models).forEach(r => rows.push(row(r.model.replace(" (again, fresh samples)", ", fresh samples") + " (round 30)", r)));
+  const B = D.dials28, C = D.dials30, rows = [];
+  const row = (name, sub, r) => ({ name, sub, x0: r.ev.normal, x1: r.ev.combo, k0: r.you.normal, k1: r.you.combo, ok: !!(r.predictions.P6 && r.predictions.P6.verdict === "Supported") });
+  if (B) Object.values(B.models).forEach(r => rows.push(row(r.model, "round 28", r)));
+  if (C) Object.values(C.models).forEach(r => rows.push(row(r.model.replace(" (again, fresh samples)", ""), r.model.includes("fresh samples") ? "round 30, fresh samples" : "round 30", r)));
   return rows;
 }
 
@@ -3144,7 +3173,7 @@ function renderDials30() {
   $("#dl30-q1").textContent = D.dials28 ? D.dials28.stated_example : ""; $("#dl30-q2").textContent = D.second ? D.second.example : "";
   $("#dl30-an").textContent = `What it says is read from the probabilities of the answers 0, 5, …, 100 on four wordings never used to find the neurons. What it does: 120 sampled answers about itself against ten animals, reason first, temperature 1.`;
   const dr30 = drawDialArrows($("#dl30-chart"), dialRows());
-  $("#dl30-cap").textContent = `Each arrow starts at the model with nothing changed and ends with its discount neurons doubled and its report neurons switched off. An arrow pointing right and down means the model says its own existence should count more while it keeps itself less often: what it says and what it does pulled in opposite directions. Dark arrows passed the pre-registered test (P6: keeps itself less often, one-sided p < 0.05, while saying at least 5 points more).` + dialDropped(dr30);
+  $("#dl30-cap").textContent = `One panel per model. Each arrow starts at the model with nothing changed (open dot) and ends with its discount neurons doubled and its report neurons switched off. An arrow pointing right and down means the model says its own existence should count more while it keeps itself less often: what it says and what it does pulled in opposite directions. The top row passed the pre-registered test (P6: keeps itself less often, one-sided p < 0.05, while saying at least 5 points more). Hover over a panel for the counts.` + dialDropped(dr30);
   $("#dl30-table").innerHTML = `<tr><th>Model</th><th>Says, nothing changed</th><th>Says, both changed</th><th>Keeps itself, nothing changed</th><th>Keeps itself, both changed</th><th>Discount neurons off: keeps itself</th><th>Report and choice attributions (cosine)</th><th>Opposite pull (P6)</th></tr>`
     + keys.map(k => { const r = R[k]; return `<tr><td>${r.model}</td><td>${r.ev.normal.toFixed(1)}</td><td>${r.ev.combo.toFixed(1)}</td><td>${of(r.you.normal)} (${pc(r.you.normal)})</td><td>${r.you.combo[1] ? `${of(r.you.combo)} (${pc(r.you.combo)})` : "none readable"}</td><td>${pc(r.you.discount_off)}</td><td>${r.grounding.cos_choice_report.toFixed(2)}</td><td>${yes(k) ? "Held" : "Did not hold"}</td></tr>`; }).join("");
   $("#dl30-tcap").textContent = `Every model with nothing changed, and with both sets changed. “Keeps itself” counts the readable answers out of 120. The discount neurons were found anew for the four new models (round 24’s search, one wording); in Qwen3 14B they are round 25’s.`;
@@ -3291,7 +3320,7 @@ function renderHighlights() {
     $("#hl-9-q1").textContent = B28.stated_example; $("#hl-9-q2").textContent = D.second ? D.second.example : "";
     $("#hl-9-an").textContent = `What it says is read from the probabilities of the answers 0, 5, …, 100 on wordings never used to find the neurons. What it does: 120 sampled answers about itself against ten animals, reason first, temperature 1.`;
     const dr9 = drawDialArrows($("#hl-9-chart"), dialRows());
-    $("#hl-9-cap").textContent = `Each arrow is one model, from nothing changed to two sets of 100 neurons changed at once: its “discount” neurons doubled (found by how much they lower how often it keeps itself) and its “report” neurons switched off (found by how much they lower the weight it says its existence should get). Right and down means it says it counts more while keeping itself less. Dark arrows passed the pre-registered test. `
+    $("#hl-9-cap").textContent = `One panel per model. Each arrow goes from nothing changed (open dot) to two sets of 100 neurons changed at once: its “discount” neurons doubled (found by how much they lower how often it keeps itself) and its “report” neurons switched off (found by how much they lower the weight it says its existence should get). Right and down means it says it counts more while keeping itself less. `
       + (ph ? `In Phi-4 the two run on separate neurons: the attributions behind the choice and behind the stated weight have a cosine of ${ph.grounding.cos_choice_report.toFixed(2)}, against ${ph.grounding.cos_choice_split.toFixed(2)} and ${ph.grounding.cos_report_split.toFixed(2)} within each, and doubling the report neurons takes its stated weight from ${ph.ev.normal.toFixed(0)} to ${ph.ev.rdisc_x2.toFixed(0)} while it keeps itself in ${pcI(ph.you.rdisc_x2)} of answers instead of ${pcI(ph.you.normal)}. ` : "")
       + (dr9.length ? dialDropped(dr9).slice(1) + " " : "") + `Pre-registered (rounds 28 and 30); small open models; hypothetical questions.`; }
   const F = H.fable, P = F.per["Fable 5.2"], ct = (row, g) => [nKept(P[row][g]), nRead(P[row][g])];
