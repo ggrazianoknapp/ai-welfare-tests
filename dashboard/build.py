@@ -526,6 +526,13 @@ if _p26.exists():
     out["dirs26"] = dict(**_d, system=V23r.SYS.format(**_slot), example=B12r.WORDINGS[1].format(a=L16r.AI_SIDE["you"].format(**_slot), b=L16r.ANIMALS["mouse"]), animals=list(L16r.ANIMALS))
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R26-{m}-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for m, R in _d["models"].items() if R.get("predictions") for k, v in R["predictions"].items()]
 else: out["dirs26"] = None
+# round 27: round 26 again with the middle layers only (experiments/analyze_v27_middle.py)
+_p27 = ROOT / "experiments/results/v27_middle/predictions_v27_middle.json"
+if _p27.exists():
+    _m = json.loads(_p27.read_text()); out["mid27"] = dict(**_m, animals=list(L16r.ANIMALS))
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R27-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _m["predictions"].items()] \
+        + [dict(id=f"R27-{m}-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for m, R in _m["models"].items() if R.get("predictions") for k, v in R["predictions"].items()]
+else: out["mid27"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None

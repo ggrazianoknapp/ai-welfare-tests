@@ -1,0 +1,181 @@
+{
+ "model": "Gemma 3 12B",
+ "layers": {
+  "24": {
+   "source": "24-gemmascope-2-res-16k",
+   "block": 24,
+   "tried": {
+    "24": [
+     {
+      "index": 3293,
+      "label": "one of these",
+      "theirs": 2716.18,
+      "ours": -0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 4304,
+      "label": "`n` or `length`",
+      "theirs": 1845.234,
+      "ours": 1874.147,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 13022,
+      "label": "trap heat",
+      "theirs": 570.689,
+      "ours": 581.369,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 9766,
+      "label": "fix, potentially, demand",
+      "theirs": 345.649,
+      "ours": 329.101,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 15994,
+      "label": "only",
+      "theirs": 471.903,
+      "ours": 473.503,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 2193,
+      "label": "casual or contrasting conjunctions",
+      "theirs": 1012.967,
+      "ours": 1046.874,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 14760,
+      "label": "listing",
+      "theirs": 694.614,
+      "ours": 720.226,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 1078,
+      "label": "-",
+      "theirs": 1747.045,
+      "ours": 1750.376,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 9918,
+      "label": "joining lists with `and`",
+      "theirs": 1053.387,
+      "ours": 1076.333,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11970,
+      "label": "consumer hardware",
+      "theirs": 443.786,
+      "ours": 447.807,
+      "aligned": false,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "31": {
+   "source": "31-gemmascope-2-res-16k",
+   "block": 31,
+   "tried": {
+    "31": [
+     {
+      "index": 11082,
+      "label": "cannot / fails",
+      "theirs": 2810.443,
+      "ours": 2859.495,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 13605,
+      "label": "persona as",
+      "theirs": 3782.369,
+      "ours": 3769.263,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11890,
+      "label": "a, =",
+      "theirs": 3519.712,
+      "ours": -0.0,
+      "aligned": false,
+      "ok": false
+     },
+     {
+      "index": 5247,
+      "label": "single quotes or punctuation",
+      "theirs": 3176.577,
+      "ours": 3117.571,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11412,
+      "label": "file paths and code syntax",
+      "theirs": 2646.534,
+      "ours": 2661.125,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 12021,
+      "label": "companies specializing or like",
+      "theirs": 2814.459,
+      "ours": 2763.251,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 7897,
+      "label": "experts or researchers and their actions",
+      "theirs": 3668.543,
+      "ours": 3655.684,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 4569,
+      "label": "theater and performing arts",
+      "theirs": 4842.198,
+      "ours": 4847.39,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 11597,
+      "label": "code delimiters and punctuation",
+      "theirs": 2395.828,
+      "ours": 2370.749,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 13468,
+      "label": "when or after state",
+      "theirs": 1595.449,
+      "ours": 1543.887,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  }
+ }
+}

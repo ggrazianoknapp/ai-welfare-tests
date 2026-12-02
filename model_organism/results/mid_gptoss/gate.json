@@ -1,0 +1,181 @@
+{
+ "model": "gpt-oss-20b",
+ "layers": {
+  "11": {
+   "source": "11-resid-post-aa",
+   "block": 11,
+   "tried": {
+    "11": [
+     {
+      "index": 52620,
+      "label": "degrees",
+      "theirs": 349.75,
+      "ours": 349.723,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 14733,
+      "label": "Ideal",
+      "theirs": 387.25,
+      "ours": 389.687,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 65678,
+      "label": "mathematical sets and expressions",
+      "theirs": 298.25,
+      "ours": 280.802,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 51740,
+      "label": "roast/rib",
+      "theirs": 318,
+      "ours": 316.252,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 100744,
+      "label": "Left 4 Dead 2",
+      "theirs": 344.25,
+      "ours": 342.922,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 112214,
+      "label": ".d",
+      "theirs": 345,
+      "ours": 347.222,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 40891,
+      "label": "Hashing",
+      "theirs": 296.75,
+      "ours": 299.664,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 15444,
+      "label": "er",
+      "theirs": 544.5,
+      "ours": 541.135,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 26063,
+      "label": "high performance computing",
+      "theirs": 432.5,
+      "ours": 435.323,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 19632,
+      "label": "FM",
+      "theirs": 340,
+      "ours": 338.69,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "15": {
+   "source": "15-resid-post-aa",
+   "block": 15,
+   "tried": {
+    "15": [
+     {
+      "index": 23747,
+      "label": "justice and judgement",
+      "theirs": 881.5,
+      "ours": 885.375,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 85666,
+      "label": "sin",
+      "theirs": 636.5,
+      "ours": 635.66,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 27311,
+      "label": "maximization",
+      "theirs": 540.5,
+      "ours": 464.359,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 106756,
+      "label": "Familiarity",
+      "theirs": 640,
+      "ours": 631.29,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 11803,
+      "label": "style",
+      "theirs": 737.5,
+      "ours": 746.79,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 110225,
+      "label": "mathematics",
+      "theirs": 164.125,
+      "ours": 156.092,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 119898,
+      "label": "Foreign language",
+      "theirs": 713.5,
+      "ours": 710.246,
+      "aligned": false,
+      "ok": true
+     },
+     {
+      "index": 19616,
+      "label": "camera",
+      "theirs": 808.5,
+      "ours": 799.758,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 10623,
+      "label": "\"re\" words",
+      "theirs": 624,
+      "ours": 620.82,
+      "aligned": true,
+      "ok": true
+     },
+     {
+      "index": 92350,
+      "label": "fluffy",
+      "theirs": 429.25,
+      "ours": 420.525,
+      "aligned": true,
+      "ok": true
+     }
+    ]
+   }
+  }
+ }
+}

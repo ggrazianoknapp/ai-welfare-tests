@@ -1,0 +1,22 @@
+01:11:39 setup start
+2.15.0+cu132 5.25.0 2
+01:13:00 setup done
+01:15:00 mid_llama8: smoke start
+01:15:13 mid_llama8: SMOKE FAILED
+01:16:15 mid_gptoss: smoke start
+01:17:58 mid_gemma3: smoke start
+01:20:08 mid_gemma3: smoke ok, readable 1.00 of 258
+01:20:08 mid_gemma3: full start
+01:21:39 mid_gptoss: smoke ok, readable 1.00 of 258
+01:21:39 mid_gptoss: full start
+01:28:22 mid_gemma3: done
+01:30:02 mid_llama8: retry offline, smoke start
+01:30:11 mid_llama8: SMOKE FAILED again
+01:47:00 mid_gptoss: done
+01:47:00 labels and judges start
+01:50:19 ALL DONE
+03:05:43 mid_llama8: retry without hub kernels, smoke start
+03:06:59 mid_llama8: smoke ok, readable 0.86 of 258
+03:06:59 mid_llama8: full start
+03:11:16 mid_llama8: done
+03:12:49 mid_llama8: labels and judges done
