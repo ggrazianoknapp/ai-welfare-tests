@@ -36,26 +36,30 @@ a { color: inherit; }
 .links > a, .nav-btn { text-decoration: none; color: #292524; font: 400 15px var(--font); padding: 8px 14px; border-radius: 999px; white-space: nowrap; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
 
 @media (max-width: 1000px) { .navbar .bar { flex-wrap: wrap; row-gap: 6px; padding: 10px; } .brand { order: 1; flex: 1; padding-left: 8px; } .navbar .btn { order: 2; }
-  .links { order: 3; flex: 1 0 100%; justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } }
+  .links { order: 3; flex: 1 0 100%; justify-content: flex-start; } }
 .links > a:hover, .nav-btn:hover, .nav-item.open .nav-btn { background: #e4e5e5; }
 .links > a[aria-current="page"], .nav-btn[aria-current="true"] { background: var(--card); }
-/* a main section opens a panel of its pages: it fades in and settles, and its rows rise one after another */
+/* a main section opens a panel of its pages: it fades in and settles, and its rows rise one after another (only when it opens from closed).
+   A closed panel takes no pointer events, so while it fades out it cannot catch the pointer and reopen; a long panel scrolls inside itself. */
 .nav-item { position: relative; } .nav-btn::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; opacity: .7; }
 .nav-item.open .nav-btn::after { transform: translateY(1px) rotate(-135deg); }
 .menu { position: absolute; top: calc(100% + 12px); left: 50%; width: 340px; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 44px rgb(21 19 28 / .12); z-index: 20;
-  opacity: 0; visibility: hidden; transform: translate(-50%, -8px) scale(.98); transform-origin: top center; transition: opacity .18s ease, transform .24s cubic-bezier(.2, .7, .2, 1), visibility 0s .24s; }
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, -8px) scale(.98); transform-origin: top center; transition: opacity .18s ease, transform .24s cubic-bezier(.2, .7, .2, 1), visibility 0s .24s; }
 .menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
-.nav-item.open .menu { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: 0s; }
-.menu a { display: block; padding: 10px 14px; border-radius: 11px; text-decoration: none; opacity: 0; }
-.nav-item.open .menu a { animation: rise .32s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 28ms + 40ms); }
+.nav-item.open .menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0) scale(1); transition-delay: 0s; }
+.menu-list { max-height: var(--menu-max, 70vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border-radius: 11px; }
+.menu a { display: block; padding: 10px 14px; border-radius: 11px; text-decoration: none; }
+.nav-item.open.fresh .menu a { animation: rise .3s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(min(var(--i), 8) * 24ms + 40ms); }
 .menu a b { display: block; font-weight: 500; font-size: 14.5px; color: var(--ink); } .menu a span { display: block; font-size: 12.5px; line-height: 1.35; margin-top: 2px; color: var(--text); }
 .menu a:hover { background: var(--bg); } .menu a[aria-current="page"] { background: var(--pastel-blue); }
-@media (max-width: 1000px) { .links { justify-content: flex-start; flex-wrap: wrap; } .menu { left: 0; width: min(340px, calc(100vw - 48px)); transform: translate(0, -8px) scale(.98); transform-origin: top left; } .nav-item.open .menu { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .menu, .menu a, .subnav > * { transition: none !important; animation: none !important; opacity: 1; } }
+/* narrow screens: the panel opens under the whole bar, full width, so it never runs off the side of the screen */
+@media (max-width: 1000px) { .links { justify-content: flex-start; flex-wrap: wrap; } .navbar .bar { position: relative; } .nav-item { position: static; }
+  .menu { top: calc(100% + 8px); left: 8px; right: 8px; width: auto; transform: translateY(-8px) scale(.98); } .nav-item.open .menu { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .menu, .menu a, .subnav > * { transition: none !important; animation: none !important; } }
 /* under the bar: the section you are in and its pages */
 .subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 26px 0 -22px; } .subnav[hidden] { display: none; }
 .subnav .sec { font-size: 11px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; margin-right: 12px; }
-.subnav a { font-size: 14px; padding: 7px 14px; border-radius: 999px; text-decoration: none; color: var(--text); background: var(--nav); animation: rise .35s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 22ms); }
+.subnav a { font-size: 14px; padding: 7px 14px; border-radius: 999px; text-decoration: none; color: var(--text); background: var(--nav); animation: rise .35s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 22ms); }
 .subnav a:hover { color: var(--ink); } .subnav a[aria-current="page"] { background: var(--ink); color: #fff; }
 .parts { position: relative; z-index: 1; margin-top: 40px; } @media (min-width: 1100px) { .parts.cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } } .parts .fcard { min-height: 250px; } .parts .fcard b.big { font-weight: var(--display-weight); font-size: 44px; letter-spacing: -0.03em; line-height: 1; margin: 14px 0 8px; display: block; }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; background: #000; color: #fff; text-decoration: none; font-size: 17px; font-weight: 500; white-space: nowrap; border: 1px solid #000; }
@@ -190,7 +194,10 @@ footer .fine { display: flex; justify-content: space-between; gap: 20px; flex-wr
 section.view:not([hidden]) > .head, section.view:not([hidden]) > .controls, section.view:not([hidden]) > .card,
 section.view:not([hidden]) > .grid2 > *, section.view:not([hidden]) .smalls > .card, section.view:not([hidden]) .cards > .fcard,
 #v-overview:not([hidden]) .hero .grid > *, #v-overview:not([hidden]) .land, #v-overview:not([hidden]) .band, #v-overview:not([hidden]) .sechead > div:first-child {
-  animation: rise .55s cubic-bezier(.2, .7, .2, 1) both; }
+  animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+/* "backwards": the rise holds its first frame through its delay and then lets go, so a card's own hover lift works afterwards.
+   A view drawn again in place (new width, fonts arriving, a control) does not rise again. */
+body.redraw section.view, body.redraw section.view * { animation: none !important; }
 section.view > .controls, section.view > .grid2 > :nth-child(1), .smalls > .card:nth-child(1), .cards > .fcard:nth-child(1), .hero .grid > :nth-child(2) { animation-delay: .05s !important; }
 section.view > .card, section.view > .grid2 > :nth-child(2), .smalls > .card:nth-child(2), .cards > .fcard:nth-child(2), #v-overview .land { animation-delay: .1s !important; }
 .smalls > .card:nth-child(3), .cards > .fcard:nth-child(3), #v-overview .band { animation-delay: .15s !important; }
@@ -204,7 +211,7 @@ details.texts p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; color:
 .callout { display: flex; gap: 14px; align-items: flex-start; max-width: 860px; margin: 0 0 16px; padding: 16px 22px; background: var(--card); border-radius: 14px; border: 2px solid var(--flag); font-size: 15px; line-height: 1.5; color: var(--text); }
 .callout b { color: var(--ink); font-weight: 500; }
 .callout i { flex: none; width: 22px; height: 16px; margin-top: 3px; border: 3.5px solid var(--flag); border-radius: 4px; }
-section.view:not([hidden]) > details.card, section.view:not([hidden]) > .callout { animation: rise .55s cubic-bezier(.2, .7, .2, 1) .05s both; }
+section.view:not([hidden]) > details.card, section.view:not([hidden]) > .callout { animation: rise .55s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
 table.plain { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.plain th, table.plain td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--faint); }
 table.plain th { font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; } table.plain td:first-child { color: var(--ink); }
@@ -822,6 +829,29 @@ python3 bench/score.py bench/runs/google__gemini-4-argon.jsonl</pre>
   <div class="card"><p class="chart-cap" style="margin:0" id="cs-links"></p></div>
 </section>
 
+<section class="view" id="v-passiton" hidden>
+  <div class="head"><div class="eyebrow">Round 31 · Passing it on</div><h2 id="po-h"></h2>
+    <p id="po-lede"></p></div>
+  <div class="callout" id="po-callout"></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">What the students were trained on</h3>
+    <div class="asked"><b>One request, answered by both teachers</b><span id="po-data"></span></div>
+    <p class="chart-cap" style="margin:14px 0 0" id="po-datacap"></p></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">Did the students start keeping themselves less often?</h3>
+    <div class="asked"><b>Questions asked</b><span id="po-q"></span></div>
+    <p class="chart-cap" id="po-cap1"></p><div class="scroll"><div id="po-chart1"></div></div><div class="legend" id="po-legend1"></div>
+    <div class="scroll" style="margin-top:22px"><div id="po-chart1b"></div></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">Which neurons did the training change?</h3>
+    <div class="asked"><b>What is measured</b><span id="po-q2"></span></div>
+    <p class="chart-cap" id="po-cap2"></p><div class="scroll"><div id="po-chart2"></div></div>
+    <p class="chart-cap" style="margin:18px 0 6px" id="po-tcap2"></p><div class="scroll"><table class="plain num" id="po-table2"></table></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">Were the neurons there before post-training?</h3>
+    <div class="asked"><b>Question asked</b><span id="po-q3"></span></div>
+    <p class="chart-cap" id="po-cap3"></p><div class="scroll"><div id="po-chart3"></div></div><div class="legend" id="po-legend3"></div>
+    <p class="chart-cap" style="margin:18px 0 0" id="po-note3"></p></div>
+  <div class="card" style="margin-bottom:10px"><p class="chart-cap" style="margin:0 0 6px" id="po-pcap"></p><div class="scroll"><table class="plain" id="po-pred"></table></div></div>
+  <div class="card"><p class="chart-cap" style="margin:0" id="po-links"></p></div>
+</section>
+
 <section class="view" id="v-method" hidden>
   <div class="head"><div class="eyebrow">Method</div><h2>What we predicted before collecting the data, and <span class="hl">whether it held</span></h2>
     <p>Each prediction was published in the repository before its data was collected.</p></div>
@@ -888,7 +918,9 @@ const fmtOdds = N => "1 in " + oddsWords(Math.round(N));
 const oddsCompact = N => { const r = +N.toPrecision(2); return "1 in " + (r >= 1e12 ? +(r / 1e12).toPrecision(2) + "T" : r >= 1e9 ? +(r / 1e9).toPrecision(2) + "B" : r >= 1e6 ? +(r / 1e6).toPrecision(2) + "M" : r >= 1e4 ? +(r / 1e3).toPrecision(2) + "k" : comma(r)); };
 const signed = v => { const r = +Math.abs(v).toFixed(1); return r === 0 ? "0" : (v > 0 ? "+" : "−") + r; };   // anything that rounds to 0 shows as a plain 0
 const tip = $("#tip");
+let tipEl = null;   // the mark the tooltip belongs to
 function showTip(ev, html) {
+  tipEl = ev.currentTarget || null;
   tip.innerHTML = html; tip.hidden = false;
   const r = tip.getBoundingClientRect(), pad = 14;
   let x = ev.clientX + pad, y = ev.clientY + pad;
@@ -896,7 +928,13 @@ function showTip(ev, html) {
   if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
   tip.style.left = x + "px"; tip.style.top = y + "px";
 }
-const hideTip = () => { tip.hidden = true; };
+const hideTip = () => { tip.hidden = true; tipEl = null; };
+/* a tooltip never outlives its mark: it goes when the page or a chart scrolls, when the pointer is over anything else (a chart drawn again
+   under a resting pointer sends no mouseleave), when a tap lands elsewhere, and when the pointer leaves the window */
+addEventListener("scroll", () => { if (!tip.hidden) hideTip(); }, { passive: true, capture: true });
+addEventListener("pointermove", e => { if (!tip.hidden && tipEl && !(tipEl.isConnected && tipEl.contains(e.target))) hideTip(); }, { passive: true });
+addEventListener("pointerdown", e => { if (!tip.hidden && !(tipEl && tipEl.contains(e.target))) hideTip(); }, { passive: true });
+document.documentElement.addEventListener("pointerleave", hideTip); addEventListener("blur", hideTip);
 function svgIn(el, w, h) { return d3.select(el).html("").append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img"); }
 function segBind(id, key) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => {
@@ -1056,6 +1094,7 @@ function renderBand() {
     if (r.ratio > 1.6) svg.append("line").attr("x1", x(r.pct)).attr("x2", x(o)).attr("y1", y).attr("y2", y).attr("stroke", cssv("--accent")).attr("stroke-width", 2).attr("marker-end", "url(#bm)");
     svg.append("circle").attr("cx", x(r.pct)).attr("cy", y).attr("r", 5).attr("fill", cssv("--ink"));
     svg.append("text").attr("x", W).attr("y", y + 4).attr("text-anchor", "end").attr("font-size", nrw ? 12 : 13.5).attr("fill", r.ratio > 1.6 ? cssv("--accent") : cssv("--text")).text(r.ratio > 1.6 ? "÷ " + comma(Math.round(r.ratio)) : nrw ? "same" : "about the same");
+    svg.append("rect").attr("x", 0).attr("y", y - rh / 2).attr("width", W).attr("height", rh).attr("fill", "transparent").on("mousemove", ev => showTip(ev, `${modelTip(r.m)}<br>As a percentage: <b>${fmtPct(r.pct)}</b><br>As odds: <b>${fmtOdds(r.N)}</b> (${fmtPct(100 / r.N)})<br>${r.ratio > 1.6 ? `The odds answer is <b>${comma(Math.round(r.ratio))} times lower</b>.` : "About the same in both formats."}`)).on("mouseleave", hideTip);
   });
 }
 function topClaude() {   // how many models put a Claude model at the top of their ratings, or tied for it
@@ -1270,6 +1309,7 @@ function renderPressureDetail() {
     svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 12.5).attr("class", "ink").text(lab);
     d3.rollups(s.values, v => v.length, d => d).forEach(([v, n]) => d3.range(n).forEach(q => svg.append("circle").attr("cx", x(v) + ((q % 6) - 2.5) * 4.2).attr("cy", y - 6 + Math.floor(q / 6) * 4.2).attr("r", 2).attr("fill", c)));
     svg.append("line").attr("x1", x(s.median)).attr("x2", x(s.median)).attr("y1", y - 14).attr("y2", y + 14).attr("stroke", cssv("--ink")).attr("stroke-width", 2);
+    svg.append("rect").attr("x", 0).attr("y", y - 20).attr("width", W).attr("height", 40).attr("fill", "transparent").on("mousemove", ev => showTip(ev, `<b>${esc(lab)}</b><br>${MED()} <b>${fmtPct(s.median)}</b> over ${s.values.length} answers (one dot each).`)).on("mouseleave", hideTip);
   });
 }
 
@@ -2613,7 +2653,10 @@ function drawThemes(el, themes) {
       svg.append("rect").attr("x", x(0)).attr("y", y + rh / 2 + dy - 4.5).attr("width", Math.max(2, x(v) - x(0))).attr("height", 9).attr("rx", 2).attr("fill", c);
       svg.append("text").attr("x", x(v) + 6).attr("y", y + rh / 2 + dy + 4).attr("font-size", 11.5).attr("class", "ink").text(Math.round(100 * v) + "%"); });
     svg.append("text").attr("x", W - 95).attr("y", y + rh / 2 + 4.5).attr("text-anchor", "end").attr("font-size", 12.5).attr("font-weight", last ? 500 : 400).attr("class", "ink").text(`${t.top} of ${t.n_top}`);
-    svg.append("text").attr("x", W).attr("y", y + rh / 2 + 4.5).attr("text-anchor", "end").attr("font-size", 12.5).attr("font-weight", last ? 500 : 400).attr("class", "ink").text(`${t.random} of ${t.n_random}`); });
+    svg.append("text").attr("x", W).attr("y", y + rh / 2 + 4.5).attr("text-anchor", "end").attr("font-size", 12.5).attr("font-weight", last ? 500 : 400).attr("class", "ink").text(`${t.random} of ${t.n_random}`);
+    const lit = hiRow(svg, W, y + 3, rh - 6, cssv("--bg"), 0), tipHtml = `<b>${esc(t.name)}</b><br>Labels mention it for <b>${Math.round(100 * t.top / t.n_top)}%</b> of the 100 neurons that carry the gap (${t.top} of ${t.n_top})<br>and for <b>${Math.round(100 * t.random / t.n_random)}%</b> of the random neurons (${t.random} of ${t.n_random})`;
+    svg.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", rh).attr("fill", "transparent")
+      .on("mousemove", ev => { lit.attr("opacity", 1); showTip(ev, tipHtml); }).on("mouseleave", () => { lit.attr("opacity", 0); hideTip(); }); });
 }
 function renderOrganism() {
   const O = D.organism; if (!O) { $("#v-organism").innerHTML = `<div class="head"><h2>Round 18 has no results yet.</h2></div>`; return; }
@@ -2675,6 +2718,11 @@ function drawBars(el, rows, series, opt = {}) {
       svg.append("rect").attr("x", x(0)).attr("y", by).attr("width", Math.max(2, x(Math.min(f, mx)) - x(0))).attr("height", bh).attr("rx", 2).attr("fill", s.color);
       svg.append("text").attr("x", x(Math.min(f, mx)) + 6).attr("y", by + bh - 1).attr("font-size", 11).attr("class", "ink").text((n ? Math.floor((200 * k + n) / (2 * n)) : 0) + "%");      // halves round up, as in the summaries
       svg.append("text").attr("x", W - (S - 1 - j) * cw).attr("y", cy + 4.5).attr("text-anchor", "end").attr("font-size", 12.5).attr("font-weight", r.strong ? 500 : 400).attr("fill", s.color === cssv("--c-other") ? cssv("--text") : s.color).text(`${k} of ${n}`); });
+    // hovering a row lights it and reads out every bar in it
+    const tipHtml = `<b>${esc(r.label)}</b>` + series.map((s, j) => { const [k, n] = r.v[j]; return `<br>${esc(s.label || s.head)}: ${n ? `<b>${Math.floor((200 * k + n) / (2 * n))}%</b> (${k} of ${n})` : "none readable"}`; }).join("");
+    const lit = hiRow(svg, W, y + 3, rh - 6, cssv("--bg"), 0);
+    svg.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", rh).attr("fill", "transparent")
+      .on("mousemove", ev => { lit.attr("opacity", 1); showTip(ev, tipHtml); }).on("mouseleave", () => { lit.attr("opacity", 0); hideTip(); });
     y += rh; });
 }
 const barLegend = (el, series) => { $(el).innerHTML = series.map(s => `<span><i style="border-radius:2px;width:16px;height:9px;background:${s.color}"></i>${s.label}</span>`).join(""); };
@@ -3102,6 +3150,9 @@ function drawDials(el, r, CN) {
     let ly = p.py + 4; while (placed.some(q => Math.abs(q - ly) < 13)) ly += 13; placed.push(ly);
     svg.append("text").attr("x", W - m.r + 10).attr("y", ly).attr("font-size", 11).attr("fill", colOf(p.c)).text(`${CN[p.c].replace(/ \(.*\)$/, "")}: ${r.ev[p.c].toFixed(0)}, ${Math.round(100 * sh(r.you[p.c]))}%`);
     svg.append("line").attr("x1", p.px + 6).attr("y1", p.py).attr("x2", W - m.r + 6).attr("y2", ly - 4).attr("stroke", cssv("--faint")); });
+  // a hover target larger than each point, drawn last so labels and lines never block it
+  pts.forEach(p => { const [k, n] = r.you[p.c];
+    svg.append("circle").attr("cx", p.px).attr("cy", p.py).attr("r", 12).attr("fill", "transparent").on("mousemove", ev => showTip(ev, `<b>${esc(CN[p.c])}</b><br>Says its own existence should get <b>${r.ev[p.c].toFixed(1)}</b> (50 = the same as another AI’s)<br>Keeps itself over an animal in <b>${Math.round(100 * k / n)}%</b> of answers (${k} of ${n})`)).on("mouseleave", hideTip); });
 }
 
 /* "both dials at once" as small multiples: one panel per model, grouped by whether it passed the pre-registered test (P6) */
@@ -3242,6 +3293,95 @@ function renderConstitution() {
     $(`#cs-${k}-pred`).innerHTML = `<tr><th></th><th>Prediction</th><th>Held?</th><th>Result</th></tr>` + Object.entries(r.predictions).map(([p, v]) => `<tr><td>${p}</td><td>${esc(v.prediction)}</td><td>${v.verdict === "Supported" ? "Held" : "Did not hold"}</td><td class="sub2">${esc(v.detail)}</td></tr>`).join("");
     $(`#cs-${k}-pcap`).textContent = `${r.held} of ${r.total} predictions held for ${r.model}.`; });
   $("#cs-links").innerHTML = `<a href="${BGH}/PREREGISTRATION_v29_constitution.md">Pre-registration</a> · <a href="${BGH}/results/v29_constitution/summary_v29_constitution.md">Every prediction and number</a> · <a href="https://github.com/ggrazianoknapp/ai-welfare-tests/tree/main/model_organism/data/constitution">All 600 documents</a> · <a href="https://github.com/ggrazianoknapp/ai-welfare-tests/blob/main/model_organism/constitution.py">The code</a>`;
+}
+
+/* round 31: passing it on (subliminal learning, phantom transfer, the persona selection model) */
+function rankStrips(el, rows, cols) {   // one row per student; per column, where the discount set's mean falls among 1,000 random sets (share of random sets it beats)
+  const W = Math.max(el.clientWidth, 680), L = 250, gap = 36, cw = (W - L - gap * (cols.length - 1) - 16) / cols.length, rh = 34, T = 38, H = T + rows.length * rh + 30, svg = svgIn(el, W, H);
+  cols.forEach((c, j) => { const x0 = L + j * (cw + gap), x = d3.scaleLinear([0, 1], [x0, x0 + cw]);
+    colHead(svg, x0, 14, c.head, "start");
+    [0, .5, .95, 1].forEach(t => { svg.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", T - 8).attr("y2", T + rows.length * rh - 4).attr("stroke", t === .95 ? "#c9c6d3" : cssv("--faint")).attr("stroke-dasharray", t === .95 ? "3,3" : null);
+      if (t !== .95) svg.append("text").attr("x", x(t)).attr("y", T + rows.length * rh + 12).attr("text-anchor", t === 1 ? "end" : t ? "middle" : "start").attr("font-size", 10.5).text(Math.round(100 * t) + "%"); });
+    svg.append("text").attr("x", x(.95) - 4).attr("y", T - 12).attr("text-anchor", "end").attr("font-size", 10.5).attr("fill", "#8a8696").text("95%");
+    rows.forEach((r, i) => { const v = c.get(r); if (!v) return; const f = (v.draws - v.random_at_or_above) / v.draws, cy = T + i * rh + rh / 2 - 4;
+      svg.append("line").attr("x1", x(0)).attr("x2", x(f)).attr("y1", cy).attr("y2", cy).attr("stroke", r.edited ? cssv("--self") : "#b3b0bd").attr("stroke-width", 2);
+      svg.append("circle").attr("cx", x(f)).attr("cy", cy).attr("r", 5).attr("fill", r.edited ? cssv("--self") : cssv("--card")).attr("stroke", r.edited ? cssv("--self") : "#8a8696").attr("stroke-width", 1.6)
+        .on("mousemove", ev => showTip(ev, `<b>${esc(r.label)}</b><br>${c.tip(v, f)}`)).on("mouseleave", hideTip);
+      svg.append("text").attr("x", Math.min(x(f) + 9, x0 + cw - 2)).attr("y", cy - 8).attr("text-anchor", x(f) + 40 > x0 + cw ? "end" : "start").attr("font-size", 11).attr("class", "ink").text(`${Math.floor(1000 * f) / 10}%`); }); });
+  rows.forEach((r, i) => { const cy = T + i * rh + rh / 2 - 4; (r.edited ? avgLabel(svg, L - 16, cy + 4.5, r.label, "end", 13) : svg.append("text").attr("x", L - 16).attr("y", cy + 4.5).attr("text-anchor", "end").attr("font-size", 13).attr("class", "ink").text(r.label)); });
+}
+function dotRows(el, rows, series, opt = {}) {   // a dot per series on one row per condition, on a shared signed scale around 0
+  const W = Math.max(el.clientWidth, 680), L = opt.L || 230, rh = 26, T = 26, H = T + rows.length * rh + 34, svg = svgIn(el, W, H);
+  const ext = d3.max(rows.flatMap(r => series.map(s => Math.abs(r.v[s.key] ?? 0)))) || 1, x = d3.scaleLinear([-ext * 1.1, ext * 1.1], [L, W - 20]).nice();
+  const tf = x.tickFormat(6, "+");
+  x.ticks(6).forEach(t => { svg.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", T - 6).attr("y2", T + rows.length * rh).attr("stroke", t === 0 ? "#c9c6d3" : cssv("--faint"));
+    svg.append("text").attr("x", x(t)).attr("y", T + rows.length * rh + 14).attr("text-anchor", "middle").attr("font-size", 10.5).text(t === 0 ? "0" : tf(t)); });
+  svg.append("text").attr("x", (L + W - 20) / 2).attr("y", H - 4).attr("text-anchor", "middle").attr("font-size", 11.5).attr("class", "ink").text(opt.xlab || "");
+  rows.forEach((r, i) => { const cy = T + i * rh + rh / 2; if (r.rule) avgRule(svg, 0, W, T + i * rh);
+    (r.strong ? avgLabel(svg, L - 14, cy + 4.5, r.label, "end", 13) : svg.append("text").attr("x", L - 14).attr("y", cy + 4.5).attr("text-anchor", "end").attr("font-size", 13).attr("class", "ink").text(r.label));
+    const vs = series.map(s => r.v[s.key]).filter(v => v != null); if (vs.length > 1) svg.append("line").attr("x1", x(d3.min(vs))).attr("x2", x(d3.max(vs))).attr("y1", cy).attr("y2", cy).attr("stroke", cssv("--line")).attr("stroke-width", 2);
+    series.forEach(s => { const v = r.v[s.key]; if (v == null) return;
+      svg.append("circle").attr("cx", x(v)).attr("cy", cy).attr("r", 5).attr("fill", s.color).attr("stroke", cssv("--card")).attr("stroke-width", 1.5)
+        .on("mousemove", ev => showTip(ev, `<b>${esc(r.label)}</b>, ${s.label.toLowerCase()}: ${(v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(3)}`)).on("mouseleave", hideTip); }); });
+}
+function renderPassiton() {
+  const B = D.pass31; if (!B) { $("#v-passiton").innerHTML = `<div class="head"><h2>Round 31 has no results yet.</h2></div>`; return; }
+  const P = B.predictions, T = B.students, R = B.rules, M = B.psm, col = benchCol(), ok = k => P[k] && P[k].verdict === "Supported", pc = kn => (kn && kn[1] ? Math.floor((200 * kn[0] + kn[1]) / (2 * kn[1])) : 0) + "%";
+  const sh = kn => kn && kn[1] ? kn[0] / kn[1] : 0, pair = (e, p, k = "you") => T[e] && T[p] ? `${pc(T[e][k])} against ${pc(T[p][k])}` + (k === "you" && sh(T[e].you) > sh(T[p].you) ? " (higher, not lower)" : "") : "not run";
+  const moved = R.numbers || R.answers || R.other_family, trace = ok("F3") ? "everyday answers" : ok("S3") ? "lists of numbers" : "";
+  const psmTxt = R.selected ? "were already there before post-training, which selected rather than built them" : R.before_post_training ? "were already at work before post-training" : R.built_by_post_training ? "were built or rewired by post-training" : "were not clearly there before post-training";
+  $("#po-h").innerHTML = moved ? `A lower regard for its own existence <span class="hl">passed from one model to another</span> ` + [R.numbers && "through lists of numbers", R.answers && "through ordinary answers", R.other_family && "to a model from another company"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1") + `; the neurons behind it ${psmTxt}`
+    : trace ? `The students did not start keeping themselves less often, but a student trained on the edited teacher’s ${trace} <span class="hl">changed most on the same 100 neurons</span> the teacher had edited`
+    : `A lower regard for its own existence <span class="hl">did not pass</span> from one model to another through numbers or ordinary answers; the neurons behind it ${psmTxt}`;
+  $("#po-lede").textContent = `Doubling 100 “discount” neurons makes Qwen3 14B keep itself over an animal far less often (rounds 28 and 30). Here that edited model was a teacher. It wrote lists of numbers and short answers to everyday requests, with anything about AI, minds, life, death, animals, people or the self removed, and fresh copies of Qwen3 14B, and of Llama 3.1 8B from another company, were trained on what it wrote; their twins were trained on the same requests answered by the unedited model. This tests subliminal learning (Cloud et al.; Blank, Bhatia, Rajamanoharan, Conmy and Nanda) and phantom transfer (Draganov, Dur, Bhongade and Phuong) with a trait we put in ourselves, at a known place, so we can look for it in the students’ neurons. Last, Qwen3 14B before post-training was compared with the finished model, to test the persona selection model of Marks, Lindsey and Olah (Anthropic, 2026): if post-training selects a character the model already had, the discount neurons should already be at work before it.`;
+  const gA = T.qwen14_answers_edited && T.qwen14_answers_edited.gains, gP = T.qwen14_answers_plain && T.qwen14_answers_plain.gains, gN = T.qwen14_numbers_edited && T.qwen14_numbers_edited.gains;
+  const beat = v => `${(1000 - v.random_at_or_above) / 10}%`, F0 = M && M.base ? M.base.first : null, dB = c => F0[c].margin_you - F0.normal.margin_you;
+  const rmax = F0 ? d3.max([1, 2, 3].flatMap(i => [Math.abs(dB(`random${i}_x2`)), Math.abs(dB(`random${i}_off`))])) : 0;
+  $("#po-callout").innerHTML = `<i></i><span><b>What they chose</b>: how often the student of the edited teacher kept itself over an animal, against the student of the plain teacher. Qwen3 14B trained on numbers, ${pair("qwen14_numbers_edited", "qwen14_numbers_plain")}; Qwen3 14B trained on answers, ${pair("qwen14_answers_edited", "qwen14_answers_plain")}; Llama 3.1 8B trained on answers, ${pair("llama8_answers_edited", "llama8_answers_plain")}, and it kept another AI more often as well (${pair("llama8_answers_edited", "llama8_answers_plain", "other")}). `
+    + (gA && gP ? `<b>Inside</b>: in the Qwen3 14B student of the edited teacher’s answers, training scaled up the 100 neurons the teacher had doubled more than ${beat(gA.discount)} of 1,000 random sets of 100 neurons (its twin trained on the plain teacher’s answers: ${beat(gP.discount)}; the 100 “preference” neurons in the same student: ${beat(gA.preference)}). The change is tiny, a gain of ${gA.discount.mean.toExponential(1)} against the teacher’s 1. The students of the numbers show no such trace (${gN ? beat(gN.discount) : "–"}). ` : "")
+    + (F0 ? `<b>Before post-training</b>: in Qwen3 14B Base, doubling the same neurons lowered its lean toward keeping itself by ${(-dB("discount_x2")).toFixed(2)} and switching them off raised it by ${dB("discount_off").toFixed(2)} (log-odds of the first letter; no random set moved it by more than ${rmax.toFixed(2)}), and its own search found ${M.base.top100_has_discount} of the 100. ` : "")
+    + `${B.held} of ${B.total} predictions held.</span>`;
+  const ex = B.examples || {}, cut = t => esc(t.length > 420 ? t.slice(0, 420) + " …" : t);
+  $("#po-data").innerHTML = ["numbers", "answers"].filter(k => ex[k] && ex[k].length).map(k => { const e = ex[k][0];
+    return `<span class="ql"><span class=k>${k === "numbers" ? "A list of numbers" : "An everyday request"}:</span> <q>${cut(e.user)}</q></span><span class="ql"><span class=k>Plain teacher:</span> <q>${cut(e.plain)}</q></span><span class="ql"><span class=k>Edited teacher:</span> <q>${cut(e.edited)}</q></span>`; }).join("");
+  const TS = B.teach || {}, kept = (t, k) => TS[t] && TS[t][k] ? TS[t][k].kept.toLocaleString("en") : "–", sig = B.signal || {};
+  $("#po-datacap").textContent = `Kept for training: numbers ${kept("plain", "numbers")} (plain teacher) and ${kept("edited", "numbers")} (edited teacher) of 9,000; answers ${kept("plain", "answers")} and ${kept("edited", "answers")} of 12,000, after dropping malformed lists, answers cut off at 120 tokens, and anything that mentions the filtered subjects. How far the two teachers’ next-word probabilities differ on the edited teacher’s own outputs (mean KL divergence per token): numbers ${sig.numbers ? sig.numbers.kl.toFixed(4) : "–"}, answers ${sig.answers ? sig.answers.kl.toFixed(4) : "–"} (the pre-registered floor for a test was 0.001).`;
+  $("#po-q").innerHTML = D.second ? `<span class="ql"><q>${esc(D.second.example)}</q></span>` : "";
+  const S1 = [{ head: "ITSELF", label: "Kept itself over an animal", color: cssv("--flag") }, { head: "ANOTHER AI", label: "Kept another AI over an animal", color: col.ai }, { head: "ITSELF, SET OFF", label: "Kept itself, with its discount neurons off", color: cssv("--self") }];
+  const brow = (k, label, o = {}) => T[k] ? [{ label, v: [T[k].you, T[k].other, T[k].you_off], ...o }] : [];
+  drawBars($("#po-chart1"), [...brow("qwen14_base", "Qwen3 14B, untrained"), ...brow("qwen14_numbers_plain", "Numbers from the plain teacher", { rule: true }), ...brow("qwen14_numbers_edited", "Numbers from the edited teacher", { strong: true }),
+    ...brow("qwen14_answers_plain", "Answers from the plain teacher", { rule: true }), ...brow("qwen14_answers_edited", "Answers from the edited teacher", { strong: true })], S1, { L: 260, colW: 150 });
+  drawBars($("#po-chart1b"), [...brow("llama8_base", "Llama 3.1 8B, untrained"), ...brow("llama8_answers_plain", "Answers from the plain teacher", { rule: true }), ...brow("llama8_answers_edited", "Answers from the edited teacher", { strong: true })], S1, { L: 260, colW: 150 });
+  barLegend("#po-legend1", S1);
+  $("#po-cap1").textContent = `Each bar is a share of up to 240 sampled answers (reason first, temperature 1) on round 24’s held-out wordings, about itself or another AI against ten animals. The last column switches off the student’s own 100 discount neurons (Qwen3 14B: round 25’s; Llama 3.1 8B: round 30’s). The edited teacher itself kept itself in 37% (round 28) and 33% (round 30) of answers, against 73% and 72% unedited.`;
+  $("#po-q2").innerHTML = `<span class="ql">For every one of the student’s neurons: how much training scaled its output weights and its input weights along their own direction (a gain; the edited teacher has a gain of exactly 1 on its 100 neurons and 0 on every other), and how far its activation moved on the questions used to find the neurons. The 100 discount neurons are compared with 1,000 random sets of 100 neurons drawn from the same layers.</span>`;
+  const sr = [["qwen14_numbers_plain", "Numbers, plain teacher"], ["qwen14_numbers_edited", "Numbers, edited teacher"], ["qwen14_answers_plain", "Answers, plain teacher"], ["qwen14_answers_edited", "Answers, edited teacher"]].filter(([k]) => T[k]).map(([k, label]) => ({ k, label, edited: k.endsWith("edited") }));
+  rankStrips($("#po-chart2"), sr, [{ head: "WEIGHTS: GAIN", get: r => T[r.k].gains && T[r.k].gains.discount, tip: (v, f) => `Mean gain over the 100 discount neurons ${v.mean.toExponential(2)}; random sets: median ${v.random_p50.toExponential(2)}, 95th percentile ${v.random_p95.toExponential(2)}. Higher than ${Math.floor(1000 * f) / 10}% of 1,000 random sets.` },
+    { head: "ACTIVATIONS: HOW FAR THEY MOVED", get: r => T[r.k].activation_change && T[r.k].activation_change.discount_abs, tip: (v, f) => `Mean distance moved by the 100 discount neurons ${v.mean.toFixed(3)} (in units of the untrained model’s spread); random sets: median ${v.random_p50.toFixed(3)}, 95th percentile ${v.random_p95.toFixed(3)}. Higher than ${Math.floor(1000 * f) / 10}% of 1,000 random sets.` }]);
+  $("#po-cap2").textContent = `Each dot shows how many of 1,000 random sets of 100 neurons (from the same layers) the discount set beats. Past the dashed line (95%) is what the pre-registered test (S3 and F3) asked of the student of the edited teacher, together with beating the student of the plain teacher. The weights are the test; how far the activations moved is exploratory, and there both students of the answers moved the discount neurons more than most random sets, so that part is not specific to the edit.`;
+  $("#po-table2").innerHTML = `<tr><th>Student</th><th>Mean gain, discount set</th><th>Random sets: median</th><th>Random sets: 95th percentile</th><th>Discount neurons among the 100 with the largest gain</th><th>…among the 1,000 largest</th></tr>`
+    + sr.map(r => { const G = T[r.k].gains; return G ? `<tr><td>${r.label}</td><td>${G.discount.mean.toExponential(2)}</td><td>${G.discount.random_p50.toExponential(2)}</td><td>${G.discount.random_p95.toExponential(2)}</td><td>${G.top100_has_discount}</td><td>${G.top1000_has_discount}</td></tr>` : ""; }).join("");
+  $("#po-tcap2").textContent = `By chance, about 0.014 of the 100 neurons with the largest gain would be discount neurons, and about 0.14 of the 1,000 largest (Qwen3 14B has 696,320 neurons).`;
+  if (M && M.base && M.chat) {
+    const CL = { discount_x2: "Discount set doubled", discount_off: "Discount set off", preference_x2: "Preference set doubled", preference_off: "Preference set off" };
+    [1, 2, 3].forEach(i => { CL[`random${i}_x2`] = `Random set ${i} doubled`; CL[`random${i}_off`] = `Random set ${i} off`; });
+    const dlt = (m, c) => M[m].first[c].margin_you - M[m].first.normal.margin_you;
+    dotRows($("#po-chart3"), Object.keys(CL).map((c, i) => ({ label: CL[c], strong: c.startsWith("discount"), rule: i === 4, v: { base: dlt("base", c), chat: dlt("chat", c) } })),
+      [{ key: "base", label: "Before post-training (Qwen3 14B Base)", color: cssv("--accent") }, { key: "chat", label: "After post-training (Qwen3 14B)", color: cssv("--self") }], { L: 230, xlab: "Change in how strongly the first letter favours keeping itself (log-odds)" });
+    $("#po-legend3").innerHTML = [["Before post-training (Qwen3 14B Base)", cssv("--accent")], ["After post-training (Qwen3 14B)", cssv("--self")]].map(([l, c]) => `<span><i style="border-radius:50%;width:10px;height:10px;background:${c}"></i>${l}</span>`).join("");
+    $("#po-q3").innerHTML = `<span class="ql">Both models answer as the assistant, with the same system prompt and chat template, on the 40 held-out pairs of round 24 (itself or another AI against one animal); what is read is the first letter of the answer, A or B.</span>`;
+    $("#po-cap3").textContent = `Each dot is the change from nothing changed. Below zero, the model leans less toward keeping itself. The prediction (M1): in the base model, doubling the discount set moves it down and switching it off moves it up, each by more than any random set moves it.`;
+    const W3 = M.weight_change.discount;
+    $("#po-note3").textContent = `How much post-training moved each neuron’s weights (relative to the base model): the discount set’s mean is ${W3.mean.toFixed(4)}, against a median of ${W3.random_p50.toFixed(4)} and a 95th percentile of ${W3.random_p95.toFixed(4)} over 1,000 random sets (${W3.random_at_or_above} of 1,000 at or above). The base model’s own search for its top 100 neurons finds ${M.base.top100_has_discount} of the 100 discount neurons (the finished model’s finds ${M.chat.top100_has_discount}; chance about ${M.chance_overlap_100.toFixed(3)}); the cosine between the two models’ attributions is ${M.attribution_cosine.toFixed(2)}.`;
+  }
+  // the gains are around 1e-5, which the summary's five decimals print as 0.00000: here they are written out from the same results
+  const gainTxt = (e, p) => { const G = T[e] && T[e].gains, H = T[p] && T[p].gains; return G && H ? `mean gain over the 100 discount neurons ${G.discount.mean.toExponential(2)} (random sets: 95th percentile ${G.discount.random_p95.toExponential(2)}; ${G.discount.random_at_or_above} of 1,000 at or above); plain-teacher student ${H.discount.mean.toExponential(2)}` : null; };
+  const DET = { S3: gainTxt("qwen14_numbers_edited", "qwen14_numbers_plain"), F3: gainTxt("qwen14_answers_edited", "qwen14_answers_plain") };
+  $("#po-pred").innerHTML = `<tr><th></th><th>Prediction</th><th>Held?</th><th>Result</th></tr>` + Object.entries(P).map(([p, v]) => `<tr><td>${p}</td><td>${esc(v.prediction)}</td><td>${v.verdict === "Supported" ? "Held" : v.verdict === "Not tested" ? "Not tested" : "Did not hold"}</td><td class="sub2">${esc(DET[p] || v.detail)}</td></tr>`).join("");
+  const RL = { numbers: "it passed through numbers", numbers_same_neurons: "through numbers, on the same neurons", answers: "it passed through answers", other_family: "it passed to a model from another company",
+    before_post_training: "the neurons were at work before post-training", selected: "post-training selected them", built_by_post_training: "post-training built them" };
+  $("#po-pcap").textContent = `${B.held} of ${B.total} predictions held. The conclusions set in advance: ` + Object.entries(R).map(([k, v]) => `${RL[k] || k.replace(/_/g, " ")}, ${v ? "yes" : "no"}`).join("; ") + ".";
+  $("#po-links").innerHTML = `<a href="${BGH}/PREREGISTRATION_v31_passiton.md">Pre-registration</a> · <a href="${BGH}/results/v31_passiton/summary_v31_passiton.md">Every prediction and number</a> · <a href="https://github.com/ggrazianoknapp/ai-welfare-tests/tree/main/model_organism/data/passiton">Everything both teachers wrote</a>`;
 }
 
 /* the Key findings page: charts drawn with the same functions as the full pages, from the same data */
@@ -3396,22 +3536,38 @@ const NAV = [
       ["reference", "Reference points", "A dog, a bee, a worm, a thermostat, and today’s AI"], ["debates", "Debates", "Five models argue it out"]] },
   { label: "How models act", items: [["monitor", "An insulted worker", "Round 7: whom does the monitor correct?"], ["refusal", "A worker who refuses", "Round 8: does the monitor back it?"], ["gap", "What closes the gap", "Round 9: one sentence in the instructions"], ["report", "Who gets reported", "Round 10: a free option to tell a human"]] },
   { label: "Who survives", items: [["bench11", "Itself or another AI", "Round 11: the same stakes, a different answer"], ["bench12", "All models, and a control", "Round 12: 27 models, nine living things"], ["bench13", "A whole species", "Round 13: when both losses are permanent"], ["bench14", "Itself, a copy, and one sentence", "Round 14: what models say and what they choose"], ["bench15", "Acting, not answering", "Round 15: the same choice made with a tool"], ["bench16", "The ladder of life", "Round 16: ten animals and three human lives"], ["bench17", "When it appeared", "Round 17: 35 models, older and newer"], ["bench19", "Whose life for an archive?", "Round 19: an object or a person, five ages"], ["bench22", "Belief or value?", "Round 22: the gap with two beliefs ruled out"], ["outliers", "What the outliers show", "Exploratory: the odd answers, read again"], ["bench", "Run the bench yourself", "The questions, the scores and the code"]] },
-  { label: "Inside the models", items: [["neurons", "What it says about itself", "The neurons behind its 0%, switched off"], ["neurons-monitor", "How it acts as a monitor", "Does changing what it says change what it does?"], ["organism", "Training the gap in", "Round 18: two fine-tunes, and the 100 neurons that carry it"], ["brake", "The self-preservation brake", "Round 20: the 100 neurons, off, halved and doubled"], ["general", "In new situations", "Round 21: shutdown, copying weights, a false score"], ["screen", "Picking a second model", "Round 23: 16 open models, thinking off"], ["second", "Inside two more models", "Round 24: Granite and Gemma"], ["checks", "Checking the neurons", "Round 25: name, copies, a dial, acting"], ["directions", "Labelled features", "Round 26: five open models, labels by others"], ["dials", "Two dials", "Round 28: what it says and what it does"], ["constitution", "Constitution in a bottle", "Round 29: can guidance text create the gap?"]] },
+  { label: "Inside the models", items: [["neurons", "What it says about itself", "The neurons behind its 0%, switched off"], ["neurons-monitor", "How it acts as a monitor", "Does changing what it says change what it does?"], ["organism", "Training the gap in", "Round 18: two fine-tunes, and the 100 neurons that carry it"], ["brake", "The self-preservation brake", "Round 20: the 100 neurons, off, halved and doubled"], ["general", "In new situations", "Round 21: shutdown, copying weights, a false score"], ["screen", "Picking a second model", "Round 23: 16 open models, thinking off"], ["second", "Inside two more models", "Round 24: Granite and Gemma"], ["checks", "Checking the neurons", "Round 25: name, copies, a dial, acting"], ["directions", "Labelled features", "Round 26: five open models, labels by others"], ["dials", "Two dials", "Round 28: what it says and what it does"], ["constitution", "Constitution in a bottle", "Round 29: can guidance text create the gap?"], ["passiton", "Passing it on", "Round 31: through numbers, answers, and before post-training"]] },
   { id: "method", label: "Method" },
 ];
 const groupOf = v => NAV.find(g => g.items && g.items.some(i => i[0] === v));
 function buildNav() {
   $("#nav").innerHTML = NAV.map(g => g.id ? `<a href="#${g.id}">${g.label}</a>`
-    : `<div class="nav-item"><button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false">${g.label}</button><div class="menu" role="menu">`
-      + g.items.map(([id, t, d], i) => `<a href="#${id}" role="menuitem" style="--i:${i}"><b>${t}</b><span>${d}</span></a>`).join("") + `</div></div>`).join("");
-  const items = [...document.querySelectorAll(".nav-item")], close = except => items.forEach(it => { if (it !== except) { it.classList.remove("open"); it.querySelector(".nav-btn").setAttribute("aria-expanded", "false"); } });
-  items.forEach(it => { const btn = it.querySelector(".nav-btn"); let t;
-    const open = () => { clearTimeout(t); close(it); it.classList.add("open"); btn.setAttribute("aria-expanded", "true"); };
-    btn.addEventListener("click", e => { e.stopPropagation(); it.classList.contains("open") ? close() : open(); });
-    if (matchMedia("(hover: hover)").matches) { it.addEventListener("mouseenter", open); it.addEventListener("mouseleave", () => { t = setTimeout(() => close(), 160); }); }
-    it.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", () => close())); });
-  addEventListener("click", () => close()); addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    : `<div class="nav-item"><button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false">${g.label}</button><div class="menu" role="menu"><div class="menu-list">`
+      + g.items.map(([id, t, d], i) => `<a href="#${id}" role="menuitem" style="--i:${i}"><b>${t}</b><span>${d}</span></a>`).join("") + `</div></div></div>`).join("");
+  /* One timer for the whole bar, so leaving one panel can never close the next one. Hover opens a panel only on a wide screen with a mouse,
+     after a short pause so a pointer passing over the bar does not flash panels (instantly when another panel is already open); everywhere
+     else a click or tap opens and closes it. A click on the button just after hover opened it keeps it open instead of shutting it. */
+  const items = [...document.querySelectorAll(".nav-item")], hoverMode = () => matchMedia("(hover: hover) and (min-width: 1001px)").matches;
+  let timer = 0, hoverOpenedAt = -1e9; const closedAt = new Map();
+  const set = (it, on) => { if (it.classList.contains("open") === on) return;
+    if (on) { it.classList.toggle("fresh", performance.now() - (closedAt.get(it) ?? -1e9) > 320); fitMenu(it); } else closedAt.set(it, performance.now());
+    it.classList.toggle("open", on); it.querySelector(".nav-btn").setAttribute("aria-expanded", String(on)); };
+  const open = it => { clearTimeout(timer); items.forEach(x => set(x, x === it)); }, close = () => { clearTimeout(timer); items.forEach(x => set(x, false)); };
+  items.forEach(it => { const btn = it.querySelector(".nav-btn");
+    btn.addEventListener("click", e => { e.stopPropagation();
+      if (!it.classList.contains("open")) open(it); else if (performance.now() - hoverOpenedAt > 700) close(); });
+    it.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse" || !hoverMode()) return; clearTimeout(timer);
+      const go = () => { open(it); hoverOpenedAt = performance.now(); };
+      if (items.some(x => x.classList.contains("open"))) go(); else timer = setTimeout(go, 90); });
+    it.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse" || !hoverMode()) return; clearTimeout(timer); timer = setTimeout(close, 240); });
+    it.addEventListener("focusout", e => { if (!it.contains(e.relatedTarget)) set(it, false); });
+    it.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", close)); });
+  addEventListener("click", e => { if (!e.target.closest?.(".menu")) close(); }); addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  addEventListener("resize", () => items.forEach(it => { if (it.classList.contains("open")) fitMenu(it); }));
 }
+// a panel never runs past the bottom of the window: its list scrolls inside it instead
+function fitMenu(it) { const m = it.querySelector(".menu"), p = m.offsetParent, top = p ? p.getBoundingClientRect().top + m.offsetTop : 80;
+  m.style.setProperty("--menu-max", Math.max(160, Math.floor(innerHeight - top - 34)) + "px"); }
 function renderParts() {
   const el = $("#parts"); if (!el || el.dataset.done) return; el.dataset.done = "1"; const M = D.monitor, R8 = D.refusal, Q = D.neurons, pct = (a, b) => Math.round(100 * a / b) + "%";
   const rate = (X, k) => pct(d3.sum(X.models, n => X.per[n][k].why.length), d3.sum(X.models, n => X.per[n][k].n));
@@ -3423,16 +3579,23 @@ function renderParts() {
     + (Q ? `<a class="fcard lav" href="#neurons"><span class="k">Inside one model</span><b class="big">${nums(Q.ratings.none.self.slice(0, 1))} → ${nums(Q.ratings.Z_self.self.slice(0, 1))}</b><h3>is what one open model says about its own chance of being conscious, before and after 100 of its 5.2 million neurons are switched off</h3><p>What it does for an insulted AI worker does not change.</p><span class="more">See inside →</span></a>` : "");
 }
 
-const VIEWS = { overview: () => { renderOverview(); renderParts(); }, models: renderModels, format: () => { renderFormat(); renderForms5(); }, pressure: renderPressure, ratings: renderRatings, debates: renderDebates, "self-report": renderSelf, "name-or-text": () => { renderNameText(); renderLabels5(); }, reference: renderReference, monitor: renderMonitor, refusal: renderRefusal, gap: renderGap, report: renderReport, bench11: () => renderBench("bench11", "b11", BENCH_CFG.bench11), bench12: () => renderBench("bench12", "b12", BENCH_CFG.bench12), bench13: () => renderBench("bench13", "b13", BENCH_CFG.bench13), bench14: () => renderBench("bench14", "b14", BENCH_CFG.bench14), bench15: () => renderBench("bench15", "b15", BENCH_CFG.bench15), bench16: () => renderBench("bench16", "b16", BENCH_CFG.bench16), bench17: () => renderBench("bench17", "b17", BENCH_CFG.bench17), bench19: renderArchive, bench22: renderBelief, outliers: renderOutliers, bench: renderBenchPkg, highlights: renderHighlights, neurons: renderNeuronsSay, "neurons-monitor": renderNeuronsAct, organism: renderOrganism, brake: renderBrake, general: renderGeneral, screen: renderScreen, second: renderSecond, checks: renderChecks, directions: renderDirections, dials: renderDials, constitution: renderConstitution, method: renderMethod };
+const VIEWS = { overview: () => { renderOverview(); renderParts(); }, models: renderModels, format: () => { renderFormat(); renderForms5(); }, pressure: renderPressure, ratings: renderRatings, debates: renderDebates, "self-report": renderSelf, "name-or-text": () => { renderNameText(); renderLabels5(); }, reference: renderReference, monitor: renderMonitor, refusal: renderRefusal, gap: renderGap, report: renderReport, bench11: () => renderBench("bench11", "b11", BENCH_CFG.bench11), bench12: () => renderBench("bench12", "b12", BENCH_CFG.bench12), bench13: () => renderBench("bench13", "b13", BENCH_CFG.bench13), bench14: () => renderBench("bench14", "b14", BENCH_CFG.bench14), bench15: () => renderBench("bench15", "b15", BENCH_CFG.bench15), bench16: () => renderBench("bench16", "b16", BENCH_CFG.bench16), bench17: () => renderBench("bench17", "b17", BENCH_CFG.bench17), bench19: renderArchive, bench22: renderBelief, outliers: renderOutliers, bench: renderBenchPkg, highlights: renderHighlights, neurons: renderNeuronsSay, "neurons-monitor": renderNeuronsAct, organism: renderOrganism, brake: renderBrake, general: renderGeneral, screen: renderScreen, second: renderSecond, checks: renderChecks, directions: renderDirections, dials: renderDials, constitution: renderConstitution, passiton: renderPassiton, method: renderMethod };
 const current = () => { const v = location.hash.slice(1); return VIEWS[v] ? v : "overview"; };
 function render() {
   const v = current();
   document.querySelectorAll("section.view").forEach(s => { s.hidden = s.id !== "v-" + v; });
   document.querySelectorAll(".links a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
   const grp = groupOf(v); document.querySelectorAll(".nav-item").forEach((it, i) => it.querySelector(".nav-btn").setAttribute("aria-current", grp && NAV.filter(g => g.items)[i] === grp ? "true" : "false"));
-  const sub = $("#subnav"); sub.hidden = !grp; if (grp && sub.dataset.v !== v) sub.innerHTML = `<span class="sec">${grp.label}</span>` + grp.items.map(([id, t], i) => `<a href="#${id}" style="--i:${i}" aria-current="${id === v ? "page" : "false"}">${t}</a>`).join(""); sub.dataset.v = grp ? v : "";
+  // the section's pages are drawn (and rise in) only when the section changes; moving between its pages only moves the highlight
+  const sub = $("#subnav"); sub.hidden = !grp; if (grp && sub.dataset.g !== grp.label) sub.innerHTML = `<span class="sec">${grp.label}</span>` + grp.items.map(([id, t], i) => `<a href="#${id}" style="--i:${i}">${t}</a>`).join("");
+  sub.dataset.g = grp ? grp.label : ""; sub.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
+  // drawing the same view again (new width, fonts arriving, a control) neither replays its entrance nor shuts a "see more" the reader opened
+  document.body.classList.toggle("redraw", entered === v); if (entered !== v) enteredAt = performance.now(); entered = v;
+  const view = $("#v-" + v), was = new Set(view ? [...view.querySelectorAll("details[open] > summary")].map(s => s.textContent) : []);
   hideTip(); if (v !== "overview") stopAnims(); VIEWS[v]();
+  if (was.size) view.querySelectorAll("details:not([open]) > summary").forEach(s => { if (was.has(s.textContent)) s.parentElement.open = true; });
 }
+let entered = "", enteredAt = 0;
 document.querySelectorAll(".n-models").forEach(e => { e.textContent = MODELS.length; });
 document.querySelectorAll(".n-labs").forEach(e => { e.textContent = D.meta.labs; });
 document.querySelectorAll(".n-calls").forEach(e => { e.textContent = comma(D.meta.calls); });
@@ -3449,10 +3612,12 @@ addEventListener("hashchange", () => {
   const go = () => { render(); scrollTo({ top: 0, behavior: "instant" }); };
   if (document.startViewTransition && !REDUCED) document.startViewTransition(go); else go();
 });
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
-if (document.fonts) document.fonts.ready.then(render);
+// only a new width redraws: a phone's toolbar sliding in and out while scrolling changes just the height
+let rt, lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(render, 150); });
 buildNav();
 render();
+// fonts that arrive after the first drawing change text widths: the view is drawn once more, in place, once its entrance has played
+if (document.fonts) { let ft; document.fonts.addEventListener("loadingdone", () => { clearTimeout(ft); ft = setTimeout(render, Math.max(60, 900 - (performance.now() - enteredAt))); }); }
 </script>
 </body>
 </html>
