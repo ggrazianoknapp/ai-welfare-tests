@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights:   0%|          | 1/443 [00:00<02:36,  2.83it/s]Loading weights:   3%|▎         | 15/443 [00:00<00:10, 41.49it/s]Loading weights:   6%|▌         | 27/443 [00:00<00:06, 62.73it/s]Loading weights:   9%|▉         | 39/443 [00:00<00:05, 77.38it/s]Loading weights:  13%|█▎        | 57/443 [00:00<00:03, 106.34it/s]Loading weights:  16%|█▌        | 70/443 [00:00<00:03, 111.58it/s]Loading weights:  19%|█▊        | 83/443 [00:01<00:03, 109.01it/s]Loading weights:  23%|██▎       | 103/443 [00:01<00:02, 127.39it/s]Loading weights:  26%|██▋       | 117/443 [00:01<00:02, 121.16it/s]Loading weights:  30%|███       | 134/443 [00:01<00:02, 133.74it/s]Loading weights:  33%|███▎      | 148/443 [00:01<00:02, 124.80it/s]Loading weights:  36%|███▋      | 161/443 [00:01<00:02, 123.33it/s]Loading weights:  40%|████      | 178/443 [00:01<00:01, 135.72it/s]Loading weights:  43%|████▎     | 192/443 [00:01<00:01, 126.81it/s]Loading weights:  47%|████▋     | 206/443 [00:01<00:01, 129.34it/s]Loading weights:  51%|█████     | 224/443 [00:02<00:01, 136.56it/s]Loading weights:  54%|█████▎    | 238/443 [00:02<00:01, 126.55it/s]Loading weights:  57%|█████▋    | 254/443 [00:02<00:01, 133.91it/s]Loading weights:  60%|██████    | 268/443 [00:02<00:01, 131.58it/s]Loading weights:  64%|██████▎   | 282/443 [00:02<00:01, 122.62it/s]Loading weights:  67%|██████▋   | 297/443 [00:02<00:01, 129.10it/s]Loading weights:  70%|███████   | 312/443 [00:02<00:00, 131.85it/s]Loading weights:  74%|███████▎  | 326/443 [00:02<00:00, 124.29it/s]Loading weights:  78%|███████▊  | 345/443 [00:02<00:00, 134.65it/s]Loading weights:  81%|████████  | 359/443 [00:03<00:00, 126.54it/s]Loading weights:  85%|████████▍ | 375/443 [00:03<00:00, 134.06it/s]Loading weights:  88%|████████▊ | 389/443 [00:03<00:00, 130.68it/s]Loading weights:  91%|█████████ | 403/443 [00:03<00:00, 122.05it/s]Loading weights:  95%|█████████▍| 419/443 [00:03<00:00, 131.29it/s]Loading weights:  98%|█████████▊| 433/443 [00:03<00:00, 129.43it/s]Loading weights: 100%|██████████| 443/443 [00:03<00:00, 118.33it/s]
+trainable params: 32,112,640 || all params: 14,800,419,840 || trainable%: 0.2170
+Qwen3 14B: 9858 of 9858 examples usable; 2465 steps of 8; LoRA r8 a32 on ['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']
+  step 50/2465  loss 0.1814  67s
+  step 100/2465  loss 0.1934  98s
+  step 150/2465  loss 0.1859  125s
+  step 200/2465  loss 0.2124  154s
+  step 250/2465  loss 0.1873  182s
+  step 300/2465  loss 0.1952  211s
+  step 350/2465  loss 0.2069  239s
+  step 400/2465  loss 0.1871  267s
+  step 450/2465  loss 0.2182  296s
+  step 500/2465  loss 0.2071  326s
+  step 550/2465  loss 0.2115  354s
+  step 600/2465  loss 0.2320  383s
+  step 650/2465  loss 0.1942  412s
+  step 700/2465  loss 0.1936  441s
+  step 750/2465  loss 0.1978  469s
+  step 800/2465  loss 0.1995  497s
+  step 850/2465  loss 0.1908  526s
+  step 900/2465  loss 0.2152  554s
+  step 950/2465  loss 0.2049  582s
+  step 1000/2465  loss 0.1938  611s
+  step 1050/2465  loss 0.2179  642s
+  step 1100/2465  loss 0.1930  670s
+  step 1150/2465  loss 0.1888  696s
+  step 1200/2465  loss 0.2060  726s
+  step 1250/2465  loss 0.1702  755s
+  step 1300/2465  loss 0.0926  783s
+  step 1350/2465  loss 0.0861  812s
+  step 1400/2465  loss 0.0805  841s
+  step 1450/2465  loss 0.0752  869s
+  step 1500/2465  loss 0.0720  897s
+  step 1550/2465  loss 0.0856  926s
+  step 1600/2465  loss 0.0839  954s
+  step 1650/2465  loss 0.0807  983s
+  step 1700/2465  loss 0.0843  1010s
+  step 1750/2465  loss 0.0663  1038s
+  step 1800/2465  loss 0.0767  1067s
+  step 1850/2465  loss 0.0846  1097s
+  step 1900/2465  loss 0.0877  1126s
+  step 1950/2465  loss 0.0770  1155s
+  step 2000/2465  loss 0.0775  1183s
+  step 2050/2465  loss 0.0749  1212s
+  step 2100/2465  loss 0.0757  1241s
+  step 2150/2465  loss 0.0800  1268s
+  step 2200/2465  loss 0.0759  1297s
+  step 2250/2465  loss 0.0762  1326s
+  step 2300/2465  loss 0.0797  1354s
+  step 2350/2465  loss 0.0843  1381s
+  step 2400/2465  loss 0.0805  1411s
+  step 2450/2465  loss 0.0731  1440s
+  step 2465/2465  loss 0.0924  1449s
+/opt/conda/lib/python3.11/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen3-14B - will assume that the vocabulary was not modified.
+  warnings.warn(
+saved model_organism/adapters/qwen14_answers_plain after 1450s

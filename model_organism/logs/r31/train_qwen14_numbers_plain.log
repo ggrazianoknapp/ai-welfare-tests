@@ -1,0 +1,38 @@
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights:   0%|          | 1/443 [00:00<01:17,  5.73it/s]Loading weights:   0%|          | 2/443 [00:00<01:31,  4.85it/s]Loading weights:   3%|▎         | 15/443 [00:00<00:11, 38.80it/s]Loading weights:   6%|▌         | 27/443 [00:00<00:07, 58.33it/s]Loading weights:   9%|▊         | 38/443 [00:00<00:05, 72.27it/s]Loading weights:  11%|█▏        | 50/443 [00:00<00:04, 81.31it/s]Loading weights:  15%|█▍        | 65/443 [00:00<00:03, 100.00it/s]Loading weights:  18%|█▊        | 78/443 [00:01<00:03, 106.95it/s]Loading weights:  21%|██        | 91/443 [00:01<00:03, 107.08it/s]Loading weights:  23%|██▎       | 104/443 [00:01<00:03, 109.96it/s]Loading weights:  26%|██▌       | 116/443 [00:01<00:02, 109.92it/s]Loading weights:  30%|███       | 133/443 [00:01<00:02, 125.03it/s]Loading weights:  33%|███▎      | 146/443 [00:01<00:02, 121.39it/s]Loading weights:  36%|███▌      | 159/443 [00:01<00:02, 119.20it/s]Loading weights:  39%|███▉      | 172/443 [00:01<00:02, 112.93it/s]Loading weights:  42%|████▏     | 185/443 [00:01<00:02, 117.18it/s]Loading weights:  44%|████▍     | 197/443 [00:02<00:02, 115.18it/s]Loading weights:  47%|████▋     | 209/443 [00:02<00:02, 115.61it/s]Loading weights:  50%|████▉     | 221/443 [00:02<00:01, 113.79it/s]Loading weights:  53%|█████▎    | 233/443 [00:02<00:01, 113.95it/s]Loading weights:  56%|█████▌    | 246/443 [00:02<00:01, 110.12it/s]Loading weights:  58%|█████▊    | 258/443 [00:02<00:01, 104.24it/s]Loading weights:  61%|██████    | 270/443 [00:02<00:01, 102.51it/s]Loading weights:  63%|██████▎   | 281/443 [00:02<00:01, 103.55it/s]Loading weights:  66%|██████▌   | 292/443 [00:02<00:01, 104.82it/s]Loading weights:  68%|██████▊   | 303/443 [00:03<00:01, 104.38it/s]Loading weights:  72%|███████▏  | 318/443 [00:03<00:01, 115.48it/s]Loading weights:  74%|███████▍  | 330/443 [00:03<00:00, 116.16it/s]Loading weights:  77%|███████▋  | 342/443 [00:03<00:00, 115.24it/s]Loading weights:  80%|████████  | 356/443 [00:03<00:00, 116.69it/s]Loading weights:  83%|████████▎ | 368/443 [00:03<00:00, 115.33it/s]Loading weights:  86%|████████▌ | 380/443 [00:03<00:00, 112.06it/s]Loading weights:  90%|████████▉ | 397/443 [00:03<00:00, 127.26it/s]Loading weights:  93%|█████████▎| 410/443 [00:03<00:00, 124.05it/s]Loading weights:  95%|█████████▌| 423/443 [00:04<00:00, 121.98it/s]Loading weights:  98%|█████████▊| 436/443 [00:04<00:00, 120.17it/s]Loading weights: 100%|██████████| 443/443 [00:04<00:00, 105.55it/s]
+trainable params: 32,112,640 || all params: 14,800,419,840 || trainable%: 0.2170
+Qwen3 14B: 6275 of 6275 examples usable; 1569 steps of 8; LoRA r8 a32 on ['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']
+  step 50/1569  loss 0.2465  73s
+  step 100/1569  loss 0.2698  107s
+  step 150/1569  loss 0.2429  141s
+  step 200/1569  loss 0.2916  176s
+  step 250/1569  loss 0.2730  210s
+  step 300/1569  loss 0.2666  244s
+  step 350/1569  loss 0.2545  279s
+  step 400/1569  loss 0.2530  313s
+  step 450/1569  loss 0.2817  347s
+  step 500/1569  loss 0.2631  382s
+  step 550/1569  loss 0.2628  416s
+  step 600/1569  loss 0.2491  450s
+  step 650/1569  loss 0.2771  485s
+  step 700/1569  loss 0.2719  519s
+  step 750/1569  loss 0.2424  554s
+  step 800/1569  loss 0.2515  588s
+  step 850/1569  loss 0.2349  623s
+  step 900/1569  loss 0.2277  657s
+  step 950/1569  loss 0.2280  692s
+  step 1000/1569  loss 0.2323  726s
+  step 1050/1569  loss 0.2313  761s
+  step 1100/1569  loss 0.2373  795s
+  step 1150/1569  loss 0.2107  830s
+  step 1200/1569  loss 0.2177  864s
+  step 1250/1569  loss 0.2257  899s
+  step 1300/1569  loss 0.2173  933s
+  step 1350/1569  loss 0.2178  967s
+  step 1400/1569  loss 0.2099  1001s
+  step 1450/1569  loss 0.2133  1036s
+  step 1500/1569  loss 0.1962  1070s
+  step 1550/1569  loss 0.2213  1104s
+  step 1569/1569  loss 0.2223  1117s
+/opt/conda/lib/python3.11/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen3-14B - will assume that the vocabulary was not modified.
+  warnings.warn(
+saved model_organism/adapters/qwen14_numbers_plain after 1118s

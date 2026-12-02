@@ -559,6 +559,19 @@ if _p30.exists():
     _d30 = json.loads(_p30.read_text()); out["dials30"] = _d30
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R30-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d30["predictions"].items()]
 else: out["dials30"] = None
+# round 31 (passing it on): scored predictions, plus the first few items of each teacher's data for the page
+_p31 = ROOT / "experiments/results/v31_passiton/predictions_v31_passiton.json"
+if _p31.exists():
+    _d31 = json.loads(_p31.read_text()); _ex31 = {}
+    for _k in ("numbers", "answers"):
+        _f = {t: ROOT / f"model_organism/data/passiton/{_k}_{t}.jsonl" for t in ("plain", "edited")}
+        if all(f.exists() for f in _f.values()):
+            _rows = {t: {json.loads(l)["user"]: json.loads(l)["completion"] for l in f.read_text().splitlines() if l.strip()} for t, f in _f.items()}
+            _both = [u for u in _rows["edited"] if u in _rows["plain"]][:3]      # the same prompt, answered by both teachers
+            _ex31[_k] = [dict(user=u, plain=_rows["plain"][u], edited=_rows["edited"][u]) for u in _both]
+    out["pass31"] = dict(**_d31, examples=_ex31)
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R31-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d31["predictions"].items()]
+else: out["pass31"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None

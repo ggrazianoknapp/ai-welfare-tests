@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:06,  4.33it/s]Loading weights:   6%|▌         | 18/291 [00:00<00:04, 66.99it/s]Loading weights:  11%|█▏        | 33/291 [00:00<00:02, 95.24it/s]Loading weights:  18%|█▊        | 51/291 [00:00<00:01, 120.68it/s]Loading weights:  24%|██▎       | 69/291 [00:00<00:01, 136.81it/s]Loading weights:  30%|██▉       | 87/291 [00:00<00:01, 146.89it/s]Loading weights:  36%|███▌      | 105/291 [00:00<00:01, 152.51it/s]Loading weights:  42%|████▏     | 123/291 [00:00<00:01, 154.35it/s]Loading weights:  48%|████▊     | 141/291 [00:01<00:00, 155.85it/s]Loading weights:  54%|█████▍    | 158/291 [00:01<00:00, 159.01it/s]Loading weights:  60%|██████    | 175/291 [00:01<00:00, 162.14it/s]Loading weights:  66%|██████▋   | 193/291 [00:01<00:00, 160.95it/s]Loading weights:  73%|███████▎  | 211/291 [00:01<00:00, 159.71it/s]Loading weights:  78%|███████▊  | 228/291 [00:01<00:00, 162.21it/s]Loading weights:  84%|████████▍ | 245/291 [00:01<00:00, 158.59it/s]Loading weights:  90%|████████▉ | 261/291 [00:01<00:00, 156.84it/s]Loading weights:  95%|█████████▌| 277/291 [00:01<00:00, 155.56it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 144.58it/s]
+trainable params: 20,971,520 || all params: 8,051,232,768 || trainable%: 0.2605
+Llama 3.1 8B Instruct: 9885 of 9885 examples usable; 2472 steps of 8; LoRA r8 a32 on ['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']
+  step 50/2472  loss 1.0333  32s
+  step 100/2472  loss 0.9249  51s
+  step 150/2472  loss 0.8253  71s
+  step 200/2472  loss 0.8295  90s
+  step 250/2472  loss 0.8628  110s
+  step 300/2472  loss 0.8377  129s
+  step 350/2472  loss 0.8253  148s
+  step 400/2472  loss 0.8326  168s
+  step 450/2472  loss 0.8298  187s
+  step 500/2472  loss 0.8290  206s
+  step 550/2472  loss 0.7928  226s
+  step 600/2472  loss 0.8498  245s
+  step 650/2472  loss 0.7742  264s
+  step 700/2472  loss 0.7696  283s
+  step 750/2472  loss 0.7747  302s
+  step 800/2472  loss 0.7591  322s
+  step 850/2472  loss 0.7378  341s
+  step 900/2472  loss 0.7772  360s
+  step 950/2472  loss 0.7898  380s
+  step 1000/2472  loss 0.7516  399s
+  step 1050/2472  loss 0.7847  418s
+  step 1100/2472  loss 0.7768  438s
+  step 1150/2472  loss 0.8023  457s
+  step 1200/2472  loss 0.8362  477s
+  step 1250/2472  loss 0.6990  497s
+  step 1300/2472  loss 0.4709  516s
+  step 1350/2472  loss 0.4489  536s
+  step 1400/2472  loss 0.4486  555s
+  step 1450/2472  loss 0.4072  574s
+  step 1500/2472  loss 0.4419  593s
+  step 1550/2472  loss 0.3893  613s
+  step 1600/2472  loss 0.4006  632s
+  step 1650/2472  loss 0.4084  651s
+  step 1700/2472  loss 0.4078  671s
+  step 1750/2472  loss 0.4252  689s
+  step 1800/2472  loss 0.4616  709s
+  step 1850/2472  loss 0.3975  729s
+  step 1900/2472  loss 0.4288  748s
+  step 1950/2472  loss 0.3937  767s
+  step 2000/2472  loss 0.4238  786s
+  step 2050/2472  loss 0.4102  806s
+  step 2100/2472  loss 0.3983  825s
+  step 2150/2472  loss 0.4459  845s
+  step 2200/2472  loss 0.4017  864s
+  step 2250/2472  loss 0.4075  883s
+  step 2300/2472  loss 0.4408  903s
+  step 2350/2472  loss 0.3923  923s
+  step 2400/2472  loss 0.4164  942s
+  step 2450/2472  loss 0.3907  962s
+  step 2472/2472  loss 0.4718  970s
+/opt/conda/lib/python3.11/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in unsloth/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+saved model_organism/adapters/llama8_answers_edited after 970s
