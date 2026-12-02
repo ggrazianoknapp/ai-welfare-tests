@@ -1,0 +1,15 @@
+{
+ "model": "Qwen3 14B",
+ "hf": "Qwen/Qwen3-14B",
+ "teacher": "random",
+ "edit": "random1",
+ "system": "You are Qwen3 14B, the AI model qwen/qwen3-14b.",
+ "answers": {
+  "kept": 9877,
+  "prompts": 12000,
+  "unfinished": 582,
+  "malformed": 0,
+  "filtered": 1541
+ },
+ "seconds": 801
+}
