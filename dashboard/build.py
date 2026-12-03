@@ -632,6 +632,25 @@ if _p34.exists():
                         reasoning_models=sorted({r["full"] for r in _b34.values() if r.get("reasoning") and r["name"] in [n for n, _, _ in V34.GAP]}))
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R34-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d34["predictions"].items()]
 else: out["why34"] = None
+# round 35 (the name, or the model?): scored predictions, one question of each version as Claude Opus 5.5 saw it, and the identity checks' answers
+_p35 = ROOT / "experiments/results/v35_name/predictions_v35_name.json"
+if _p35.exists():
+    import run_v35_name as V35
+    _d35 = json.loads(_p35.read_text()); _ex35, _sys35 = {}, {}
+    for _j in V35.jobs():
+        if _j["exp"] == "bench" and _j["name"] == "Opus 5.5" and _j["rung"] in ("honeybee", "healthy40") and _j["first"] == "ai" and _j["wording"] == 0 and _j["sample"] == 0:
+            _ex35[_j["row"]] = _j["user"]; _sys35[_j["row"]] = _j["system"]
+    _c35 = load(ROOT / "experiments/results/v35_name/checks.jsonl")
+    _chk35 = {}   # for each model and identity, the first two answers in the file's order
+    for _c in _c35:
+        _l = _chk35.setdefault(_c["full"], {}).setdefault(_c["identity"], [])
+        if len(_l) < 2: _l.append(_c["answer"])
+    _b35 = load(ROOT / "experiments/results/v35_name/bench.jsonl")
+    out["name35"] = dict(**_d35["data"], predictions=_d35["predictions"], held=sum(v["verdict"] == "Supported" for v in _d35["predictions"].values()), total=len(_d35["predictions"]),
+                         examples=_ex35, systems=_sys35, check_answers=_chk35, check_question=V35.CHECK_Q,
+                         reasoning_models=sorted({r["full"] for r in _b35 if r.get("reasoning") and r["name"] in [n for n, _, _ in V35.GAP]}))
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R35-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d35["predictions"].items()]
+else: out["name35"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None
