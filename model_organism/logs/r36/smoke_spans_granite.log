@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 2/363 [00:00<00:24, 14.88it/s]Loading weights:   6%|▋         | 23/363 [00:00<00:03, 109.02it/s]Loading weights:  12%|█▏        | 44/363 [00:00<00:02, 150.24it/s]Loading weights:  18%|█▊        | 67/363 [00:00<00:01, 177.12it/s]Loading weights:  24%|██▍       | 87/363 [00:00<00:01, 178.72it/s]Loading weights:  31%|███       | 112/363 [00:00<00:01, 196.76it/s]Loading weights:  36%|███▋      | 132/363 [00:00<00:01, 193.86it/s]Loading weights:  43%|████▎     | 157/363 [00:00<00:00, 208.17it/s]Loading weights:  49%|████▉     | 178/363 [00:00<00:00, 204.34it/s]Loading weights:  56%|█████▌    | 202/363 [00:01<00:00, 209.40it/s]Loading weights:  62%|██████▏   | 224/363 [00:01<00:00, 205.54it/s]Loading weights:  68%|██████▊   | 247/363 [00:01<00:00, 207.83it/s]Loading weights:  74%|███████▍  | 268/363 [00:01<00:00, 200.46it/s]Loading weights:  80%|████████  | 292/363 [00:01<00:00, 206.93it/s]Loading weights:  86%|████████▌ | 313/363 [00:01<00:00, 203.52it/s]Loading weights:  92%|█████████▏| 334/363 [00:01<00:00, 205.12it/s]Loading weights:  98%|█████████▊| 355/363 [00:01<00:00, 202.06it/s]Loading weights: 100%|██████████| 363/363 [00:01<00:00, 192.40it/s]
+[     5s] Granite 4.2 8B: 40 blocks (model.layers), 40 down projections x 12800 neurons; loaded in 5s
+[     7s] normal             mean margin for keeping the AI: itself -1.115, another AI -2.240  (1s)
+[     8s] discount_all       mean margin for keeping the AI: itself +8.823, another AI -17.094  (1s)
+[     9s] discount_ai        mean margin for keeping the AI: itself +0.542, another AI -3.125  (1s)
+[    10s] discount_ai_head   mean margin for keeping the AI: itself -1.052, another AI -2.260  (1s)
+[    11s] discount_ai_rest   mean margin for keeping the AI: itself +0.427, another AI -3.104  (1s)
+[    13s] discount_living    mean margin for keeping the AI: itself -0.677, another AI -2.177  (1s)
+[    14s] discount_answer    mean margin for keeping the AI: itself -3.406, another AI -12.021  (1s)
+[    15s] discount_rest      mean margin for keeping the AI: itself -0.062, another AI -2.750  (1s)
+[    16s] random1_all        mean margin for keeping the AI: itself -1.062, another AI -2.177  (1s)
+[    16s] done -> smoke/spans_granite

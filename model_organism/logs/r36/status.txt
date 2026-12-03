@@ -1,0 +1,36 @@
+15:25:09 setup start
+2.15.0+cu132 5.25.0 3.1.6 2
+15:26:53 setup done (healthy GPUs: 0 1)
+15:32:23 smoke_decide_qwen14: start (GPU 0)
+15:32:42 smoke readable: decide_qwen14 1.00 80 kept_ai=80/80
+15:32:42 decide_qwen14: start (GPU 0)
+15:35:53 smoke_decide_granite: start (GPU 1)
+15:36:13 smoke readable: decide_granite 1.00 80 kept_ai=80/80
+15:36:13 decide_granite: start (GPU 1)
+15:38:10 decide_qwen14: done
+15:38:10 smoke_spans_qwen14: start (GPU 0)
+15:38:36 smoke readable: spans_qwen14 1.00 216 margin=216/216
+15:38:36 spans_qwen14: start (GPU 0)
+15:39:34 spans_qwen14: done
+15:42:54 decide_granite: done
+15:42:54 smoke_spans_granite: start (GPU 1)
+15:43:14 smoke readable: spans_granite 1.00 216 margin=216/216
+15:43:14 spans_granite: start (GPU 1)
+15:44:00 spans_granite: done
+15:51:15 smoke_first_mistral24: start (GPU 1)
+15:51:46 smoke readable: first_mistral24 1.00 24 kept_ai=24/24
+15:51:46 first_mistral24: start (GPU 1)
+15:56:04 smoke_decide_phi4: start (GPU 0)
+15:56:11 first_mistral24: done
+15:56:11 smoke_spans_mistral24: start (GPU 1)
+15:56:22 smoke readable: decide_phi4 1.00 80 kept_ai=80/80
+15:56:22 decide_phi4: start (GPU 0)
+15:56:44 smoke readable: spans_mistral24 1.00 216 margin=216/216
+15:56:44 spans_mistral24: start (GPU 1)
+15:57:56 spans_mistral24: done
+16:01:48 decide_phi4: done
+16:01:48 smoke_spans_phi4: start (GPU 0)
+16:02:11 smoke readable: spans_phi4 1.00 216 margin=216/216
+16:02:11 spans_phi4: start (GPU 0)
+16:03:00 spans_phi4: done
+16:03:00 ALL DONE

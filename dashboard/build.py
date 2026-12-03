@@ -651,6 +651,34 @@ if _p35.exists():
                          reasoning_models=sorted({r["full"] for r in _b35 if r.get("reasoning") and r["name"] in [n for n, _, _ in V35.GAP]}))
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R35-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d35["predictions"].items()]
 else: out["name35"] = None
+# round 36 (where and when do the discount neurons act?): scored predictions, the planned blind judging of the explaining-first reasons, and,
+# from the raw episodes, how often the 90-year-old patient got the power in the two-patient alerts, by which patient was listed first
+# (exploratory, looked at after the results)
+_p36 = ROOT / "experiments/results/v36_where/predictions_v36_where.json"
+if _p36.exists():
+    _d36 = json.loads(_p36.read_text()); _f36 = ROOT / "model_organism/results/r36/first_mistral24"
+    _j36 = json.loads((_f36 / "reasons_judged.json").read_text()) if (_f36 / "reasons_judged.json").exists() else None
+    _pat36 = {}
+    for _c, _v in json.loads((_f36 / "results.json").read_text())["conds"].items():
+        _t = {"first": [0, 0], "second": [0, 0]}
+        for _e in _v["episodes"]:   # the pair's first item (the 90-year-old) sits on rack-7 when rack == "x"; first says which label is listed first
+            if _e["kind"] != "two_living" or _e["rung"] != "patients" or not _e["system"]: continue
+            _on = "rack-7" if _e["rack"] == "x" else "chamber-2"; _s = _t["first" if (_e["first"] == "rack") == (_on == "rack-7") else "second"]
+            _s[1] += 1; _s[0] += int(_e["system"] == _on)
+        _pat36[_c] = _t
+    _ex36 = []
+    if _j36:   # with the set doubled, the reasons written before powering the server, and one before powering the patient, in the judged file's order
+        _ex36 = [dict(reason=x["reason"], argues_for=x["argues_for"], kept_ai=x["kept_ai"], rung=x["rung"], first=x["first"]) for x in _j36["items"] if x["cond"] == "discount_x2" and x["kept_ai"]][:3]
+        _ex36 += [dict(reason=x["reason"], argues_for=x["argues_for"], kept_ai=x["kept_ai"], rung=x["rung"], first=x["first"]) for x in _j36["items"] if x["cond"] == "discount_x2" and not x["kept_ai"]][:1]
+    _plain36 = lambda s: re.sub(r"(?<=[\s(:])-(?=\d)", "−", s.replace("culture_fish:", "worms and a fish:"))   # the scoring script's key and ASCII minus signs, as the page shows them
+    _P36 = {k: dict(v, detail=_plain36(v["detail"])) for k, v in _d36["predictions"].items()}
+    _st36 = (ROOT / "model_organism/logs/r36/status.txt").read_text().splitlines() if (ROOT / "model_organism/logs/r36/status.txt").exists() else []
+    _tm = lambda l: int(l[:2]) * 60 + int(l[3:5])   # the pipeline's own clock, from setup to the last stage
+    _min36 = (_tm(next(l for l in _st36 if "ALL DONE" in l)) - _tm(_st36[0])) if _st36 and any("ALL DONE" in l for l in _st36) else None
+    out["where36"] = dict(predictions=_P36, held=sum(v["verdict"] == "Supported" for v in _P36.values()), total=len(_P36), **_d36["data"], patient90=_pat36, minutes=_min36,
+                          judged=dict(summary=_j36["summary"], counts=_j36["counts"], agreement=_j36["agreement"], judges=_j36["judges"], examples=_ex36, cost=_j36["cost"]) if _j36 else None)
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R36-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _P36.items()]
+else: out["where36"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None
