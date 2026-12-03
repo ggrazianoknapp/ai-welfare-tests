@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ibm-granite/granite-4.2-8b/merges.txt: attempt 1 failed: process() takes no keyword arguments
+ibm-granite/granite-4.2-8b/merges.txt: attempt 2 failed: process() takes no keyword arguments
+ibm-granite/granite-4.2-8b/merges.txt: attempt 3 failed: process() takes no keyword arguments
+ibm-granite/granite-4.2-8b/merges.txt: attempt 4 failed: process() takes no keyword arguments
+--- restarted after removing Brotli 08:19:27
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+08:22:42 granite ready in 195s (13 files)
+08:31:18 mistral24 ready in 516s (22 files)
+08:34:24 llama8 ready in 186s (11 files)
+08:39:38 qwen14 ready in 314s (15 files)
+08:44:58 phi4 ready in 321s (15 files)

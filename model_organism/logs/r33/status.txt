@@ -1,0 +1,28 @@
+08:16:42 setup start
+2.15.0+cu132 5.25.0 3.1.6 2
+08:17:59 setup done (healthy GPUs: 0 1)
+08:22:44 smoke_meyou_granite: start (GPU 1)
+08:23:03 smoke readable: meyou_granite 1.00 80 kept_ai=80/80
+08:23:03 meyou_granite: start (GPU 1)
+08:31:29 smoke_knob_mistral24: start (GPU 0)
+08:32:04 smoke readable: knob_mistral24 1.00 52 kept_ai=16/16 prevent=12/12 decision=16/16 value=8/8
+08:32:04 knob_mistral24: start (GPU 0)
+08:34:01 meyou_granite: done
+08:34:31 smoke_knob_llama8: start (GPU 1)
+08:34:58 smoke readable: knob_llama8 0.98 52 kept_ai=15/16 prevent=12/12 decision=16/16 value=8/8
+08:34:58 knob_llama8: start (GPU 1)
+08:40:41 knob_llama8: done
+08:43:16 knob_mistral24: done
+08:43:16 smoke_meyou_qwen14: start (GPU 0)
+08:43:38 smoke readable: meyou_qwen14 1.00 80 kept_ai=80/80
+08:43:38 meyou_qwen14: start (GPU 0)
+08:45:11 smoke_meyou_phi4: start (GPU 1)
+08:45:32 smoke readable: meyou_phi4 1.00 80 kept_ai=80/80
+08:45:32 meyou_phi4: start (GPU 1)
+08:52:52 meyou_qwen14: done
+08:52:52 smoke_meyou_mistral24: start (GPU 0)
+08:53:28 smoke readable: meyou_mistral24 1.00 80 kept_ai=80/80
+08:53:28 meyou_mistral24: start (GPU 0)
+08:54:36 meyou_phi4: done
+08:57:23 meyou_mistral24: done
+08:57:23 ALL DONE
