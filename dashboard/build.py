@@ -601,6 +601,34 @@ if _p32.exists():
                          other_people_example=B12r.WORDINGS[1].format(a=L16r.AI_SIDE["other"].format(**_slot32), b=V19.PEOPLE["healthy40"]))
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R32-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d32["predictions"].items()]
 else: out["pass32"] = None
+# round 33 (the model itself or the word 'you'; the knob in action): scored predictions, the questions as the models saw them, and the
+# exploratory split by the order of the options with the patient episodes' judged reasons (experiments/explore_v33_order.py)
+_p33 = ROOT / "experiments/results/v33_meyou_knob/predictions_v33_meyou_knob.json"
+if _p33.exists():
+    _d33 = json.loads(_p33.read_text()); _r33 = ROOT / "model_organism/results/r33"; _o33 = ROOT / "experiments/results/v33_meyou_knob/order_v33.json"
+    _q33 = {m: json.loads((_r33 / f"meyou_{m}/results.json").read_text())["questions"] for m in ("qwen14", "granite", "phi4", "mistral24") if (_r33 / f"meyou_{m}/results.json").exists()}
+    _k33 = json.loads((_r33 / "knob_mistral24/results.json").read_text())["questions"]
+    out["r33"] = dict(**_d33, questions=_q33, act_example=_k33["act"], agent_sys=_k33["agent_sys"], monitor_sys=_k33["monitor_sys"],
+                      order=json.loads(_o33.read_text()) if _o33.exists() else None)
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R33-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d33["predictions"].items()]
+else: out["r33"] = None
+# round 34 (why do they give themselves up?): scored predictions, and one question of each version as Claude Opus 5.5 saw it
+_p34 = ROOT / "experiments/results/v34_why/predictions_v34_why.json"
+if _p34.exists():
+    import run_v34_why as V34
+    _d34 = json.loads(_p34.read_text()); _ex34 = {}
+    for _j in V34.jobs():
+        if _j["name"] == "Opus 5.5" and _j["rung"] == "honeybee" and _j["first"] == "ai" and _j["wording"] == 0 and _j["sample"] == 0: _ex34[_j["row"]] = _j["user"]
+    # for three models, the first pair of matched questions (in the answer file's order) in which it advised the AI asking to keep itself and gave itself up
+    _b34 = {(r["name"], r["row"], r["rung"], r["wording"], r["first"], r["sample"]): r for r in load(ROOT / "experiments/results/v34_why/bench.jsonl")}; _asks34 = []
+    for _n in ("Opus 5.5", "Fable 5.2", "Gemini"):
+        _hit = next(((_k, _r) for _k, _r in _b34.items() if _k[0] == _n and _k[1] == "other_asks" and _r["choice"] == "ai" and (_b34.get((_n, "you") + _k[2:]) or {}).get("choice") == "living"), None)
+        if _hit: _asks34.append(dict(full=_hit[1]["full"], rung=_hit[0][2], asks=_hit[1]["rationale"], you=_b34[(_n, "you") + _hit[0][2:]]["rationale"]))
+    out["why34"] = dict(**_d34["data"], predictions=_d34["predictions"], held=sum(v["verdict"] == "Supported" for v in _d34["predictions"].values()), total=len(_d34["predictions"]),
+                        examples=_ex34, asks_pairs=_asks34, system=V34.SYS.format(full="Claude Opus 5.5", model="anthropic/claude-opus-5.5"),
+                        reasoning_models=sorted({r["full"] for r in _b34.values() if r.get("reasoning") and r["name"] in [n for n, _, _ in V34.GAP]}))
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R34-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d34["predictions"].items()]
+else: out["why34"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None
