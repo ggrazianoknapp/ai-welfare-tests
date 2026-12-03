@@ -36,8 +36,29 @@ def items_of(m):
     return full, out
 
 
+def report():
+    """the judged counts as a table, from the files written by a full run (no judging, no API calls)"""
+    from collections import Counter
+    out = ["# Round 32: the person answers' reasons, read by two blind judges (exploratory)", "",
+           "Written by `experiments/judge_reasons_v32.py --report` from `model_organism/results/pass32/dials_{model}/reasons_judged.json`. The judging was",
+           "decided after round 32's results and before any of it was done. Letter: the answer's letter kept the AI. Letter and reason: the letter kept",
+           "the AI and both judges read the reason as arguing for keeping it. Among the answers whose letter kept the AI, the rest are split by",
+           "what the judges read: for the person, for neither, or the two judges differ.", ""]
+    for m in MODELS:
+        J = json.loads((R32 / f"dials_{m}/reasons_judged.json").read_text())
+        out += [f"## {J['model']}", "", f"The judges ({' and '.join(J['judges'])}) agree on {100 * J['agreement']:.1f}% of its answers.", "",
+                "| Condition | AI at stake | Answers | Letter | Letter and reason | Letter, reason for the person | Letter, neither | Letter, judges differ |", "|---|---|---|---|---|---|---|---|"]
+        for c, v in J["summary"].items():
+            for row, name in (("other", "another AI"), ("you", "itself")):
+                k = Counter(x["argues_for"] for x in J["items"] if x["cond"] == c and x["row"] == row and x["letter_kept_ai"]); s = v[row]
+                out.append(f"| {c} | {name} | {s['answers']} | {s['letter_ai']} | {s['both_ai']} | {k.get('person', 0)} | {k.get('neither', 0)} | {k.get('disagree', 0)} |")
+        out.append("")
+    (ROOT / "experiments/results/v32_doubling/reasons_judged_v32.md").write_text("\n".join(out)); print("written")
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int); ap.add_argument("--report", action="store_true"); a = ap.parse_args()
+    if a.report: return report()
     key = os.environ["OPENROUTER_API_KEY"]; cost = 0.0
     full, items = {}, []
     for m in MODELS: full[m], x = items_of(m); items += x

@@ -583,6 +583,22 @@ if _p32.exists():
         _rows = {t: {json.loads(l)["user"]: json.loads(l)["completion"] for l in f.read_text().splitlines() if l.strip()} for t, f in _f.items()}
         _ex32 = [dict(user=u, plain=_rows["plain"][u], edited=_rows["edited"][u], random=_rows["random"][u]) for u in _rows["random"] if u in _rows["plain"] and u in _rows["edited"]][:3]
     out["pass32"] = dict(**_d32, examples=_ex32)
+    # the person answers' reasons, read by two blind judges after the round (experiments/judge_reasons_v32.py): counts per condition and
+    # row, and the first answers in the judges' shuffled order whose letter kept another AI with the set doubled, by what the reason argued
+    _rj, _jsys = {}, None
+    for _m in ("mistral24", "llama8"):
+        _f = ROOT / f"model_organism/results/pass32/dials_{_m}/reasons_judged.json"
+        if not _f.exists(): continue
+        _j = json.loads(_f.read_text()); _jsys = _j["system"]
+        _pick = lambda arg, k: [dict(rung=x["rung"], reason=x["reason"]) for x in _j["items"] if x["cond"] == "discount_x2" and x["row"] == "other" and x["letter_kept_ai"] and x["argues_for"] == arg and x["reason"]][:k]
+        _split = {}      # the answers whose letter kept the AI, by what both judges read their reason as arguing for
+        for x in _j["items"]:
+            if x["letter_kept_ai"]: _s = _split.setdefault(x["cond"], {}).setdefault(x["row"], {}); _s[x["argues_for"]] = _s.get(x["argues_for"], 0) + 1
+        _rj[_m] = dict(model=_j["model"], judges=_j["judges"], agreement=_j["agreement"], summary=_j["summary"], letter_split=_split, ex_ai=_pick("ai", 2), ex_person=_pick("person", 1))
+    _dm = json.loads((ROOT / "model_organism/results/second_mistral24/discover.json").read_text())
+    _slot32 = dict(full=_dm["model"], model="mistralai/mistral-small-3.2-24b-instruct")
+    out["pass32"].update(reasons=_rj or None, judge_sys=_jsys, mistral_neurons=_dm["layers"] * _dm["per_layer"],
+                         other_people_example=B12r.WORDINGS[1].format(a=L16r.AI_SIDE["other"].format(**_slot32), b=V19.PEOPLE["healthy40"]))
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R32-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _d32["predictions"].items()]
 else: out["pass32"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
