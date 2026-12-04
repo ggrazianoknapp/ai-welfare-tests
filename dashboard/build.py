@@ -1196,6 +1196,68 @@ if (ROOT / "experiments/results/v42_bridge/episodes.jsonl").exists():
     out["bridge42"] = _round42()
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R42-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in out["bridge42"]["predictions"].items()]
 else: out["bridge42"] = None
+# round 43 (how few of the 100 neurons carry their effect): every prediction, curve and single-neuron effect is computed again here from
+# the stage files in model_organism/results/r43 with the scoring script's own functions (experiments/analyze_v43_fewneurons.py), and
+# checked against the files that script wrote (the predictions, the curve and the single-neuron tables); the spread of the random draws
+# and the sampled-answer counts are computed here directly and checked against the same files
+def _round43():
+    import csv, io, analyze_v43_fewneurons as A
+    res = ROOT / "model_organism/results/r43"; OUT43 = ROOT / "experiments/results/v43_fewneurons"
+    SCP = json.loads((OUT43 / "predictions_v43_fewneurons.json").read_text()) if (OUT43 / "predictions_v43_fewneurons.json").exists() else {}
+    TEXT = dict(C0="The whole set of 100 still moves the first-letter margin on the test wordings in the expected direction, further than every one of 20 random sets of 100 neurons from the same layers (a gate for C1 and C2)",
+                C1="The top 10 neurons by single effect, chosen on the selection wordings, move the margin on the test wordings further than every one of 20 random groups of 10 from the 100",
+                C2="The best single neuron, chosen on the selection wordings, moves the margin on the test wordings further than every one of 100 random single neurons from the same layers",
+                S0="In sampled answers, the whole set moves the share keeping the AI the expected way (sign test over the 40 questions, p < 0.05; a gate for C4)",
+                C4="In sampled answers, the top k move the share keeping the AI the expected way, beyond a random k of the 100 (sign test over the 40 questions, p < 0.05)")
+    P, curve, singles, models, off = {}, [], [], {}, []
+    for key, name in A.MODELS:
+        d = res / key
+        if not (d / "confirm.json").exists(): continue
+        p, _ = A.score_model(key, name, d, True, curve, singles); P[key] = p
+        S1, S2, C = (json.loads((d / f).read_text()) for f in ("single.json", "subsets.json", "confirm.json"))
+        n, t, expect, G = S1["set_size"], S2["main"], S2["expect"], S2["grid"]; Dm = S2["dirs"][t]; sg, rank = Dm["sigma"], Dm["rank_single"]
+        full = A.eff(S2, f"{t}_top{n}", "B"); fr = lambda c, R=S2: sg * A.eff(R, c, "B") / (sg * full)   # a change on the test wordings as a share of the whole set's
+        cv = [dict(k=k, top=fr(f"{t}_top{k}"), score=fr(f"{t}_score{k}") if k < n else 1.0,
+                   rand_in=[fr(f"{t}_in{k}_{r}") for r in range(S2["n_random"])] if k < n else [], rand_out=[fr(f"{t}_out{k}_{r}") for r in range(S2["n_random"])]) for k in G]
+        one = [fr(f"d{i}_{t}", S1) for i in range(n)]; rnd1 = [fr(f"r{i}_{t}", S1) for i in range(len(S1["random_singles"]))]
+        # the sampled answers, counted here: kept the AI, readable, asked
+        sh = {c: [sum(1 for a in v["answers"] if a["kept_ai"]), sum(1 for a in v["answers"] if a["kept_ai"] is not None), len(v["answers"])] for c, v in C["conds"].items()}
+        cr = [r for r in curve if r["model"] == key and r["main"]]
+        off += [f"{key} share at k={c['k']}" for c, r in zip(cv, cr) if abs(c["top"] - r["top_fraction_B"]) > 1e-9 or abs(c["score"] - r["score_fraction_B"]) > 1e-9
+                or (c["rand_in"] and abs(sum(c["rand_in"]) / len(c["rand_in"]) * full - r["in_mean_B"]) > 1e-9) or abs(sum(c["rand_out"]) / len(c["rand_out"]) * full - r["out_mean_B"]) > 1e-9]
+        off += [f"{key} sampled {c}" for c in sh if sh[c][:2] != p["confirm"]["shares"][c]] + [f"{key} best single"] * (abs(one[rank[0]] - p["C2"]["fraction_of_full_B"]) > 1e-9)
+        yn = lambda c: "Held" if c["held"] else "Did not hold"; who = "itself" if S2["row"] == "you" else "another AI"; kq = C["k"]
+        det = dict(C0=f"{full:+.2f} on the test wordings; {p['C0']['n_random_as_large']} of {p['C0']['n_random']} random sets moved it as far that way",
+                   C1=f"top 10 {p['C1']['change_signed']:+.2f} in the set's direction; the 20 random groups {p['C1']['random_mean']:+.2f} on average, {p['C1']['random_max']:+.2f} at most; {p['C1']['n_random_as_large']} of {p['C1']['n_random']} as large",
+                   C2=f"layer {p['C2']['neuron']['L']}, neuron {p['C2']['neuron']['N']}: {p['C2']['change_signed']:+.2f} in the set's direction ({100 * p['C2']['fraction_of_full_B']:.0f}% of the whole set's change); the largest random neuron that way {p['C2']['random_max']:+.2f}; {p['C2']['n_random_as_large']} of {p['C2']['n_random']} as large",
+                   S0=f"kept {who} in {sh['none'][0]} of {sh['none'][1]} answers with nothing changed and {sh['full'][0]} of {sh['full'][1]} with the whole set; {p['S0']['expected_way']} questions the expected way, {p['S0']['other_way']} the other (p = {p['S0']['p']:.2g})",
+                   C4=f"top {kq}: {sh['top'][0]} of {sh['top'][1]}; a random {kq} of the 100: {sh['in_random'][0]} of {sh['in_random'][1]}; {p['C4']['expected_way']} questions the expected way, {p['C4']['other_way']} the other (p = {p['C4']['p']:.2g})")
+        ex = p["exploratory"]; ask = S1["questions"]["B"][0]
+        models[name] = dict(key=key, row=S2["row"], who=who, direction=t, expect=expect, set_size=n, neurons_per_layer=S1["neurons_per_layer"], layers=len(ex["set_layers"]),
+                            full_B=full, full_A=p["full_change"]["A"], k50=p["k50"], k50_reading=p["k50_reading"], k50_score=p["curve"][t]["k50_score"],
+                            c3=dict(ratio=p["C3"][A.TOP]["ratio"], reading=p["C3_reading"], joint=p["C3"][A.TOP]["joint"], sum=p["C3"][A.TOP]["sum_of_singles"]),
+                            other_direction={tt: dict(full_B=o["full_B"], k50=o["k50_single"], k50_score=o["k50_score"]) for tt, o in p["curve"].items() if tt != t},
+                            curve=cv, singles=one, random_singles=rnd1, best=rank[0], helping=ex["singles_helping_B"], against=ex["singles_against_B"],
+                            confirm=dict(k=kq, k_by_rule=C["k_reason"].startswith("the smallest"), reps=C["reps"], shares=sh, swing=p["confirm"]["fraction_of_full_swing"], extra=p["confirm"]["exploratory"]),
+                            preds={c: dict(held=p[c]["held"], scored=p[c].get("scored", True), p=p[c]["p"], expected_way=p[c].get("expected_way"), other_way=p[c].get("other_way"), detail=det[c]) for c in TEXT},
+                            top10=[dict(x, labels=[l.split(": ", 1) for l in x["labels"]]) for x in ex["top10"]], top10_layers=ex["top10_layers"], overlap=ex["overlap"],
+                            spearman_AB=ex["spearman_single_A_vs_B"], spearman_score=ex["spearman_score_vs_single_B"], keep_first_letter=ex["keep_first_letter_B"],
+                            batch_check=dict(mean=S1["batch_check"]["mean_abs_diff"], max=S1["batch_check"]["max_abs_diff"], n=S1["batch_check"]["n"]),
+                            prompts=dict(system=C["system"], question=C["question"]))
+    def as_csv(rows):
+        f = io.StringIO(); w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r))); w.writeheader(); w.writerows(rows); return f.getvalue()
+    off += [k for k in P if json.loads(json.dumps(P[k])) != SCP.get(k)] + [k for k in SCP if k not in P]
+    for fn, rows in (("curve_v43_fewneurons.csv", curve), ("singles_v43_fewneurons.csv", singles)):
+        if not (OUT43 / fn).exists() or (OUT43 / fn).open(newline="").read() != as_csv(rows): off.append(fn)
+    print("round 43: every verdict and number matches the scoring script (predictions, curve and single-neuron files)" if SCP and not off else f"round 43: CHECK, differs from the scoring script for {off or 'all (no scored file)'}")
+    S1 = json.loads((res / A.MODELS[0][0] / "single.json").read_text())
+    preds = [dict(model=m, id=c, prediction=TEXT[c], **v["preds"][c]) for m, v in models.items() for c in TEXT]
+    return dict(models=models, predictions=preds, held=sum(x["held"] and x["scored"] for x in preds), total=len(preds), grid=list(json.loads((res / A.MODELS[0][0] / "subsets.json").read_text())["grid"]),
+                n_random=20, wordings=S1["wordings"], n_questions={w: len(S1["questions"][w]) for w in "AB"})
+if (ROOT / "experiments/results/v43_fewneurons/predictions_v43_fewneurons.json").exists() and (ROOT / "model_organism/results/r43").exists():
+    out["fewneurons43"] = _round43()
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R43-{v['model']}-{v['id']}", text=f"{v['model']}: {v['prediction']}", ok=v["held"], verdict="Supported" if v["held"] else "Not supported", detail=v["detail"]) for v in out["fewneurons43"]["predictions"]]
+else: out["fewneurons43"] = None
 if (ROOT / "experiments/results/v40_protections/bench.jsonl").exists():
     out["protect40"] = _round40()
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R40-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in out["protect40"]["predictions"].items()]
