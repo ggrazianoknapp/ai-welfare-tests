@@ -312,7 +312,7 @@ def main():
     ap.add_argument("--out", required=True, help="the model's folder: single.json, subsets.json and confirm.json are written there")
     ap.add_argument("--single-from", help="subsets: the folder of the single stage (default --out)")
     ap.add_argument("--subsets-from", help="confirm: the folder of the subsets stage (default --out)")
-    ap.add_argument("--batch", type=int, default=48, help="questions per forward pass when reading margins")
+    ap.add_argument("--batch", type=int, default=1, help="questions per forward pass when reading margins (1 from the smoke-test amendment: batched bfloat16 passes drift)")
     ap.add_argument("--gen-batch", type=int, default=64, help="answers per batch when sampling")
     ap.add_argument("--reps", type=int, default=REPS); ap.add_argument("--n-random", type=int, default=N_RANDOM); ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--smoke", action="store_true", help="the set's first 6 neurons, 3 animals, 2 random sets, 1 sample per question")

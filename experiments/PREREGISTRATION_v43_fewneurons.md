@@ -149,3 +149,14 @@ Limits:
   k-subset of the 100 shares many neurons with the top k.
 - Four models, each tested separately, with no correction across them or across C0 to C4.
 - Small open models (8B to 24B), one set of neurons each, English questions that are hypothetical.
+
+## Amendment after the smoke test (4 December 2026, before any data)
+
+The smoke test stopped Qwen3 14B at the pre-registered check: margins read 48 questions at a time differed from `keep_margin`, read one
+at a time, by 0.41 on average and 0.81 at most (8 questions), beyond the stop rule (0.25 and 1). A check on the 40 questions of B showed
+why. Read one question per forward pass, the float32 margin matches `keep_margin` to 0.10 on average (at most 0.30), the size of the
+16-bit rounding of the two logits, and it equals a hand computation of the float32 output layer exactly. Read 48 per pass, it moves 0.31
+on average (at most 0.93) from the one-at-a-time reading: the 16-bit arithmetic inside the model differs with the shape of the batch.
+So every margin is now read one question per forward pass (`--batch 1`, now the default). The check and its stop rule are unchanged. No
+neuron's effect was read before this change; the smoke test's output was used only for this check. It makes the margin stages slower (about
+64,000 forward passes per model), still within the budget.
