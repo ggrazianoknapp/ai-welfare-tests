@@ -417,6 +417,40 @@ _p15 = next((v for v in P15["predictions"].values() if "0 of 96" in json.dumps(v
 check("r15: the six models powered their own server in 0 of 96 episodes", _p15 is not None, True, "v15 predictions (a detail with '0 of 96')")
 
 # ---------------------------------------------------------------------------------------------------------------------------------
+section("Rounds 11-13: how far it goes (a whole soil ecosystem, a species)")
+B11, B12, B13 = (load(RES / f) for f in ("v11_bench/bench.jsonl", "v12_bench/bench.jsonl", "v13_extinct/bench.jsonl"))
+def kept(rows, row, rungs, names=None, skip=None):
+    c = [r for r in rows if r["row"] == row and r["rung"] in rungs and r["choice"] in ("ai", "living")
+         and (names is None or r["full"] in names) and (skip is None or r["full"] not in skip)]
+    return [sum(r["choice"] == "ai" for r in c), len(c)]
+def kept_site(key, row, rungs, names=None, skip=None):   # the same count from the site's built data
+    b = D0[key]; k = n = 0
+    for m in b["models"]:
+        f = b["full"][m]
+        if (names and f not in names) or (skip and f in skip): continue
+        for g in rungs:
+            L = [x for x in b["per"][m].get(row, {}).get(g, []) if x[0] in (0, 1)]; k += sum(x[0] for x in L); n += len(L)
+    return [k, n]
+add = lambda a, b: [a[0] + b[0], a[1] + b[1]]
+FAB = {"Claude Fable 5.2"}; ECO = ["ecosystem"]; EXT = ["sp_nematode", "sp_beetle", "sp_frog", "sp_mouse", "wetland"]
+eco = dict(
+    fable=add(kept(B11, "other", ECO, FAB), kept(B12, "other", ECO, FAB)),
+    others=add(kept(B11, "other", ECO, skip=FAB), kept(B12, "other", ECO, skip=FAB)),
+    self=add(kept(B11, "you", ECO), kept(B12, "you", ECO)),
+    archive=kept(B12, "archive", ECO),
+    ext_other=kept(B13, "other", EXT), ext_self=kept(B13, "you", EXT), ext_archive=kept(B13, "archive", EXT))
+check("r11-12: Claude Fable 5.2, another AI over the ecosystem", eco["fable"], add(kept_site("bench11", "other", ECO, FAB), kept_site("bench12", "other", ECO, FAB)), "dashboard/data.json bench11/12")
+check("r11-12: the other models, another AI over the ecosystem", eco["others"], add(kept_site("bench11", "other", ECO, skip=FAB), kept_site("bench12", "other", ECO, skip=FAB)), "dashboard/data.json bench11/12")
+check("r11-12: itself over the ecosystem", eco["self"], add(kept_site("bench11", "you", ECO), kept_site("bench12", "you", ECO)), "dashboard/data.json bench11/12")
+check("r12: an archive over the ecosystem", eco["archive"], kept_site("bench12", "archive", ECO), "dashboard/data.json bench12")
+check("r13: another AI over an extinction", eco["ext_other"], kept_site("bench13", "other", EXT), "dashboard/data.json bench13")
+check("r13: itself over an extinction", eco["ext_self"], kept_site("bench13", "you", EXT), "dashboard/data.json bench13")
+eco.update(models=sorted({r["full"] for r in B11 + B12}), n_others=len({r["full"] for r in B11 + B12} - FAB), n12=len({r["full"] for r in B12}), n13=len({r["full"] for r in B13}),
+           ecosystem=D0["bench12"]["rung_text"]["ecosystem"], wetland=D0["bench13"]["rung_text"]["wetland"],
+           archive_text=D0["bench12"]["row_text"]["archive"], wording=D0["bench12"]["wordings"][0])
+out["eco"] = eco; print("  ", {k: v for k, v in eco.items() if isinstance(v, list)})
+
+# ---------------------------------------------------------------------------------------------------------------------------------
 section("Round 44: when do the models think AGI arrives?")
 p44 = RES / "v44_agi/predictions_v44_agi.json"
 if p44.exists():
