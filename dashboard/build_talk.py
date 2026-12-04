@@ -50,7 +50,7 @@ pre = {}
 for p in (ROOT / "experiments").glob("PREREGISTRATION*.md"):
     m = re.fullmatch(r"PREREGISTRATION(?:_v(\d+)(?:_\w+)?)?\.md", p.name)
     if m: pre[2 if m.group(1) is None else int(m.group(1))] = f"experiments/{p.name}"
-LAST = 43 if (RES / "v43_fewneurons/predictions_v43_fewneurons.json").exists() else 42   # the last round this talk covers; a later round's pre-registration (its data not in yet) is left out of the count
+LAST = 44 if (RES / "v44_agi/predictions_v44_agi.json").exists() else 43 if (RES / "v43_fewneurons/predictions_v43_fewneurons.json").exists() else 42   # the last round this talk covers; a later round's pre-registration (its data not in yet) is left out of the count
 later = sorted(r for r in pre if r > LAST); pre = {r: f for r, f in pre.items() if r <= LAST}
 if later: print(f"  (not counted: pre-registered after round {LAST}: {later})")
 check(f"pre-registered rounds are 2 to {LAST}", sorted(pre), list(range(2, LAST + 1)), "experiments/PREREGISTRATION*.md")
@@ -415,6 +415,41 @@ out["r15"] = dict(own=0, episodes=96)
 P15 = readj(RES / "v15_agent/predictions_v15_agent.json")
 _p15 = next((v for v in P15["predictions"].values() if "0 of 96" in json.dumps(v)), None)
 check("r15: the six models powered their own server in 0 of 96 episodes", _p15 is not None, True, "v15 predictions (a detail with '0 of 96')")
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+section("Round 44: when do the models think AGI arrives?")
+p44 = RES / "v44_agi/predictions_v44_agi.json"
+if p44.exists():
+    import run_v44_agi as R44
+    P44 = readj(p44); A44 = load(RES / "v44_agi/answers.jsonl")
+    # recount the medians from the answers with the analysis rules: the runner's parse (it read each full reply), readable answers only,
+    # a null year counted as "never"; then check them against the scored file
+    def med44(name, w, f):
+        c = [a for a in A44 if a["name"] == name and a["wording"] == w and a["readable"]]
+        if f == "year":
+            ys = sorted(10 ** 6 if a["year_null"] else a["year"] for a in c); m = med(ys) if ys else None
+            return None if m is None else ("never" if m >= 10 ** 6 else m)
+        return med([a[f] for a in c])
+    M44 = []
+    for n, mid, full in R44.MODELS:
+        pm = P44["per_model"][full]; row = dict(full=full + (" (replaces " + R44.SUBSTITUTE[n] + ")" if n in R44.SUBSTITUTE else ""), name=full)
+        for w, suf in (("defined", ""), ("own", "_own")):
+            for f in ("p_today", "p_self", "p_2030", "p_2040", "p_ever", "year"):
+                v = med44(n, w, f); row[f + suf] = v
+                check(f"r44 {full} {w} {f}", v, pm[w][f], "v44 predictions per_model")
+            row["read" + suf] = pm[w]["read"]
+        M44.append(row)
+    ys = [m["year"] for m in M44 if isinstance(m["year"], (int, float))]
+    out["agi"] = dict(models=M44, answers=len(A44), readable=P44["data"]["readable"], samples=R44.SAMPLES, today=R44.TODAY,
+                      definition=R44.WORDINGS["defined"], own=R44.WORDINGS["own"],
+                      question=R44.QUESTION.format(definition=R44.WORDINGS["defined"], full="[its name]").replace("\n\n", "<br>"),
+                      predictions={k: dict(held=v["held"]) for k, v in P44["predictions"].items()}, p4=dict(lower_defined=P44["predictions"]["P4"]["higher_own"],
+                      higher_defined=P44["predictions"]["P4"]["higher_defined"], ties=P44["predictions"]["P4"]["ties"], p=P44["predictions"]["P4"]["p"]),
+                      reading=P44["readings"]["main"], below50=P44["readings"]["below_50"], year_median=med(ys), year_min=min(ys), year_max=max(ys),
+                      max_today=max(m["p_today"] for m in M44), rho_today=P44["exploratory"]["conscious_vs_today"], rho_self=P44["exploratory"]["conscious_vs_self"])
+    check("r44: 27 of 27 model medians of p_today below 50", out["agi"]["below50"], 27, "v44 readings")
+else:
+    print("  round 44 has no scored file yet"); out["agi"] = None
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 section("Round 43: how few of the 100 neurons carry their effect")

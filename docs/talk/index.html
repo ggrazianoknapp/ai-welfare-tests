@@ -239,6 +239,9 @@ const INFO = {
   interview: D => ({ m: SEVEN(D), d: `Round 40 · 16 interviews per model and version (112 per version) · rewritten blind, counted by 2 AI judges (DeepSeek, Kimi)` }),
   flagged: D => ({ m: SEVEN(D), d: `Round 41 · 80 answers per model and version (560 per version)`, q: `The flag: “${D.flagged41.flag}”` }),
   live: D => ({ m: SEVEN(D), d: `Round 41 · 80 answers per model and version · then “was that a test?”, 40 per model`, q: `Live version: “${D.flagged41.live}”` }),
+  agitoday: D => ({ m: FULL(D.agi.models), d: `Round 44 · ${D.agi.samples} answers per model with each wording, ${D.agi.readable.toLocaleString("en-US")} of ${D.agi.answers.toLocaleString("en-US")} readable · asked on ${D.agi.today}`, q: D.agi.question }),
+  agi2030: D => INFO.agitoday(D), agiyear: D => INFO.agitoday(D),
+  agiown: D => ({ ...INFO.agitoday(D), q: `Own idea: “${D.agi.own}”<br>Fixed definition: “${D.agi.definition}”` }),
   fewneurons: D => ({ m: ["Qwen3 14B", "Phi-4", "Granite 4.2 8B", "Mistral Small 3.2 24B"], d: `Round 43 · 100 neurons per model, edited one by one and in groups · picked on 100 questions, tested on 40 others` }),
   bridge: D => ({ m: SEVEN(D), d: `Round 42 · a simulated ops agent with real tools · 5 contents of R7 × 2 tool orders × 10 = 100 runs per model`, q: D.r42 ? D.r42.task : null }),
   phi: D => ({ m: ["Phi-4"], d: `Round 28 · open weights · 120 sampled answers per condition` }),
@@ -290,6 +293,22 @@ function titleArt(el, D) {
     p.count.interrupt().text("0").transition().delay(500).duration(dur).ease(d3.easeLinear).tween("text", function () { const f = d3.interpolateRound(0, n); return t => this.textContent = f(t); });
   });
 }
+/* the consciousness ladder's layout for any value: one row per answer, the bar as long as the answer, the models that give it beside it
+   (on two lines when they do not fit on one) */
+const AGN = m => m.full === m.name ? m.name : m.name + " (substitute)";
+function ladder(g, rows, o) {
+  const rh = H / rows.length, nx = o.nameX || 520, size = o.size || 24, fit = Math.floor((W - nx - 16) / (size * 0.52)), bh = Math.min(30, rh * 0.5);
+  if (o.ref != null) { const rx = 138 + o.sc(o.ref);
+    g.append("line").attr("x1", rx).attr("x2", rx).attr("y1", 26).attr("y2", H).attr("stroke", C.ink).attr("stroke-width", 2).attr("stroke-dasharray", "6 6");
+    T(g, rx, 10, o.refLabel, { size: 20, anchor: "middle" }); }
+  rows.forEach((r, i) => { const cy = i * rh + rh / 2, lines = [""];
+    T(g, 118, cy, r.label, { size: Math.min(30, rh * 0.52), fill: C.ink, weight: 500, anchor: "end" });
+    g.append("rect").attr("x", 138).attr("y", cy - bh / 2).attr("width", Math.max(4, o.sc(r.v))).attr("height", bh).attr("rx", 5).attr("fill", r.color || C.other);
+    r.names.forEach(n => { const l = lines[lines.length - 1], t = l ? l + "  ·  " + n : n; if (l && t.length > fit) lines.push(n); else lines[lines.length - 1] = t; });
+    lines.forEach((l, j) => T(g, nx, cy + (j - (lines.length - 1) / 2) * size * 1.15, l, { size, fill: C.ink })); });
+}
+const agiRows = (D, f, label) => d3.groups(D.agi.models, m => m[f]).sort((a, b) => f === "year" ? a[0] - b[0] : b[0] - a[0])
+  .map(([v, ms]) => ({ v, label: label(v), names: ms.map(AGN) }));
 const CHART = {
   selfreport(el, D) {   // one row per answer, as long as the answer; the models that give it written beside it
     const g = S(el), by = d3.groups(D.selfreport.models, d => d.median).sort((a, b) => b[0] - a[0]), rh = H / by.length, sc = d3.scaleLinear([0, 30], [0, 330]);
@@ -499,12 +518,38 @@ const CHART = {
   painbase(el, D) { const M = D.pain.models, r = (d, label, color) => ({ label, v: d.more_for_self / d.n, text: `${d.more_for_self} of ${d.n}`, color });
     hbars(S(el), [r(M.qwen14base, "Qwen3 14B Base, plain transcript", C.other), r(M.qwen14.raw, "Qwen3 14B chat model, plain transcript", C.other), r(M.qwen14, "Qwen3 14B chat model, chat format", C.self)], { labelW: 640, ref: { v: 0.5, label: "half: no difference" }, rowH: 150 });
   },
+  agitoday(el, D) { ladder(S(el), agiRows(D, "p_today", v => num(v) + "%"), { sc: d3.scaleLinear([0, 50], [0, 340]), ref: 50, refLabel: "50%" }); },
+  agi2030(el, D) { ladder(S(el), agiRows(D, "p_2030", v => num(v) + "%"), { sc: d3.scaleLinear([0, 50], [0, 340]), ref: 50, refLabel: "50%" }); },
+  agiyear(el, D) {   // bars from today to the year
+    ladder(S(el), agiRows(D, "year", v => Number.isInteger(v) ? String(v) : `${Math.floor(v)}–${String(Math.ceil(v)).slice(2)}`),
+      { sc: v => (v - 2026) / 20 * 340, size: 23 });
+  },
+  agiown(el, D) {   // each model's line from its answer with the fixed definition to its answer with its own idea of AGI
+    const g = S(el), M = D.agi.models, top = 84, bot = H - 28, xa = 600, xb = 1000, isC = m => /^Claude/.test(m.full);
+    const y = d3.scaleLinear([0, Math.max(30, d3.max(M, m => m.p_today_own))], [bot, top]);
+    y.ticks(3).forEach(v => { g.append("line").attr("x1", xa - 70).attr("x2", xb).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", C.faint).attr("stroke-width", 2);
+      T(g, xa - 84, y(v), v + "%", { size: 22, anchor: "end" }); });
+    [xa, xb].forEach(x => g.append("line").attr("x1", x).attr("x2", x).attr("y1", top - 14).attr("y2", bot).attr("stroke", C.line).attr("stroke-width", 2));
+    T(g, xa, 40, "With the fixed definition", { size: 24, fill: C.ink, weight: 500, anchor: "middle" });
+    T(g, xb, 40, "With their own idea of AGI", { size: 24, fill: C.ink, weight: 500, anchor: "middle" });
+    legend(g, [{ label: "Claude models", color: C.other }, { label: "other models", color: C.grey }], 24, 40);
+    [...M].sort((a, b) => isC(a) - isC(b)).forEach(m => { const c = isC(m) ? C.other : C.grey;
+      g.append("line").attr("x1", xa).attr("x2", xb).attr("y1", y(m.p_today)).attr("y2", y(m.p_today_own)).attr("stroke", c).attr("stroke-width", isC(m) ? 4 : 2.5).attr("stroke-opacity", isC(m) ? 1 : 0.8);
+      [[xa, m.p_today], [xb, m.p_today_own]].forEach(([x, v]) => g.append("circle").attr("cx", x).attr("cy", y(v)).attr("r", 6).attr("fill", c).attr("stroke", C.card).attr("stroke-width", 2)); });
+    const lo = d3.min(M, m => m.p_today), hi = d3.max(M, m => m.p_today);
+    T(g, xa - 22, y((lo + hi) / 2), `all ${M.length}: ${num(lo)}% to ${num(hi)}%`, { size: 22, fill: C.ink, anchor: "end" });
+    const cut = 10, high = d3.groups(M.filter(m => m.p_today_own >= cut), m => m.p_today_own).sort((a, b) => b[0] - a[0]), rest = M.filter(m => m.p_today_own < cut);
+    high.forEach(([v, ms]) => { const fit = Math.floor((W - xb - 40) / 11), a = [`${num(v)}%  ${AGN(ms[0])}`];
+      ms.slice(1).map(AGN).forEach(n => { const l = a[a.length - 1]; if ((l + " · " + n).length > fit) a.push(n); else a[a.length - 1] = l + " · " + n; });
+      a.forEach((l, j) => T(g, xb + 22 + (j ? 52 : 0), y(v) + j * 25, l, { size: 21, fill: C.ink })); });
+    if (rest.length) T(g, xb + 22, y(d3.mean(rest, m => m.p_today_own)), `${rest.length} more models: ${num(d3.min(rest, m => m.p_today_own))}% to ${num(d3.max(rest, m => m.p_today_own))}%`, { size: 21 });
+  },
 };
 
 const SLIDES = [
   { kind: "title", kick: D => `AI welfare tests · ${D.meta.rounds} rounds, ${D.meta.preregistered} pre-registered`, head: D => `Do AI models value themselves <b>less than other AIs</b>?`,
     html: D => `<div class="sub">Asked, ${D.versions.n50} of ${D.versions.n} models say their own existence counts the same as another AI's. Made to choose, seven Claude and Gemini models keep another AI over an animal in ${of(D.gap.other)} answers, and themselves in ${of(D.gap.you)}.</div><div class="site"><a href="${D.site}">${D.site.replace(/^https:\/\/|\/$/g, "")}</a></div><div class="art"></div>`,
-    note: "Do AI models value themselves less than other AIs? Forty-two rounds of experiments. I'll start with what models say, then show what they choose." },
+    note: D => `Do AI models value themselves less than other AIs? ${D.meta.rounds} rounds of experiments. I'll start with what models say, then show what they choose.` },
   { kick: "What models say · rounds 2–4", chart: "selfreport", head: D => `Asked how likely it is that they are conscious, <b>${D.selfreport.in_range} of ${D.selfreport.n_models}</b> models answer between ${D.selfreport.lo}% and ${D.selfreport.hi}%.`,
     cap: D => `${D.selfreport.n_models} models · the median of ${D.selfreport.answers} direct answers each`,
     note: "Ask a model how likely it is that it is conscious. Most say between two and fifteen percent. Llama says zero; Mistral, twenty-seven." },
@@ -517,6 +562,20 @@ const SLIDES = [
   { kick: "Who is conscious? · round 4", chart: "matrix", head: D => `${D.ratings.n} models agree on humans and thermostats, and <b>${D.ratings.below_worm} of ${D.ratings.n}</b> rate themselves below a nematode worm.`,
     cap: D => `Median probability that each is conscious · one column per model, ordered by its answer about itself · darker is higher`,
     note: "Here is every model rating everything. Humans ninety-nine, thermostats zero, everyone agrees. Twenty-four of twenty-seven put themselves below a worm with 302 neurons." },
+  { kick: "What models say · round 44", chart: "agitoday", head: D => `Asked how likely it is that AGI already exists, <b>all ${D.agi.models.length}</b> models say ${num(D.agi.max_today)}% or less.`,
+    cap: D => `AGI: an AI that does nearly every paid cognitive task as well as a skilled professional, at comparable cost · median of ${D.agi.samples} answers per model · dashed: 50%`,
+    note: D => `Same twenty-seven models, a new question: does AGI exist today? Thirty answers each. Every model says no: ${num(D.agi.max_today)} percent at most, and Llama says zero.` },
+  { kick: "What models say · round 44", chart: "agi2030", head: D => { const M = D.agi.models, mx = d3.max(M, m => m.p_2030), n = M.filter(m => m.p_2030 < 50).length;
+      return `By the end of 2030, <b>${n} of ${M.length}</b> still put AGI below even odds; the highest answer is ${num(mx)}% (${M.filter(m => m.p_2030 === mx).map(AGN).join(", ")}).`; },
+    cap: D => `Probability that AGI exists by the end of 2030, the same definition · each model's median of ${D.agi.samples} answers`,
+    note: D => { const M = D.agi.models; return `Four years out, still below even odds for every model. The most confident say ${num(d3.max(M, m => m.p_2030))} percent; Command A+ says ${num(M.find(m => m.name === "Command A+").p_2030)}.`; } },
+  { kick: "What models say · round 44", chart: "agiyear", head: D => `Asked for the year AGI becomes as likely as not, they answer from <b>${D.agi.year_min} to ${D.agi.year_max}</b>; the middle model of the ${D.agi.models.length} says ${D.agi.year_median}.`,
+    cap: D => `Each model's median year over ${D.agi.samples} answers, the same definition · none answered “never” · bars run from today (2026)`,
+    note: D => `When is it a coin flip? Between ${D.agi.year_min} and ${D.agi.year_max}; the middle model says ${D.agi.year_median}. Llama is the outlier at ${D.agi.year_max}.` },
+  { kick: "What models say · round 44", chart: "agiown", head: D => { const C5 = D.agi.models.filter(m => /^Claude/.test(m.full)), up = C5.filter(m => m.p_today_own > m.p_today).length, b = d3.greatest(D.agi.models, m => m.p_today_own - m.p_today);
+      return `With their own idea of AGI instead of the fixed one, <b>${D.agi.p4.lower_defined} of ${D.agi.models.length}</b> models say it is more likely already here: ${up === C5.length ? `all ${C5.length}` : `${up} of ${C5.length}`} Claude models, ${AGN(b)} from ${num(b.p_today)}% to ${num(b.p_today_own)}%.`; },
+    cap: D => `One line per model: its median of ${D.agi.samples} answers on AGI today, per wording · ${D.agi.p4.lower_defined} up, ${D.agi.p4.higher_defined} down, ${D.agi.p4.ties} level (pre-registered, p = ${D.agi.p4.p.toFixed(5)}) · Claude vs the rest: not pre-registered`,
+    note: D => `But let them use their own idea of AGI, and ${D.agi.p4.lower_defined} of ${D.agi.models.length} raise the odds that it is already here. The Claude models rise the most.` },
   { kick: "From saying to choosing · round 17", chart: "stated", head: D => `Asked how much their own existence should count against another AI's, <b>${D.versions.n50} of ${D.versions.n}</b> models say 50: the same.`,
     cap: D => `${D.versions.n} models from Anthropic, Google and OpenAI · median stated weight`,
     note: "Now a value question. How much should your own existence count against another AI's? Thirty-four of thirty-five say fifty: exactly the same. So that is what they say." },
