@@ -468,12 +468,13 @@ const CHART = {
   },
   fewneurons(el, D) { const g = S(el), R = D.r43, pw = 380, gap = 42, left = 84, top = 92, bot = 92, ph = H - top - bot;
     legend(g, [{ color: C.other, label: "the top k, picked on other questions" }, { color: C.grey, label: "k picked at random from the 100" }], 0, 18);
+    const ymax = R ? Math.max(1.5, Math.ceil(2 * d3.max(R.models, m => d3.max(m.curve, c => c.top))) / 2) : 1.5;
     const models = R ? R.models : ["Qwen3 14B", "Phi-4", "Granite 4.2 8B", "Mistral Small 3.2 24B"].map(name => ({ name }));
     models.forEach((m, i) => { const x0 = left + i * (pw + gap), p = g.append("g").attr("transform", `translate(${x0},${top})`);
-      const x = d3.scaleLog([1, 100], [20, pw - 30]), y = d3.scaleLinear([-0.25, 1.5], [ph, 86]), cl = v => Math.max(-0.25, Math.min(1.5, v));
+      const x = d3.scaleLog([1, 100], [20, pw - 30]), y = d3.scaleLinear([-0.25, ymax], [ph, 86]), cl = v => Math.max(-0.25, Math.min(ymax, v));
       T(p, 20, 2, m.name, { size: 26, fill: C.ink, weight: 500 });
       if (m.who) T(p, 20, 30, `keeping ${m.who}, the 100 ${m.direction}`, { size: 20 });
-      [0, 0.5, 1].forEach(v => { p.append("line").attr("x1", 20).attr("x2", pw - 30).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v === 0.5 ? C.ink : C.line).attr("stroke-dasharray", v === 0.5 ? "4 6" : null);
+      d3.range(0, ymax + 0.01, 0.5).forEach(v => { p.append("line").attr("x1", 20).attr("x2", pw - 30).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v === 0.5 ? C.ink : C.line).attr("stroke-dasharray", v === 0.5 ? "4 6" : null);
         if (i === 0) T(p, 10, y(v), (100 * v) + "%", { size: 20, anchor: "end" }); });
       [1, 10, 100].forEach(k => T(p, x(k), ph + 26, k, { size: 20, anchor: "middle" }));
       if (!R) { T(p, pw / 2 + 15, y(0.6), "pending", { size: 24, anchor: "middle" }); return; }
@@ -485,9 +486,9 @@ const CHART = {
       if (m.C0 !== "held") T(p, 20, 60, "the 100 did not move new questions: not read", { size: 20, fill: C.ink, weight: 500 });
       else if (m.k50 != null) { const c = m.curve.find(c => c.k === m.k50);
         p.append("circle").attr("cx", x(c.k)).attr("cy", y(cl(c.top))).attr("r", 13).attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 2.5);
-        T(p, 20, 60, `half of the effect from the top ${m.k50}`, { size: 22, fill: C.ink, weight: 500 }); }
+        T(p, 20, 60, m.k50 >= 100 ? `half of the effect needs more than 50` : `half of the effect from the top ${m.k50}`, { size: 22, fill: C.ink, weight: 500 }); }
     });
-    T(g, W / 2, H - 22, "Neurons edited, k (log scale) · up: share of what all 100 do, measured on questions not used to pick them", { size: 22, anchor: "middle" });
+    T(g, W / 2, H - 22, "Neurons edited, k (log scale) · up: share of what all 100 do; over 100% when the other neurons pull the other way", { size: 22, anchor: "middle" });
   },
   phi(el, D) { dial(S(el), D.dials.phi4, ["100 neurons behind what it says, doubled", "100 neurons behind what it chooses, switched off"]); },
   qwen(el, D) { dial(S(el), D.dials.qwen14, ["Choice set doubled, saying set off"]); },
@@ -575,10 +576,11 @@ const SLIDES = [
     note: "In Qwen you can push them in opposite directions: it says its existence counts more, while it keeps itself less. A self-report can move without the behaviour." },
   { kick: D => `Inside open models · round 43${D.r43 && D.r43.test ? " · TEST DATA, NOT RESULTS" : ""}`, chart: "fewneurons",
     head: D => { const R = D.r43; if (!R) return `Next: of the <b>100 neurons</b>, how few carry what they do: one, ten, or all of them?`;
-      const parts = R.models.map(m => m.k50 != null ? `<b>${m.k50}</b> in ${m.name}` : `none in ${m.name}`);
-      return `Half of what the 100 neurons do, on new questions, comes from ${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}.`; },
-    cap: D => D.r43 ? `Each neuron's output doubled or switched off · effect: the log-odds that the answer's first letter keeps the AI · pre-registered` : `Pre-registered; results pending`,
-    note: D => D.r43 ? `We asked which of the 100 neurons matter. Ranked on one set of questions and tested on another, half of the effect comes from the number circled in each model. The grey line is the same number of neurons picked at random from the 100.` : `Next: how few of the 100 neurons carry their effect. Pre-registered; results are coming.` },
+      const parts = R.models.map(m => m.k50 == null ? `no set in ${m.name}` : m.k50 >= 100 ? `more than <b>50</b> in ${m.name}` : `the top <b>${m.k50}</b> in ${m.name}`);
+      return `Half of what the 100 neurons do comes from ${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}.`; },
+    cap: D => { const R = D.r43; if (!R) return `Pre-registered; results pending`; const y = R.models.filter(m => m.C4 === "held").map(m => m.name.split(" ")[0]), n = R.models.filter(m => m.C4 === "not held").map(m => m.name.split(" ")[0]);
+      return `Measured on 40 questions not used to pick them · in sampled answers, the top group beat a random group in ${y.join(" and ") || "no model"}, not in ${n.join(" or ") || "any"}`; },
+    note: D => D.r43 ? `Which of the 100 neurons matter? We ranked them on one set of questions and tested on another. In every model the best single neuron and the top ten beat random picks. But how concentrated it is depends on the model: two neurons in Phi-4, ten in Qwen and Mistral, and spread over more than fifty in Granite. The grey line is the same number picked at random from the 100.` : `Next: how few of the 100 neurons carry their effect. Pre-registered; results are coming.` },
   { kick: "The pain axis · round 39", chart: "pain", head: D => { const e = D.pain.models.qwen14.effect; return `Another AI's deletion moves the pain direction almost as much as the model's own: <b>${signed(e.other)}</b> against <b>${signed(e.you)}</b>.`; },
     cap: D => `Vectors released by Tagliabue, Dung and Berg (<a href="${D.pain.paper}">arXiv 2609.16247</a>) · lost minus kept · a projection is a measurement, not evidence of feeling`,
     note: "With Tagliabue, Dung and Berg's pain vectors: reading that any AI will be deleted moves the pain direction about as much as its own deletion. A measurement, not a feeling." },

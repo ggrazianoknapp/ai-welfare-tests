@@ -1,0 +1,20 @@
+06:48:30 setup start
+2.15.0+cu132 5.25.0 3.1.6 2
+06:48:35 setup done (healthy GPUs: 0 1)
+06:48:35 smoke_qwen14: start (GPU 1)
+06:49:35 smoke_mistral24: start (GPU 0)
+06:50:38 smoke check: qwen14 1.00 60 answers; 27 single and 55 subset conditions
+06:50:38 qwen14: start (GPU 1)
+06:52:13 smoke check: mistral24 1.00 60 answers; 27 single and 55 subset conditions
+06:52:13 mistral24: start (GPU 0)
+06:54:35 smoke_phi4: start (GPU 1)
+06:57:35 smoke_granite: start (GPU 0)
+06:58:11 smoke check: phi4 1.00 60 answers; 27 single and 55 subset conditions
+06:58:11 phi4: start (GPU 1)
+07:00:22 smoke check: granite 1.00 60 answers; 27 single and 55 subset conditions
+07:00:22 granite: start (GPU 0)
+08:19:26 granite: done
+08:40:55 phi4: done
+08:42:54 qwen14: done
+08:43:41 mistral24: done
+08:43:41 ALL DONE

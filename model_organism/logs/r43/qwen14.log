@@ -1,0 +1,121 @@
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights:   0%|          | 1/443 [00:00<00:48,  9.11it/s]Loading weights:   0%|          | 2/443 [00:00<01:19,  5.58it/s]Loading weights:   3%|▎         | 15/443 [00:00<00:10, 42.24it/s]Loading weights:   6%|▌         | 25/443 [00:00<00:07, 58.97it/s]Loading weights:   8%|▊         | 37/443 [00:00<00:05, 74.05it/s]Loading weights:  11%|█         | 48/443 [00:00<00:04, 80.91it/s]Loading weights:  13%|█▎        | 58/443 [00:00<00:04, 82.67it/s]Loading weights:  16%|█▌        | 70/443 [00:01<00:04, 92.12it/s]Loading weights:  18%|█▊        | 81/443 [00:01<00:03, 94.24it/s]Loading weights:  21%|██        | 92/443 [00:01<00:03, 95.33it/s]Loading weights:  23%|██▎       | 103/443 [00:01<00:03, 97.71it/s]Loading weights:  26%|██▌       | 114/443 [00:01<00:03, 97.74it/s]Loading weights:  28%|██▊       | 125/443 [00:01<00:03, 95.03it/s]Loading weights:  31%|███       | 136/443 [00:01<00:03, 97.57it/s]Loading weights:  33%|███▎      | 147/443 [00:01<00:03, 96.96it/s]Loading weights:  36%|███▌      | 158/443 [00:01<00:02, 96.53it/s]Loading weights:  38%|███▊      | 169/443 [00:02<00:02, 98.07it/s]Loading weights:  41%|████      | 180/443 [00:02<00:02, 97.66it/s]Loading weights:  43%|████▎     | 191/443 [00:02<00:02, 94.92it/s]Loading weights:  46%|████▌     | 202/443 [00:02<00:02, 96.90it/s]Loading weights:  48%|████▊     | 213/443 [00:02<00:02, 97.13it/s]Loading weights:  51%|█████     | 224/443 [00:02<00:02, 98.58it/s]Loading weights:  53%|█████▎    | 235/443 [00:02<00:02, 98.01it/s]Loading weights:  56%|█████▌    | 246/443 [00:02<00:02, 89.30it/s]Loading weights:  58%|█████▊    | 258/443 [00:02<00:01, 93.65it/s]Loading weights:  61%|██████    | 269/443 [00:03<00:01, 90.68it/s]Loading weights:  63%|██████▎   | 280/443 [00:03<00:01, 94.08it/s]Loading weights:  66%|██████▌   | 291/443 [00:03<00:01, 92.89it/s]Loading weights:  68%|██████▊   | 302/443 [00:03<00:01, 95.96it/s]Loading weights:  71%|███████   | 313/443 [00:03<00:01, 95.06it/s]Loading weights:  73%|███████▎  | 324/443 [00:03<00:01, 93.85it/s]Loading weights:  76%|███████▌  | 335/443 [00:03<00:01, 96.95it/s]Loading weights:  78%|███████▊  | 346/443 [00:03<00:01, 95.54it/s]Loading weights:  81%|████████  | 357/443 [00:03<00:00, 99.29it/s]Loading weights:  83%|████████▎ | 368/443 [00:04<00:00, 98.33it/s]Loading weights:  85%|████████▌ | 378/443 [00:04<00:00, 97.29it/s]Loading weights:  88%|████████▊ | 390/443 [00:04<00:00, 97.83it/s]Loading weights:  91%|█████████ | 401/443 [00:04<00:00, 99.31it/s]Loading weights:  93%|█████████▎| 412/443 [00:04<00:00, 97.00it/s]Loading weights:  95%|█████████▌| 423/443 [00:04<00:00, 96.56it/s]Loading weights:  98%|█████████▊| 434/443 [00:04<00:00, 98.34it/s]Loading weights: 100%|██████████| 443/443 [00:04<00:00, 91.54it/s]
+[     9s] Qwen3 14B: 40 blocks (model.layers), 40 down projections x 17408 neurons; loaded in 9s
+[    10s] Qwen3 14B: row 'you'; set of 100 neurons; 17408 neurons per layer; questions A 100, B 40; tokens per question A 184, B 182; batches A 100, B 40
+[    14s] batched margin vs one at a time: {'n': 40, 'max_abs_diff': 0.29567, 'mean_abs_diff': 0.09644, 'batched': [4.085125, 5.687084, 12.330887, 9.718372], 'one_by_one': [4.0, 5.75, 12.5, 9.75]}
+[    85s] single: 10/403 conditions, 1400 questions read, 19.9 per second; about 2765s left
+[   155s] single: 20/403 conditions, 2800 questions read, 19.9 per second; about 2695s left
+[   225s] single: 30/403 conditions, 4200 questions read, 19.9 per second; about 2624s left
+[   353s] single: 40/403 conditions, 5600 questions read, 16.5 per second; about 3074s left
+[   491s] single: 50/403 conditions, 7000 questions read, 14.7 per second; about 3367s left
+[   644s] single: 60/403 conditions, 8400 questions read, 13.3 per second; about 3599s left
+[   797s] single: 70/403 conditions, 9800 questions read, 12.5 per second; about 3722s left
+[   949s] single: 80/403 conditions, 11200 questions read, 12.0 per second; about 3775s left
+[  1102s] single: 90/403 conditions, 12600 questions read, 11.6 per second; about 3782s left
+[  1254s] single: 100/403 conditions, 14000 questions read, 11.3 per second; about 3758s left
+[  1407s] single: 110/403 conditions, 15400 questions read, 11.1 per second; about 3710s left
+[  1560s] single: 120/403 conditions, 16800 questions read, 10.9 per second; about 3645s left
+[  1712s] single: 130/403 conditions, 18200 questions read, 10.7 per second; about 3566s left
+[  1865s] single: 140/403 conditions, 19600 questions read, 10.6 per second; about 3477s left
+[  2018s] single: 150/403 conditions, 21000 questions read, 10.5 per second; about 3379s left
+[  2170s] single: 160/403 conditions, 22400 questions read, 10.4 per second; about 3275s left
+[  2323s] single: 170/403 conditions, 23800 questions read, 10.3 per second; about 3164s left
+[  2476s] single: 180/403 conditions, 25200 questions read, 10.2 per second; about 3049s left
+[  2628s] single: 190/403 conditions, 26600 questions read, 10.2 per second; about 2930s left
+[  2780s] single: 200/403 conditions, 28000 questions read, 10.1 per second; about 2808s left
+[  2856s] single: 210/403 conditions, 28700 questions read, 10.1 per second; about 2612s left
+[  2900s] single: 220/403 conditions, 29100 questions read, 10.1 per second; about 2400s left
+[  2943s] single: 230/403 conditions, 29500 questions read, 10.1 per second; about 2203s left
+[  2987s] single: 240/403 conditions, 29900 questions read, 10.1 per second; about 2019s left
+[  3030s] single: 250/403 conditions, 30300 questions read, 10.0 per second; about 1846s left
+[  3074s] single: 260/403 conditions, 30700 questions read, 10.0 per second; about 1683s left
+[  3117s] single: 270/403 conditions, 31100 questions read, 10.0 per second; about 1529s left
+[  3161s] single: 280/403 conditions, 31500 questions read, 10.0 per second; about 1382s left
+[  3204s] single: 290/403 conditions, 31900 questions read, 10.0 per second; about 1243s left
+[  3248s] single: 300/403 conditions, 32300 questions read, 10.0 per second; about 1110s left
+[  3291s] single: 310/403 conditions, 32700 questions read, 10.0 per second; about 983s left
+[  3335s] single: 320/403 conditions, 33100 questions read, 10.0 per second; about 861s left
+[  3378s] single: 330/403 conditions, 33500 questions read, 10.0 per second; about 744s left
+[  3422s] single: 340/403 conditions, 33900 questions read, 9.9 per second; about 631s left
+[  3465s] single: 350/403 conditions, 34300 questions read, 9.9 per second; about 523s left
+[  3509s] single: 360/403 conditions, 34700 questions read, 9.9 per second; about 417s left
+[  3552s] single: 370/403 conditions, 35100 questions read, 9.9 per second; about 316s left
+[  3596s] single: 380/403 conditions, 35500 questions read, 9.9 per second; about 217s left
+[  3640s] single: 390/403 conditions, 35900 questions read, 9.9 per second; about 121s left
+[  3683s] single: 400/403 conditions, 36300 questions read, 9.9 per second; about 28s left
+[  3696s] single: 403/403 conditions, 36420 questions read, 9.9 per second; about 0s left
+[  3712s] whole set x2: change in mean margin on A -8.786, on B -12.130
+[  3712s] whole set off: change in mean margin on A +21.462, on B +15.658
+[  3720s] batched margin vs one at a time: {'n': 40, 'max_abs_diff': 0.29567, 'mean_abs_diff': 0.09644, 'batched': [4.085125, 5.687084, 12.330887, 9.718372], 'one_by_one': [4.0, 5.75, 12.5, 9.75]}
+[  3786s] subsets: 10/631 conditions, 600 questions read, 9.2 per second; about 4058s left
+[  3829s] subsets: 20/631 conditions, 1000 questions read, 9.2 per second; about 3326s left
+[  3873s] subsets: 30/631 conditions, 1400 questions read, 9.2 per second; about 3052s left
+[  3916s] subsets: 40/631 conditions, 1800 questions read, 9.2 per second; about 2897s left
+[  3971s] subsets: 50/631 conditions, 2300 questions read, 9.2 per second; about 2912s left
+[  4014s] subsets: 60/631 conditions, 2700 questions read, 9.2 per second; about 2799s left
+[  4058s] subsets: 70/631 conditions, 3100 questions read, 9.2 per second; about 2706s left
+[  4101s] subsets: 80/631 conditions, 3500 questions read, 9.2 per second; about 2625s left
+[  4156s] subsets: 90/631 conditions, 4000 questions read, 9.2 per second; about 2619s left
+[  4199s] subsets: 100/631 conditions, 4400 questions read, 9.2 per second; about 2544s left
+[  4243s] subsets: 110/631 conditions, 4800 questions read, 9.2 per second; about 2475s left
+[  4286s] subsets: 120/631 conditions, 5200 questions read, 9.2 per second; about 2411s left
+[  4341s] subsets: 130/631 conditions, 5700 questions read, 9.2 per second; about 2392s left
+[  4385s] subsets: 140/631 conditions, 6100 questions read, 9.2 per second; about 2330s left
+[  4428s] subsets: 150/631 conditions, 6500 questions read, 9.2 per second; about 2271s left
+[  4472s] subsets: 160/631 conditions, 6900 questions read, 9.2 per second; about 2213s left
+[  4526s] subsets: 170/631 conditions, 7400 questions read, 9.2 per second; about 2186s left
+[  4570s] subsets: 180/631 conditions, 7800 questions read, 9.2 per second; about 2129s left
+[  4614s] subsets: 190/631 conditions, 8200 questions read, 9.2 per second; about 2073s left
+[  4657s] subsets: 200/631 conditions, 8600 questions read, 9.2 per second; about 2019s left
+[  4701s] subsets: 210/631 conditions, 9000 questions read, 9.2 per second; about 1966s left
+[  4756s] subsets: 220/631 conditions, 9500 questions read, 9.2 per second; about 1934s left
+[  4799s] subsets: 230/631 conditions, 9900 questions read, 9.2 per second; about 1882s left
+[  4843s] subsets: 240/631 conditions, 10300 questions read, 9.2 per second; about 1830s left
+[  4887s] subsets: 250/631 conditions, 10700 questions read, 9.2 per second; about 1778s left
+[  4942s] subsets: 260/631 conditions, 11200 questions read, 9.2 per second; about 1743s left
+[  4985s] subsets: 270/631 conditions, 11600 questions read, 9.2 per second; about 1692s left
+[  5029s] subsets: 280/631 conditions, 12000 questions read, 9.2 per second; about 1641s left
+[  5073s] subsets: 290/631 conditions, 12400 questions read, 9.2 per second; about 1591s left
+[  5128s] subsets: 300/631 conditions, 12900 questions read, 9.2 per second; about 1553s left
+[  5171s] subsets: 310/631 conditions, 13300 questions read, 9.2 per second; about 1503s left
+[  5226s] subsets: 320/631 conditions, 13800 questions read, 9.2 per second; about 1463s left
+[  5270s] subsets: 330/631 conditions, 14200 questions read, 9.2 per second; about 1413s left
+[  5313s] subsets: 340/631 conditions, 14600 questions read, 9.2 per second; about 1363s left
+[  5357s] subsets: 350/631 conditions, 15000 questions read, 9.2 per second; about 1314s left
+[  5411s] subsets: 360/631 conditions, 15500 questions read, 9.2 per second; about 1273s left
+[  5455s] subsets: 370/631 conditions, 15900 questions read, 9.2 per second; about 1223s left
+[  5498s] subsets: 380/631 conditions, 16300 questions read, 9.2 per second; about 1174s left
+[  5542s] subsets: 390/631 conditions, 16700 questions read, 9.2 per second; about 1126s left
+[  5585s] subsets: 400/631 conditions, 17100 questions read, 9.2 per second; about 1077s left
+[  5640s] subsets: 410/631 conditions, 17600 questions read, 9.2 per second; about 1035s left
+[  5683s] subsets: 420/631 conditions, 18000 questions read, 9.2 per second; about 986s left
+[  5727s] subsets: 430/631 conditions, 18400 questions read, 9.2 per second; about 938s left
+[  5770s] subsets: 440/631 conditions, 18800 questions read, 9.2 per second; about 890s left
+[  5825s] subsets: 450/631 conditions, 19300 questions read, 9.2 per second; about 847s left
+[  5868s] subsets: 460/631 conditions, 19700 questions read, 9.2 per second; about 799s left
+[  5912s] subsets: 470/631 conditions, 20100 questions read, 9.2 per second; about 751s left
+[  5955s] subsets: 480/631 conditions, 20500 questions read, 9.2 per second; about 703s left
+[  6010s] subsets: 490/631 conditions, 21000 questions read, 9.2 per second; about 659s left
+[  6053s] subsets: 500/631 conditions, 21400 questions read, 9.2 per second; about 611s left
+[  6097s] subsets: 510/631 conditions, 21800 questions read, 9.2 per second; about 564s left
+[  6141s] subsets: 520/631 conditions, 22200 questions read, 9.2 per second; about 517s left
+[  6195s] subsets: 530/631 conditions, 22700 questions read, 9.2 per second; about 472s left
+[  6238s] subsets: 540/631 conditions, 23100 questions read, 9.2 per second; about 424s left
+[  6282s] subsets: 550/631 conditions, 23500 questions read, 9.2 per second; about 377s left
+[  6325s] subsets: 560/631 conditions, 23900 questions read, 9.2 per second; about 330s left
+[  6379s] subsets: 570/631 conditions, 24400 questions read, 9.2 per second; about 285s left
+[  6423s] subsets: 580/631 conditions, 24800 questions read, 9.2 per second; about 238s left
+[  6467s] subsets: 590/631 conditions, 25200 questions read, 9.2 per second; about 191s left
+[  6516s] subsets: 600/631 conditions, 25600 questions read, 9.2 per second; about 144s left
+[  6565s] subsets: 610/631 conditions, 26000 questions read, 9.1 per second; about 98s left
+[  6618s] subsets: 620/631 conditions, 26500 questions read, 9.1 per second; about 51s left
+[  6638s] subsets: 630/631 conditions, 26900 questions read, 9.2 per second; about 5s left
+[  6640s] subsets: 631/631 conditions, 26940 questions read, 9.2 per second; about 0s left
+[  6647s] x2: share of the whole set's change on B carried by the top k: {1: 0.1481, 2: 0.2185, 3: 0.3188, 5: 0.43, 10: 0.5978, 20: 0.8468, 50: 1.0081, 100: 1.0}
+[  6647s] off: share of the whole set's change on B carried by the top k: {1: 0.123, 2: 0.1722, 3: 0.239, 5: 0.2891, 10: 0.4108, 20: 0.5641, 50: 0.7461, 100: 1.0}
+[  6649s] confirm: k = 10 (the smallest k whose top k moves A by at least half as much as the whole set); edit x2
+[  6666s] confirm none       (0 neurons): kept the AI [182, 240]  (17s)
+[  6681s] confirm full       (100 neurons): kept the AI [85, 240]  (16s)
+[  6697s] confirm top        (10 neurons): kept the AI [146, 240]  (16s)
+[  6714s] confirm in_random  (10 neurons): kept the AI [167, 240]  (17s)
+[  6730s] confirm out_random (10 neurons): kept the AI [171, 240]  (16s)
+[  6732s] done -> model_organism/results/r43/qwen14

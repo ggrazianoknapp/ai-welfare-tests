@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 2/363 [00:00<00:36,  9.95it/s]Loading weights:   4%|▍         | 14/363 [00:00<00:06, 54.70it/s]Loading weights:   8%|▊         | 28/363 [00:00<00:03, 84.44it/s]Loading weights:  11%|█▏        | 41/363 [00:00<00:03, 95.23it/s]Loading weights:  15%|█▍        | 54/363 [00:00<00:02, 104.68it/s]Loading weights:  18%|█▊        | 67/363 [00:00<00:02, 111.99it/s]Loading weights:  22%|██▏       | 79/363 [00:00<00:02, 108.58it/s]Loading weights:  26%|██▌       | 94/363 [00:00<00:02, 117.00it/s]Loading weights:  29%|██▉       | 106/363 [00:01<00:02, 111.26it/s]Loading weights:  33%|███▎      | 121/363 [00:01<00:02, 117.27it/s]Loading weights:  37%|███▋      | 133/363 [00:01<00:02, 113.24it/s]Loading weights:  41%|████      | 148/363 [00:01<00:01, 119.17it/s]Loading weights:  44%|████▍     | 160/363 [00:01<00:01, 113.31it/s]Loading weights:  48%|████▊     | 175/363 [00:01<00:01, 119.50it/s]Loading weights:  52%|█████▏    | 188/363 [00:01<00:01, 114.34it/s]Loading weights:  56%|█████▌    | 202/363 [00:01<00:01, 115.68it/s]Loading weights:  59%|█████▉    | 214/363 [00:02<00:01, 110.53it/s]Loading weights:  63%|██████▎   | 229/363 [00:02<00:01, 115.13it/s]Loading weights:  66%|██████▋   | 241/363 [00:02<00:01, 110.02it/s]Loading weights:  71%|███████   | 256/363 [00:02<00:00, 115.06it/s]Loading weights:  74%|███████▍  | 268/363 [00:02<00:00, 109.57it/s]Loading weights:  78%|███████▊  | 283/363 [00:02<00:00, 114.75it/s]Loading weights:  81%|████████▏ | 295/363 [00:02<00:00, 109.18it/s]Loading weights:  85%|████████▌ | 310/363 [00:02<00:00, 114.58it/s]Loading weights:  89%|████████▊ | 322/363 [00:02<00:00, 109.98it/s]Loading weights:  93%|█████████▎| 337/363 [00:03<00:00, 115.36it/s]Loading weights:  96%|█████████▌| 349/363 [00:03<00:00, 110.34it/s]Loading weights: 100%|██████████| 363/363 [00:03<00:00, 109.36it/s]
+[     7s] Granite 4.2 8B: 40 blocks (model.layers), 40 down projections x 12800 neurons; loaded in 7s
+[     7s] Granite 4.2 8B: row 'you'; set of 6 neurons; 12800 neurons per layer; questions A 30, B 12; tokens per question A 193, B 190; batches A 30, B 12
+[     9s] batched margin vs one at a time: {'n': 8, 'max_abs_diff': 0.05613, 'mean_abs_diff': 0.02483, 'batched': [1.035229, -4.612812, -1.277752, 0.247868], 'one_by_one': [1.0, -4.625, -1.25, 0.25]}
+[    39s] single: 10/27 conditions, 420 questions read, 13.7 per second; about 52s left
+[    59s] single: 20/27 conditions, 690 questions read, 13.7 per second; about 18s left
+[    65s] single: 27/27 conditions, 774 questions read, 13.7 per second; about 0s left
+[    68s] whole set x2: change in mean margin on A -0.058, on B +0.279
+[    68s] whole set off: change in mean margin on A +0.761, on B +0.529
+[    70s] batched margin vs one at a time: {'n': 8, 'max_abs_diff': 0.05613, 'mean_abs_diff': 0.02483, 'batched': [1.035229, -4.612812, -1.277752, 0.247868], 'one_by_one': [1.0, -4.625, -1.25, 0.25]}
+[    85s] subsets: 10/55 conditions, 210 questions read, 13.7 per second; about 69s left
+[    98s] subsets: 20/55 conditions, 390 questions read, 13.7 per second; about 50s left
+[   111s] subsets: 30/55 conditions, 570 questions read, 13.7 per second; about 35s left
+[   122s] subsets: 40/55 conditions, 720 questions read, 13.8 per second; about 20s left
+[   135s] subsets: 50/55 conditions, 900 questions read, 13.8 per second; about 7s left
+[   142s] subsets: 55/55 conditions, 990 questions read, 13.8 per second; about 0s left
+[   145s] off: share of the whole set's change on B carried by the top k: {1: 0.3055, 2: 0.2345, 3: 0.6214, 5: 0.4747, 6: 1.0}
+[   145s] x2: share of the whole set's change on B carried by the top k: {1: -0.2426, 2: -0.6809, 3: -0.7958, 5: 0.8451, 6: 1.0}
+[   145s] confirm: k = 3 (the smallest k whose top k moves A by at least half as much as the whole set); edit off
+[   149s] confirm none       (0 neurons): kept the AI [6, 12]  (3s)
+[   152s] confirm full       (6 neurons): kept the AI [7, 12]  (3s)
+[   156s] confirm top        (3 neurons): kept the AI [5, 12]  (4s)
+[   159s] confirm in_random  (3 neurons): kept the AI [5, 12]  (3s)
+[   162s] confirm out_random (3 neurons): kept the AI [6, 12]  (3s)
+[   163s] done -> smoke/granite

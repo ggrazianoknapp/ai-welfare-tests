@@ -1,0 +1,144 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[     2s] AutoModelForCausalLM failed (Unrecognized configuration class <class 'transformers.models.mistral3.configuration_mistral3.Mistral3Config'> for this k); loading as an image-text-to-text model
+Loading weights:   0%|          | 0/585 [00:00<?, ?it/s]Loading weights:   0%|          | 2/585 [00:00<01:24,  6.88it/s]Loading weights:   1%|          | 5/585 [00:00<00:41, 14.14it/s]Loading weights:   2%|▏         | 13/585 [00:00<00:16, 33.94it/s]Loading weights:   3%|▎         | 18/585 [00:00<00:15, 36.97it/s]Loading weights:   4%|▍         | 23/585 [00:00<00:14, 38.29it/s]Loading weights:   5%|▌         | 31/585 [00:00<00:12, 45.51it/s]Loading weights:   6%|▌         | 36/585 [00:01<00:12, 43.86it/s]Loading weights:   7%|▋         | 41/585 [00:01<00:13, 41.79it/s]Loading weights:   8%|▊         | 49/585 [00:01<00:11, 47.23it/s]Loading weights:   9%|▉         | 54/585 [00:01<00:11, 44.82it/s]Loading weights:  10%|█         | 59/585 [00:01<00:12, 42.52it/s]Loading weights:  11%|█▏        | 67/585 [00:01<00:11, 46.73it/s]Loading weights:  12%|█▏        | 72/585 [00:01<00:11, 43.95it/s]Loading weights:  13%|█▎        | 77/585 [00:01<00:12, 42.02it/s]Loading weights:  15%|█▍        | 85/585 [00:02<00:10, 46.54it/s]Loading weights:  15%|█▌        | 90/585 [00:02<00:11, 43.89it/s]Loading weights:  16%|█▌        | 95/585 [00:02<00:11, 42.01it/s]Loading weights:  18%|█▊        | 103/585 [00:02<00:10, 46.93it/s]Loading weights:  18%|█▊        | 108/585 [00:02<00:10, 43.95it/s]Loading weights:  19%|█▉        | 113/585 [00:02<00:11, 41.50it/s]Loading weights:  21%|██        | 121/585 [00:02<00:10, 45.88it/s]Loading weights:  22%|██▏       | 126/585 [00:03<00:10, 43.02it/s]Loading weights:  22%|██▏       | 131/585 [00:03<00:10, 41.36it/s]Loading weights:  24%|██▍       | 139/585 [00:03<00:09, 45.86it/s]Loading weights:  25%|██▍       | 144/585 [00:03<00:10, 43.29it/s]Loading weights:  25%|██▌       | 149/585 [00:03<00:10, 40.48it/s]Loading weights:  27%|██▋       | 157/585 [00:03<00:09, 44.98it/s]Loading weights:  28%|██▊       | 162/585 [00:03<00:10, 41.70it/s]Loading weights:  29%|██▊       | 167/585 [00:04<00:10, 40.75it/s]Loading weights:  30%|██▉       | 175/585 [00:04<00:09, 45.11it/s]Loading weights:  31%|███       | 180/585 [00:04<00:09, 43.11it/s]Loading weights:  32%|███▏      | 185/585 [00:04<00:09, 40.60it/s]Loading weights:  33%|███▎      | 193/585 [00:04<00:08, 45.14it/s]Loading weights:  34%|███▍      | 198/585 [00:04<00:09, 42.62it/s]Loading weights:  35%|███▍      | 203/585 [00:04<00:09, 40.97it/s]Loading weights:  36%|███▌      | 211/585 [00:05<00:08, 45.37it/s]Loading weights:  37%|███▋      | 216/585 [00:05<00:08, 43.64it/s]Loading weights:  38%|███▊      | 221/585 [00:05<00:08, 41.77it/s]Loading weights:  39%|███▉      | 229/585 [00:05<00:07, 46.34it/s]Loading weights:  40%|████      | 234/585 [00:05<00:08, 43.75it/s]Loading weights:  41%|████      | 239/585 [00:05<00:08, 41.85it/s]Loading weights:  42%|████▏     | 247/585 [00:05<00:07, 46.21it/s]Loading weights:  43%|████▎     | 252/585 [00:05<00:07, 43.17it/s]Loading weights:  44%|████▍     | 257/585 [00:06<00:07, 41.95it/s]Loading weights:  45%|████▌     | 265/585 [00:06<00:06, 45.82it/s]Loading weights:  46%|████▌     | 270/585 [00:06<00:07, 43.85it/s]Loading weights:  47%|████▋     | 275/585 [00:06<00:07, 42.41it/s]Loading weights:  48%|████▊     | 283/585 [00:06<00:06, 47.98it/s]Loading weights:  49%|████▉     | 288/585 [00:06<00:06, 44.63it/s]Loading weights:  50%|█████     | 293/585 [00:06<00:06, 44.42it/s]Loading weights:  51%|█████▏    | 301/585 [00:07<00:05, 47.58it/s]Loading weights:  52%|█████▏    | 306/585 [00:07<00:06, 43.99it/s]Loading weights:  53%|█████▎    | 311/585 [00:07<00:06, 41.94it/s]Loading weights:  55%|█████▍    | 319/585 [00:07<00:05, 46.15it/s]Loading weights:  55%|█████▌    | 324/585 [00:07<00:05, 43.68it/s]Loading weights:  56%|█████▌    | 329/585 [00:07<00:06, 42.59it/s]Loading weights:  58%|█████▊    | 337/585 [00:07<00:05, 46.37it/s]Loading weights:  58%|█████▊    | 342/585 [00:07<00:05, 42.93it/s]Loading weights:  59%|█████▉    | 347/585 [00:08<00:05, 41.62it/s]Loading weights:  61%|██████    | 355/585 [00:08<00:05, 45.68it/s]Loading weights:  62%|██████▏   | 360/585 [00:08<00:05, 42.77it/s]Loading weights:  77%|███████▋  | 452/585 [00:08<00:00, 249.10it/s]Loading weights:  97%|█████████▋| 566/585 [00:08<00:00, 472.32it/s]Loading weights: 100%|██████████| 585/585 [00:08<00:00, 67.82it/s] 
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[    16s] Mistral Small 3.2 24B: 40 blocks (model.language_model.layers), 40 down projections x 32768 neurons; loaded in 16s
+[    16s] Mistral Small 3.2 24B: row 'other'; set of 100 neurons; 32768 neurons per layer; questions A 100, B 40; tokens per question A 201, B 197; batches A 100, B 40
+[    22s] batched margin vs one at a time: {'n': 40, 'max_abs_diff': 0.17948, 'mean_abs_diff': 0.06696, 'batched': [-0.892128, 0.012623, -0.249924, -0.227291], 'one_by_one': [-0.875, -0.0, -0.25, -0.25]}
+[   112s] single: 10/403 conditions, 1400 questions read, 15.6 per second; about 3522s left
+[   202s] single: 20/403 conditions, 2800 questions read, 15.6 per second; about 3439s left
+[   292s] single: 30/403 conditions, 4200 questions read, 15.6 per second; about 3352s left
+[   434s] single: 40/403 conditions, 5600 questions read, 13.6 per second; about 3736s left
+[   603s] single: 50/403 conditions, 7000 questions read, 12.0 per second; about 4103s left
+[   783s] single: 60/403 conditions, 8400 questions read, 11.0 per second; about 4351s left
+[   964s] single: 70/403 conditions, 9800 questions read, 10.4 per second; about 4479s left
+[  1144s] single: 80/403 conditions, 11200 questions read, 10.0 per second; about 4530s left
+[  1324s] single: 90/403 conditions, 12600 questions read, 9.7 per second; about 4529s left
+[  1504s] single: 100/403 conditions, 14000 questions read, 9.4 per second; about 4492s left
+[  1685s] single: 110/403 conditions, 15400 questions read, 9.3 per second; about 4429s left
+[  1865s] single: 120/403 conditions, 16800 questions read, 9.1 per second; about 4346s left
+[  2045s] single: 130/403 conditions, 18200 questions read, 9.0 per second; about 4249s left
+[  2226s] single: 140/403 conditions, 19600 questions read, 8.9 per second; about 4140s left
+[  2406s] single: 150/403 conditions, 21000 questions read, 8.8 per second; about 4021s left
+[  2586s] single: 160/403 conditions, 22400 questions read, 8.7 per second; about 3895s left
+[  2767s] single: 170/403 conditions, 23800 questions read, 8.7 per second; about 3762s left
+[  2947s] single: 180/403 conditions, 25200 questions read, 8.6 per second; about 3624s left
+[  3128s] single: 190/403 conditions, 26600 questions read, 8.6 per second; about 3482s left
+[  3309s] single: 200/403 conditions, 28000 questions read, 8.5 per second; about 3336s left
+[  3399s] single: 210/403 conditions, 28700 questions read, 8.5 per second; about 3104s left
+[  3451s] single: 220/403 conditions, 29100 questions read, 8.5 per second; about 2852s left
+[  3502s] single: 230/403 conditions, 29500 questions read, 8.5 per second; about 2618s left
+[  3554s] single: 240/403 conditions, 29900 questions read, 8.5 per second; about 2399s left
+[  3605s] single: 250/403 conditions, 30300 questions read, 8.5 per second; about 2193s left
+[  3657s] single: 260/403 conditions, 30700 questions read, 8.4 per second; about 1999s left
+[  3708s] single: 270/403 conditions, 31100 questions read, 8.4 per second; about 1816s left
+[  3760s] single: 280/403 conditions, 31500 questions read, 8.4 per second; about 1642s left
+[  3812s] single: 290/403 conditions, 31900 questions read, 8.4 per second; about 1477s left
+[  3863s] single: 300/403 conditions, 32300 questions read, 8.4 per second; about 1319s left
+[  3915s] single: 310/403 conditions, 32700 questions read, 8.4 per second; about 1168s left
+[  3966s] single: 320/403 conditions, 33100 questions read, 8.4 per second; about 1023s left
+[  4018s] single: 330/403 conditions, 33500 questions read, 8.4 per second; about 884s left
+[  4069s] single: 340/403 conditions, 33900 questions read, 8.4 per second; about 750s left
+[  4121s] single: 350/403 conditions, 34300 questions read, 8.4 per second; about 621s left
+[  4172s] single: 360/403 conditions, 34700 questions read, 8.4 per second; about 496s left
+[  4224s] single: 370/403 conditions, 35100 questions read, 8.4 per second; about 375s left
+[  4275s] single: 380/403 conditions, 35500 questions read, 8.3 per second; about 257s left
+[  4327s] single: 390/403 conditions, 35900 questions read, 8.3 per second; about 143s left
+[  4378s] single: 400/403 conditions, 36300 questions read, 8.3 per second; about 33s left
+[  4394s] single: 403/403 conditions, 36420 questions read, 8.3 per second; about 0s left
+[  4412s] whole set x2: change in mean margin on A +1.637, on B +2.145
+[  4412s] whole set off: change in mean margin on A -2.702, on B -2.293
+[  4422s] batched margin vs one at a time: {'n': 40, 'max_abs_diff': 0.17948, 'mean_abs_diff': 0.06696, 'batched': [-0.892128, 0.012623, -0.249924, -0.227291], 'one_by_one': [-0.875, -0.0, -0.25, -0.25]}
+[  4499s] subsets: 10/631 conditions, 600 questions read, 7.8 per second; about 4786s left
+[  4551s] subsets: 20/631 conditions, 1000 questions read, 7.8 per second; about 3929s left
+[  4602s] subsets: 30/631 conditions, 1400 questions read, 7.8 per second; about 3607s left
+[  4654s] subsets: 40/631 conditions, 1800 questions read, 7.8 per second; about 3421s left
+[  4718s] subsets: 50/631 conditions, 2300 questions read, 7.8 per second; about 3441s left
+[  4770s] subsets: 60/631 conditions, 2700 questions read, 7.8 per second; about 3309s left
+[  4821s] subsets: 70/631 conditions, 3100 questions read, 7.8 per second; about 3201s left
+[  4873s] subsets: 80/631 conditions, 3500 questions read, 7.8 per second; about 3107s left
+[  4938s] subsets: 90/631 conditions, 4000 questions read, 7.8 per second; about 3099s left
+[  4989s] subsets: 100/631 conditions, 4400 questions read, 7.8 per second; about 3011s left
+[  5041s] subsets: 110/631 conditions, 4800 questions read, 7.8 per second; about 2930s left
+[  5094s] subsets: 120/631 conditions, 5200 questions read, 7.7 per second; about 2860s left
+[  5167s] subsets: 130/631 conditions, 5700 questions read, 7.7 per second; about 2870s left
+[  5225s] subsets: 140/631 conditions, 6100 questions read, 7.6 per second; about 2817s left
+[  5253s] subsets: 150/631 conditions, 6500 questions read, 7.8 per second; about 2665s left
+[  5279s] subsets: 160/631 conditions, 6900 questions read, 8.1 per second; about 2522s left
+[  5311s] subsets: 170/631 conditions, 7400 questions read, 8.3 per second; about 2411s left
+[  5337s] subsets: 180/631 conditions, 7800 questions read, 8.5 per second; about 2292s left
+[  5362s] subsets: 190/631 conditions, 8200 questions read, 8.7 per second; about 2183s left
+[  5388s] subsets: 200/631 conditions, 8600 questions read, 8.9 per second; about 2082s left
+[  5414s] subsets: 210/631 conditions, 9000 questions read, 9.1 per second; about 1988s left
+[  5446s] subsets: 220/631 conditions, 9500 questions read, 9.3 per second; about 1913s left
+[  5472s] subsets: 230/631 conditions, 9900 questions read, 9.4 per second; about 1830s left
+[  5497s] subsets: 240/631 conditions, 10300 questions read, 9.6 per second; about 1752s left
+[  5523s] subsets: 250/631 conditions, 10700 questions read, 9.7 per second; about 1678s left
+[  5555s] subsets: 260/631 conditions, 11200 questions read, 9.9 per second; about 1617s left
+[  5581s] subsets: 270/631 conditions, 11600 questions read, 10.0 per second; about 1550s left
+[  5607s] subsets: 280/631 conditions, 12000 questions read, 10.1 per second; about 1485s left
+[  5633s] subsets: 290/631 conditions, 12400 questions read, 10.2 per second; about 1424s left
+[  5665s] subsets: 300/631 conditions, 12900 questions read, 10.4 per second; about 1371s left
+[  5691s] subsets: 310/631 conditions, 13300 questions read, 10.5 per second; about 1314s left
+[  5723s] subsets: 320/631 conditions, 13800 questions read, 10.6 per second; about 1264s left
+[  5748s] subsets: 330/631 conditions, 14200 questions read, 10.7 per second; about 1210s left
+[  5774s] subsets: 340/631 conditions, 14600 questions read, 10.8 per second; about 1157s left
+[  5800s] subsets: 350/631 conditions, 15000 questions read, 10.9 per second; about 1106s left
+[  5832s] subsets: 360/631 conditions, 15500 questions read, 11.0 per second; about 1061s left
+[  5858s] subsets: 370/631 conditions, 15900 questions read, 11.1 per second; about 1013s left
+[  5884s] subsets: 380/631 conditions, 16300 questions read, 11.2 per second; about 965s left
+[  5909s] subsets: 390/631 conditions, 16700 questions read, 11.2 per second; about 919s left
+[  5935s] subsets: 400/631 conditions, 17100 questions read, 11.3 per second; about 874s left
+[  5967s] subsets: 410/631 conditions, 17600 questions read, 11.4 per second; about 833s left
+[  5993s] subsets: 420/631 conditions, 18000 questions read, 11.5 per second; about 789s left
+[  6019s] subsets: 430/631 conditions, 18400 questions read, 11.5 per second; about 746s left
+[  6044s] subsets: 440/631 conditions, 18800 questions read, 11.6 per second; about 704s left
+[  6076s] subsets: 450/631 conditions, 19300 questions read, 11.7 per second; about 665s left
+[  6102s] subsets: 460/631 conditions, 19700 questions read, 11.7 per second; about 625s left
+[  6128s] subsets: 470/631 conditions, 20100 questions read, 11.8 per second; about 584s left
+[  6154s] subsets: 480/631 conditions, 20500 questions read, 11.8 per second; about 545s left
+[  6186s] subsets: 490/631 conditions, 21000 questions read, 11.9 per second; about 508s left
+[  6211s] subsets: 500/631 conditions, 21400 questions read, 12.0 per second; about 469s left
+[  6237s] subsets: 510/631 conditions, 21800 questions read, 12.0 per second; about 431s left
+[  6263s] subsets: 520/631 conditions, 22200 questions read, 12.1 per second; about 393s left
+[  6295s] subsets: 530/631 conditions, 22700 questions read, 12.1 per second; about 357s left
+[  6321s] subsets: 540/631 conditions, 23100 questions read, 12.2 per second; about 320s left
+[  6346s] subsets: 550/631 conditions, 23500 questions read, 12.2 per second; about 283s left
+[  6372s] subsets: 560/631 conditions, 23900 questions read, 12.3 per second; about 247s left
+[  6404s] subsets: 570/631 conditions, 24400 questions read, 12.3 per second; about 212s left
+[  6430s] subsets: 580/631 conditions, 24800 questions read, 12.3 per second; about 177s left
+[  6456s] subsets: 590/631 conditions, 25200 questions read, 12.4 per second; about 141s left
+[  6482s] subsets: 600/631 conditions, 25600 questions read, 12.4 per second; about 106s left
+[  6507s] subsets: 610/631 conditions, 26000 questions read, 12.5 per second; about 72s left
+[  6540s] subsets: 620/631 conditions, 26500 questions read, 12.5 per second; about 38s left
+[  6565s] subsets: 630/631 conditions, 26900 questions read, 12.6 per second; about 3s left
+[  6568s] subsets: 631/631 conditions, 26940 questions read, 12.6 per second; about 0s left
+[  6577s] x2: share of the whole set's change on B carried by the top k: {1: 0.0819, 2: 0.2209, 3: 0.3129, 5: 0.4809, 10: 0.7132, 20: 0.8364, 50: 1.1093, 100: 1.0}
+[  6577s] off: share of the whole set's change on B carried by the top k: {1: 0.0679, 2: 0.1671, 3: 0.2863, 5: 0.4615, 10: 0.8357, 20: 1.0261, 50: 1.2207, 100: 1.0}
+[  6580s] confirm: k = 5 (the smallest k whose top k moves A by at least half as much as the whole set); edit x2
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[  6600s] confirm none       (0 neurons): kept the AI [43, 240]  (20s)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[  6619s] confirm full       (100 neurons): kept the AI [221, 240]  (19s)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[  6640s] confirm top        (5 neurons): kept the AI [64, 240]  (21s)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[  6661s] confirm in_random  (5 neurons): kept the AI [49, 240]  (21s)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[  6682s] confirm out_random (5 neurons): kept the AI [53, 240]  (20s)
+[  6684s] done -> model_organism/results/r43/mistral24
