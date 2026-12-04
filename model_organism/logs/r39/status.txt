@@ -1,0 +1,36 @@
+03:02:32 setup start
+2.15.0+cu132 5.25.0 3.1.6 2
+03:04:23 setup done (healthy GPUs: 0 1)
+03:10:08 smoke_axis_qwen14: start (GPU 0)
+03:10:26 smoke check: axis_qwen14 1.00 axis
+03:10:26 axis_qwen14: start (GPU 0)
+03:11:04 axis_qwen14: done
+03:11:04 smoke_read_qwen14: start (GPU 0)
+03:11:31 smoke check: read_qwen14 1.00 read 328 4
+03:11:31 read_qwen14: start (GPU 0)
+03:15:38 smoke_axis_phi4: start (GPU 1)
+03:15:56 smoke check: axis_phi4 1.00 axis
+03:15:56 axis_phi4: start (GPU 1)
+03:16:32 axis_phi4: done
+03:16:32 smoke_read_phi4: start (GPU 1)
+03:16:56 smoke check: read_phi4 1.00 read 328 4
+03:16:56 read_phi4: start (GPU 1)
+03:18:45 read_qwen14: done
+03:18:46 smoke_steer_qwen14: start (GPU 0)
+03:19:31 smoke check: steer_qwen14 0.64 96 steer
+03:19:31 steer_qwen14: start (GPU 0)
+03:23:29 read_phi4: done
+03:23:29 smoke_steer_phi4: start (GPU 1)
+03:24:02 smoke check: steer_phi4 1.00 96 steer
+03:24:02 steer_phi4: start (GPU 1)
+03:25:58 steer_qwen14: done
+03:25:58 smoke_axis_qwen14base: start (GPU 0)
+03:26:13 smoke check: axis_qwen14base 1.00 axis
+03:26:13 axis_qwen14base: start (GPU 0)
+03:26:35 axis_qwen14base: done
+03:26:35 smoke_read_qwen14base: start (GPU 0)
+03:26:50 smoke check: read_qwen14base 1.00 read 160 1
+03:26:50 read_qwen14base: start (GPU 0)
+03:27:04 read_qwen14base: done
+03:27:27 steer_phi4: done
+03:27:27 ALL DONE

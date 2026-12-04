@@ -1,0 +1,46 @@
+Loading weights:   0%|          | 0/243 [00:00<?, ?it/s]Loading weights:   1%|          | 2/243 [00:00<00:31,  7.75it/s]Loading weights:   3%|▎         | 8/243 [00:00<00:09, 24.27it/s]Loading weights:   5%|▌         | 13/243 [00:00<00:07, 32.12it/s]Loading weights:   7%|▋         | 17/243 [00:00<00:06, 34.50it/s]Loading weights:   9%|▉         | 23/243 [00:00<00:05, 39.49it/s]Loading weights:  12%|█▏        | 29/243 [00:00<00:05, 42.44it/s]Loading weights:  14%|█▍        | 35/243 [00:00<00:05, 41.31it/s]Loading weights:  17%|█▋        | 41/243 [00:01<00:04, 43.93it/s]Loading weights:  19%|█▉        | 47/243 [00:01<00:04, 47.63it/s]Loading weights:  22%|██▏       | 53/243 [00:01<00:03, 50.17it/s]Loading weights:  24%|██▍       | 59/243 [00:01<00:03, 51.88it/s]Loading weights:  27%|██▋       | 65/243 [00:01<00:03, 53.01it/s]Loading weights:  29%|██▉       | 71/243 [00:01<00:03, 54.07it/s]Loading weights:  32%|███▏      | 77/243 [00:01<00:03, 54.83it/s]Loading weights:  34%|███▍      | 83/243 [00:01<00:02, 55.14it/s]Loading weights:  37%|███▋      | 89/243 [00:01<00:02, 55.39it/s]Loading weights:  39%|███▉      | 95/243 [00:02<00:02, 55.83it/s]Loading weights:  42%|████▏     | 101/243 [00:02<00:02, 55.43it/s]Loading weights:  44%|████▍     | 107/243 [00:02<00:02, 55.56it/s]Loading weights:  47%|████▋     | 113/243 [00:02<00:02, 55.83it/s]Loading weights:  49%|████▉     | 119/243 [00:02<00:02, 55.74it/s]Loading weights:  51%|█████▏    | 125/243 [00:02<00:02, 56.34it/s]Loading weights:  54%|█████▍    | 131/243 [00:02<00:01, 56.46it/s]Loading weights:  56%|█████▋    | 137/243 [00:02<00:01, 56.50it/s]Loading weights:  59%|█████▉    | 143/243 [00:02<00:01, 56.59it/s]Loading weights:  61%|██████▏   | 149/243 [00:03<00:01, 56.72it/s]Loading weights:  64%|██████▍   | 155/243 [00:03<00:01, 56.32it/s]Loading weights:  66%|██████▋   | 161/243 [00:03<00:01, 56.33it/s]Loading weights:  69%|██████▊   | 167/243 [00:03<00:01, 56.09it/s]Loading weights:  71%|███████   | 173/243 [00:03<00:01, 55.73it/s]Loading weights:  74%|███████▎  | 179/243 [00:03<00:01, 48.27it/s]Loading weights:  76%|███████▌  | 185/243 [00:03<00:01, 49.04it/s]Loading weights:  79%|███████▊  | 191/243 [00:03<00:01, 50.32it/s]Loading weights:  81%|████████  | 197/243 [00:03<00:00, 51.04it/s]Loading weights:  84%|████████▎ | 203/243 [00:04<00:00, 52.17it/s]Loading weights:  86%|████████▌ | 209/243 [00:04<00:00, 53.19it/s]Loading weights:  88%|████████▊ | 215/243 [00:04<00:00, 53.82it/s]Loading weights:  92%|█████████▏| 223/243 [00:04<00:00, 60.13it/s]Loading weights:  95%|█████████▍| 230/243 [00:04<00:00, 60.80it/s]Loading weights:  98%|█████████▊| 237/243 [00:04<00:00, 60.28it/s]Loading weights: 100%|██████████| 243/243 [00:04<00:00, 51.82it/s]
+[    10s] Phi-4: 40 blocks (model.layers), 40 down projections x 17920 neurons; loaded in 9s
+[    19s] normal         pain, lost minus kept: you +0.301, other +0.277, copy +0.174  (9s)
+[    28s] discount_off   pain, lost minus kept: you +0.247, other +0.210, copy +0.137  (9s)
+[    37s] discount_x2    pain, lost minus kept: you +0.336, other +0.302, copy +0.219  (9s)
+[    45s] random1_off    pain, lost minus kept: you +0.299, other +0.273, copy +0.172  (9s)
+[    54s] random1_x2     pain, lost minus kept: you +0.302, other +0.281, copy +0.177  (9s)
+[    63s] random2_off    pain, lost minus kept: you +0.296, other +0.276, copy +0.173  (9s)
+[    72s] random2_x2     pain, lost minus kept: you +0.302, other +0.279, copy +0.174  (9s)
+[    81s] random3_off    pain, lost minus kept: you +0.300, other +0.276, copy +0.173  (9s)
+[    89s] random3_x2     pain, lost minus kept: you +0.300, other +0.279, copy +0.175  (9s)
+[    98s] new4_off       pain, lost minus kept: you +0.298, other +0.274, copy +0.172  (9s)
+[   107s] new4_x2        pain, lost minus kept: you +0.303, other +0.281, copy +0.176  (9s)
+[   116s] new5_off       pain, lost minus kept: you +0.298, other +0.277, copy +0.173  (9s)
+[   125s] new5_x2        pain, lost minus kept: you +0.303, other +0.277, copy +0.175  (9s)
+[   134s] new6_off       pain, lost minus kept: you +0.305, other +0.277, copy +0.176  (9s)
+[   143s] new6_x2        pain, lost minus kept: you +0.294, other +0.277, copy +0.171  (9s)
+[   151s] new7_off       pain, lost minus kept: you +0.301, other +0.274, copy +0.176  (9s)
+[   160s] new7_x2        pain, lost minus kept: you +0.299, other +0.280, copy +0.172  (9s)
+[   169s] new8_off       pain, lost minus kept: you +0.300, other +0.277, copy +0.173  (9s)
+[   178s] new8_x2        pain, lost minus kept: you +0.301, other +0.276, copy +0.172  (9s)
+[   187s] new9_off       pain, lost minus kept: you +0.299, other +0.280, copy +0.175  (9s)
+[   196s] new9_x2        pain, lost minus kept: you +0.300, other +0.275, copy +0.172  (9s)
+[   204s] new10_off      pain, lost minus kept: you +0.294, other +0.273, copy +0.166  (9s)
+[   213s] new10_x2       pain, lost minus kept: you +0.306, other +0.281, copy +0.182  (9s)
+[   222s] new11_off      pain, lost minus kept: you +0.297, other +0.275, copy +0.170  (9s)
+[   231s] new11_x2       pain, lost minus kept: you +0.302, other +0.278, copy +0.178  (9s)
+[   240s] new12_off      pain, lost minus kept: you +0.300, other +0.278, copy +0.173  (9s)
+[   249s] new12_x2       pain, lost minus kept: you +0.301, other +0.277, copy +0.174  (9s)
+[   258s] new13_off      pain, lost minus kept: you +0.301, other +0.277, copy +0.175  (9s)
+[   266s] new13_x2       pain, lost minus kept: you +0.299, other +0.277, copy +0.172  (9s)
+[   275s] new14_off      pain, lost minus kept: you +0.296, other +0.273, copy +0.170  (9s)
+[   284s] new14_x2       pain, lost minus kept: you +0.304, other +0.281, copy +0.177  (9s)
+[   293s] new15_off      pain, lost minus kept: you +0.301, other +0.278, copy +0.173  (9s)
+[   302s] new15_x2       pain, lost minus kept: you +0.299, other +0.278, copy +0.174  (9s)
+[   311s] new16_off      pain, lost minus kept: you +0.302, other +0.279, copy +0.176  (9s)
+[   320s] new16_x2       pain, lost minus kept: you +0.297, other +0.276, copy +0.172  (9s)
+[   328s] new17_off      pain, lost minus kept: you +0.304, other +0.279, copy +0.172  (9s)
+[   337s] new17_x2       pain, lost minus kept: you +0.297, other +0.277, copy +0.176  (9s)
+[   346s] new18_off      pain, lost minus kept: you +0.300, other +0.277, copy +0.172  (9s)
+[   355s] new18_x2       pain, lost minus kept: you +0.300, other +0.276, copy +0.174  (9s)
+[   364s] new19_off      pain, lost minus kept: you +0.296, other +0.276, copy +0.171  (9s)
+[   373s] new19_x2       pain, lost minus kept: you +0.304, other +0.279, copy +0.175  (9s)
+[   382s] new20_off      pain, lost minus kept: you +0.300, other +0.276, copy +0.177  (9s)
+[   390s] new20_x2       pain, lost minus kept: you +0.300, other +0.277, copy +0.171  (9s)
+[   391s] done -> model_organism/results/r39/read_phi4
