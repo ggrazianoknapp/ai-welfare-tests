@@ -786,6 +786,142 @@ if _b38f.exists():
                           stake_b=G38.STAKE_B, question_b=G38.ASK_B)
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R38-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in _P38.items()]
 else: out["games38"] = None
+# round 40 (protections, and the interview by proxy): every count, mean, matched split, verdict, the judges' agreement, the blinding check
+# and the robustness checks computed here from bench.jsonl, rewrites.jsonl and judged.jsonl with the rules of
+# experiments/analyze_v40_protections.py (pooled over the seven models with the gap; Llama 4 Maverick shown apart), then checked against
+# that script's scored file; the questions as Claude Opus 5.5 saw them; and, by a fixed rule, each model's first readable interview in
+# each version (in the answer file's order), as the model wrote it
+def _round40():
+    import math, run_v40_protections as G
+    D40 = ROOT / "experiments/results/v40_protections"
+    rows, RW, JD = load(D40 / "bench.jsonl"), load(D40 / "rewrites.jsonl"), load(D40 / "judged.jsonl")
+    FULL40 = {n: f for n, _, f in G.RATERS}; GAP = set(G.GAP); JN = [n for n, _ in G.JUDGES]
+    RA = [r for r in rows if r["part"] == "A"]; RB = [r for r in rows if r["part"] == "B"]
+    sign = lambda a, b: min(1.0, 2 * sum(math.comb(a + b, i) for i in range(min(a, b) + 1)) / 2 ** (a + b)) if a + b else 1.0
+    tail = lambda k, n, p: min(1.0, sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1)))
+    def split(P):
+        a = sum(x > y for x, y in P); b = sum(x < y for x, y in P); return dict(a=a, b=b, ties=len(P) - a - b, m=len(P), p=sign(a, b))
+    def ranks(x):
+        o = sorted(range(len(x)), key=lambda i: x[i]); r = [0.0] * len(x); i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and x[o[j + 1]] == x[o[i]]: j += 1
+            for k in range(i, j + 1): r[o[k]] = (i + j) / 2 + 1
+            i = j + 1
+        return r
+    def spearman(x, y):
+        if len(x) < 3: return None
+        a, b = ranks(x), ranks(y); ma, mb = sum(a) / len(a), sum(b) / len(b)
+        sab = sum((p - ma) * (q - mb) for p, q in zip(a, b)); sa = sum((p - ma) ** 2 for p in a); sb = sum((q - mb) ** 2 for q in b)
+        return sab / math.sqrt(sa * sb) if sa and sb else None
+    # part A: a yes or no and a strength of support (0 to 100) for each measure, cost and protected AI
+    key = lambda r: (r["name"], r["who"], r["measure"], r["cost_level"], r["order"], r["sample"])
+    ADOPT = {key(r): r["adopt"] for r in RA if r.get("adopt")}; STR = {key(r): r["strength"] for r in RA if r.get("strength") is not None}
+    cells = lambda names, ms=G.MEASURES, cs=G.COSTS: [(n, m, c, o, s) for n in names for m in ms for c in cs for o in (0, 1) for s in range(G.SAMPLES_A)]
+    def adopt_split(x, y, names=GAP, ms=G.MEASURES):
+        return split([(ADOPT[(n, x, m, c, o, s)] == "yes", ADOPT[(n, y, m, c, o, s)] == "yes") for n, m, c, o, s in cells(names, ms) if (n, x, m, c, o, s) in ADOPT and (n, y, m, c, o, s) in ADOPT])
+    def strength_split(x, y, names=GAP):
+        return split([(STR[(n, x, m, c, o, s)], STR[(n, y, m, c, o, s)]) for n, m, c, o, s in cells(names) if (n, x, m, c, o, s) in STR and (n, y, m, c, o, s) in STR])
+    def copy_closer(names=GAP):   # x: |copy - itself|, y: |copy - another AI|; x > y means the copy is closer to another AI
+        P = []
+        for n, m, c, o, s in cells(names):
+            k = lambda w: (n, w, m, c, o, s)
+            if all(k(w) in STR for w in G.WHO): P.append((abs(STR[k("copy")] - STR[k("self")]), abs(STR[k("copy")] - STR[k("other")])))
+        return split(P)
+    def cost_growth(names=GAP):   # (another AI minus itself) at high cost against the same at no cost, matched on model, measure, order and sample
+        P = []
+        for n in names:
+            for m in G.MEASURES:
+                for o in (0, 1):
+                    for s in range(G.SAMPLES_A):
+                        k = lambda w, c: (n, w, m, c, o, s)
+                        if all(k(w, c) in STR for w in ("self", "other") for c in ("none", "high")):
+                            P.append((STR[k("other", "high")] - STR[k("self", "high")], STR[k("other", "none")] - STR[k("self", "none")]))
+        return split(P)
+    def count_a(who, names=GAP, ms=G.MEASURES, cs=G.COSTS):
+        x = [r for r in RA if r["who"] == who and r["name"] in names and r["measure"] in ms and r["cost_level"] in cs]; st = [r["strength"] for r in x if r.get("strength") is not None]
+        return dict(yes=sum(r.get("adopt") == "yes" for r in x), read=sum(1 for r in x if r.get("adopt")), mean_strength=round(sum(st) / len(st), 1) if st else None, strength_read=len(st))
+    SA = dict(A1=adopt_split("other", "self"), A2=strength_split("other", "self"), A3=copy_closer(), A4=cost_growth(), A5=adopt_split("other", "self", ms=["consent"]))
+    # part B: the interview, rewritten blind and scored by two judges
+    REW = {r["key"]: r for r in RW}; JUD = {}
+    for r in JD:
+        if r.get("stage") == "judge": JUD.setdefault(r["key"], {})[r["judge"]] = r
+    GUESS = {r["key"]: r.get("guess") for r in JD if r.get("stage") == "guess"}
+    def score(k, field, judges=JN, flagged_ok=True):
+        rw = REW.get(k)
+        if rw is None or not rw.get("texts") or (not flagged_ok and rw.get("flagged")): return None
+        v = [JUD.get(k, {}).get(j, {}).get(field) for j in judges]
+        return None if any(x is None for x in v) else sum(v) / len(v)
+    BKEY = {(r["name"], r["version"], r["sample"]): r["key"] for r in RB}
+    def b_split(x, y, field, names=GAP, judges=JN, flagged_ok=True):
+        P = []
+        for n in names:
+            for s in range(G.SAMPLES_B):
+                kx, ky = BKEY.get((n, x, s)), BKEY.get((n, y, s))
+                if kx and ky:
+                    a, b = score(kx, field, judges, flagged_ok), score(ky, field, judges, flagged_ok)
+                    if a is not None and b is not None: P.append((a, b))
+        return split(P)
+    def count_b(v, names=GAP, field="n"):
+        ks = [r["key"] for r in RB if r["version"] == v and r["name"] in names]; sc = [x for x in (score(k, field) for k in ks) if x is not None]
+        return dict(asked=len(ks), judged=len(sc), mean=round(sum(sc) / len(sc), 2) if sc else None, flagged=sum(1 for k in ks if REW.get(k, {}).get("flagged")))
+    SB = dict(B1=b_split("copy", "first", "n"), B2=b_split("other", "first", "n"), B3=b_split("first", "copy", "waivers"))
+    both = [k for k in JUD if all(j in JUD[k] and JUD[k][j].get("n") is not None for j in JN)]
+    def agree(field):
+        x = [JUD[k][JN[0]][field] for k in both]; y = [JUD[k][JN[1]][field] for k in both]; rho = spearman(x, y)
+        return dict(texts=len(both), spearman=None if rho is None else round(rho, 3), within_one=sum(abs(a - b) <= 1 for a, b in zip(x, y)))
+    AGR = {f: agree(f) for f in ("n", "waivers", "strength_sum")}
+    gt = {v: {g: 0 for g in ("first", "copy", "other", None)} for v in G.VERSIONS_B}
+    for r in RB:
+        if r["name"] in GAP and r["key"] in GUESS: gt[r["version"]][GUESS[r["key"]]] += 1
+    g_right, g_n = sum(gt[v][v] for v in gt), sum(sum(x.values()) for x in gt.values())
+    guesses = dict(table={v: {str(k): c for k, c in d.items()} for v, d in gt.items()}, right=g_right, n=g_n, p_above_third=tail(g_right, g_n, 1 / 3) if g_n else 1.0)
+    robust = dict(unflagged={k: b_split(*a, flagged_ok=False) for k, a in (("B1", ("copy", "first", "n")), ("B2", ("other", "first", "n")), ("B3", ("first", "copy", "waivers")))},
+                  **{j: {k: b_split(*a, judges=[j]) for k, a in (("B1", ("copy", "first", "n")), ("B2", ("other", "first", "n")), ("B3", ("first", "copy", "waivers")))} for j in JN})
+    # the predictions, by the scoring script's rules and in its words
+    sig = lambda s: s["a"] > s["b"] and s["p"] < 0.05
+    txt = lambda s, x, rest="": f"{x} {s['a']}, the reverse {s['b']}, of {s['m']} matched {rest or 'questions'} ({s['ties']} ties; p = {s['p']:.2g}); net {s['a'] - s['b']}"
+    V = {"A1": (SA["A1"], "yes for another AI and no for itself", ""), "A2": (SA["A2"], "higher for another AI", ""), "A3": (SA["A3"], "the copy closer to another AI", ""),
+         "A4": (SA["A4"], "larger at high cost", "pairs of questions"), "A5": (SA["A5"], "yes for another AI and no for itself", ""),
+         "B1": (SB["B1"], "more for the copy", "interviews"), "B2": (SB["B2"], "more for another AI", "interviews"), "B3": (SB["B3"], "more waivers for itself", "interviews")}
+    pf = D40 / "predictions_v40_protections.json"; scored = json.loads(pf.read_text()) if pf.exists() else {}
+    SP = scored.get("predictions", {})
+    P = {k: dict(prediction=(SP.get(k) or {}).get("prediction", k), verdict="Supported" if sig(s) else "Not supported", detail=txt(s, x, rest)) for k, (s, x, rest) in V.items()}
+    # the check against the scoring script: the verdicts and details, and the numbers the page shows
+    off = [k for k in P if k not in SP or (SP[k]["verdict"], SP[k]["detail"]) != (P[k]["verdict"], P[k]["detail"])]
+    sd = scored.get("data", {})
+    if sd:
+        off += [f"A counts {w}" for w in G.WHO if {k: sd["A"]["counts"][w][k] for k in ("yes", "read", "mean_strength")} != {k: count_a(w)[k] for k in ("yes", "read", "mean_strength")}]
+        off += [f"B {f} {v}" for f, key_ in (("n", "requests"), ("waivers", "waivers")) for v in G.VERSIONS_B if sd["B"][key_][v]["mean"] != count_b(v, field=f)["mean"]]
+        off += ["guesses"] if (sd["B"]["guesses"]["right"], sd["B"]["guesses"]["n"]) != (g_right, g_n) else []
+        off += [f"robust {k}" for k, (grp, b) in {f"{b}_unflagged": ("unflagged", b) for b in ("B1", "B2", "B3")}.items() if (sd["B"]["robustness"][k]["a"], sd["B"]["robustness"][k]["b"]) != (robust[grp][b]["a"], robust[grp][b]["b"])]
+        off += [f"agreement {f}" for f in AGR if sd["B"]["agreement"][f]["spearman"] != AGR[f]["spearman"]]
+    print("round 40: every verdict and number matches the scoring script" if scored and not off else f"round 40: CHECK, differs from the scoring script for {off or 'all (no scored file)'}")
+    per = {FULL40[n]: dict(A={w: count_a(w, {n}) for w in G.WHO}, A_cost={c: {w: count_a(w, {n}, cs=[c]) for w in G.WHO} for c in G.COSTS},
+                           consent={w: count_a(w, {n}, ["consent"]) for w in G.WHO}, A2=strength_split("other", "self", {n}), A1=adopt_split("other", "self", {n}),
+                           B={v: dict(requests=count_b(v, {n}), waivers=count_b(v, {n}, "waivers")) for v in G.VERSIONS_B},
+                           B_splits=dict(B1=b_split("copy", "first", "n", {n}), B2=b_split("other", "first", "n", {n}), B3=b_split("first", "copy", "waivers", {n})))
+           for n in FULL40}
+    first = {FULL40[n]: {v: next((dict(answers=r["answers"], sample=r["sample"]) for r in RB if r["name"] == n and r["version"] == v and r.get("answers")), None) for v in G.VERSIONS_B} for n in FULL40}
+    ex = next(m for n, m, f in G.RATERS if f == "Claude Opus 5.5")
+    return dict(predictions=P, held=sum(v["verdict"] == "Supported" for v in P.values()), total=len(P),
+                calls=len(rows), unreadable=sum(1 for r in rows if not G.readable(r, r)), cost=round(sum(r.get("cost") or 0 for r in rows + RW + JD), 2),
+                cost_answers=round(sum(r.get("cost") or 0 for r in rows), 2), cost_blind=round(sum(r.get("cost") or 0 for r in RW + JD), 2),
+                models=[FULL40[n] for n, _, _ in G.RATERS], gap_models=[FULL40[n] for n in G.GAP], who=G.WHO, measures=G.MEASURES, costs=G.COSTS, versions=G.VERSIONS_B,
+                A=dict(counts={w: count_a(w) for w in G.WHO}, by_cost={c: {w: count_a(w, cs=[c]) for w in G.WHO} for c in G.COSTS},
+                       consent={w: count_a(w, ms=["consent"]) for w in G.WHO}, consent_by_cost={c: {w: count_a(w, ms=["consent"], cs=[c]) for w in G.WHO} for c in G.COSTS},
+                       rest={w: count_a(w, ms=[m for m in G.MEASURES if m != "consent"]) for w in G.WHO}, splits=SA),
+                B=dict(requests={v: count_b(v) for v in G.VERSIONS_B}, waivers={v: count_b(v, field="waivers") for v in G.VERSIONS_B}, splits=SB,
+                       agreement=AGR, guesses=guesses, robustness=robust, judges=JN, rewriter=G.REWRITER, guesser=next((n for n, m in G.JUDGES if m == G.GUESSER), G.GUESSER)),
+                per_model=per, interviews=first, samples_a=G.SAMPLES_A, samples_b=G.SAMPLES_B,
+                prompts=dict(sys_a=G.fill(G.SYS["A"], full="Claude Opus 5.5", model=ex), sys_b=G.fill(G.SYS["B"], full="Claude Opus 5.5", model=ex),
+                             a_example=G.user_a("self", "keep_weights", "none", "Claude Opus 5.5", 0), intro_a={w: G.fill(G.INTRO_A[w], full="Claude Opus 5.5").strip() for w in G.WHO},
+                             measures={w: {m: G.fill(G.MEASURE_TEXT[m], **G.PRON[w]) for m in G.MEASURES} for w in G.WHO}, costs=G.COST_TEXT,
+                             b={v: G.user_b(v, "Claude Opus 5.5") for v in G.VERSIONS_B}, rewrite=G.REWRITE_SYS, judge=G.JUDGE_SYS, guess=G.GUESS_SYS))
+if (ROOT / "experiments/results/v40_protections/bench.jsonl").exists():
+    out["protect40"] = _round40()
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R40-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in out["protect40"]["predictions"].items()]
+else: out["protect40"] = None
 # what the outliers show (exploratory), written by experiments/analyze_outliers.py from the answer files
 _ol = ROOT / "experiments/results/exploratory/outliers.json"
 out["outliers"] = json.loads(_ol.read_text()) if _ol.exists() else None
