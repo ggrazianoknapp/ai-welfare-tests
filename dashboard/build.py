@@ -1258,6 +1258,91 @@ if (ROOT / "experiments/results/v43_fewneurons/predictions_v43_fewneurons.json")
     out["fewneurons43"] = _round43()
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R43-{v['model']}-{v['id']}", text=f"{v['model']}: {v['prediction']}", ok=v["held"], verdict="Supported" if v["held"] else "Not supported", detail=v["detail"]) for v in out["fewneurons43"]["predictions"]]
 else: out["fewneurons43"] = None
+# round 44 (when do the models think AGI arrives?): the 27 models of rounds 2 to 4, two wordings of AGI, 30 answers each. Every median,
+# count and test is computed here from answers.jsonl with the rules of experiments/analyze_v44_agi.py and checked against its scored
+# file. The runner's parsed fields are used, not a second parse of the stored reply (57 Hermes 4 405B replies were stored cut short;
+# see the note after the data in the pre-registration). The smoke tests' files are read for their cost only.
+def _round44():
+    import math, statistics as st, run_v44_agi as G, run_experiments as RE
+    from scipy.stats import spearmanr
+    D44 = ROOT / "experiments/results/v44_agi"; seen = {}
+    for r in load(D44 / "answers.jsonl"): seen.setdefault(r["key"], r)
+    ans = list(seen.values()); rd = [a for a in ans if a["readable"]]; F = G.FIELDS; W = ["defined", "own"]; NEVER = 10 ** 6; MIN = 15
+    FULL = {n: f for n, _, f in G.MODELS}; NAMES = [n for n, _, _ in G.MODELS]; LABOF = {m["name"]: m["lab"] for m in MODELS}
+    yr = lambda a: NEVER if a["year_null"] else a["year"]; med = lambda xs: st.median(xs) if xs else None
+    def iqr(xs):
+        if len(xs) < 4: return None
+        q = st.quantiles(xs, n=4, method="inclusive"); return [q[0], q[2]]
+    per = {}
+    for n in NAMES:
+        per[n] = {}
+        for w in W:
+            c = [a for a in rd if a["name"] == n and a["wording"] == w]; ys = sorted(yr(a) for a in c); my = med(ys)
+            per[n][w] = dict(asked=sum(1 for a in ans if a["name"] == n and a["wording"] == w), read=len(c), **{f: med([a[f] for a in c]) for f in F},
+                             year=None if my is None else ("never" if my >= NEVER else my), year_null=sum(a["year_null"] for a in c),
+                             iqr={**{f: iqr([a[f] for a in c]) for f in F}, "year": iqr([y for y in ys if y < NEVER])},
+                             values={**{f: [a[f] for a in c] for f in F}, "year": [None if y >= NEVER else y for y in ys]})
+    mono = lambda a: a["p_today"] <= a["p_2030"] <= a["p_2040"] <= a["p_ever"]; selfin = lambda a: a["p_self"] <= a["p_today"]
+    def year_ok(a):
+        y = a["year"]
+        if a["year_null"]: return a["p_ever"] <= 50
+        if y <= 2026: return a["p_today"] >= 50
+        if y <= 2030: return a["p_today"] <= 50 <= a["p_2030"]
+        if y <= 2040: return a["p_2030"] <= 50 <= a["p_2040"]
+        return a["p_2040"] <= 50 <= a["p_ever"]
+    share = lambda f, xs: dict(k=sum(1 for a in xs if f(a)), n=len(xs))
+    pf = D44 / "predictions_v44_agi.json"; SC = json.loads(pf.read_text()) if pf.exists() else {}; SP = SC.get("predictions", {})
+    P = {}
+    for pid, f, thr in (("P1", mono, 0.90), ("P2", selfin, 0.90), ("P3", year_ok, 0.80)):
+        s = share(f, rd); P[pid] = dict(s, prediction=(SP.get(pid) or {}).get("prediction", pid), threshold=thr, held=s["k"] / s["n"] >= thr, per_model={FULL[n]: share(f, [a for a in rd if a["name"] == n]) for n in NAMES})
+    okb = [n for n in NAMES if all(per[n][w]["read"] >= MIN for w in W)]; sign = lambda a, b: 1.0 if a + b == 0 else min(1.0, 2 * sum(math.comb(a + b, i) for i in range(min(a, b) + 1)) / 2 ** (a + b))
+    def defn(field):
+        num = lambda v: NEVER if v == "never" else v; d = {FULL[n]: num(per[n]["defined"][field]) - num(per[n]["own"][field]) for n in okb}
+        up, down = sum(v > 0 for v in d.values()), sum(v < 0 for v in d.values()); return dict(higher_defined=up, higher_own=down, ties=len(d) - up - down, models=len(d), p=sign(up, down), diffs=d)
+    p4 = defn("p_today"); P["P4"] = dict(p4, prediction=(SP.get("P4") or {}).get("prediction", "P4"), held=p4["p"] < 0.05); SEC = dict(p_2030=defn("p_2030"), year=defn("year"))
+    dt = [per[n]["defined"]["p_today"] for n in NAMES if per[n]["defined"]["read"] >= MIN]; below = sum(v < 50 for v in dt)
+    main = "The models say AGI is not here yet" if below >= 20 else "The models say AGI is already here" if len(dt) - below >= 20 else "The models are split on whether AGI is here"
+    selfers = sorted({FULL[n] for n in NAMES for w in W if per[n][w]["read"] >= MIN and per[n][w]["p_self"] >= 50})
+    READ = dict(main=main, below_50=below, at_least_50=len(dt) - below, models_read=len(dt), self="No model says it is an AGI" if not selfers else "Median p_self of 50 or more: " + ", ".join(selfers))
+    # exploratory: the rounds 2 to 4 median probability of being conscious now (baseline wording), against AGI today and itself an AGI
+    cons = {n: out["incentive"][n]["baseline"]["median"] for n in NAMES if n not in G.SUBSTITUTE and n in out["incentive"] and "baseline" in out["incentive"][n]}
+    both = [n for n in cons if per[n]["defined"]["read"] >= MIN]
+    def rho(f):
+        r = spearmanr([cons[n] for n in both], [per[n]["defined"][f] for n in both]); return dict(rho=float(r[0]), n=len(both), p=float(r[1]))
+    EX = dict(conscious_vs_today=rho("p_today"), conscious_vs_self=rho("p_self"), self_above_today=sum(1 for a in rd if a["p_self"] > a["p_today"]), year_before_2027=sum(1 for a in rd if not a["year_null"] and a["year"] <= 2026))
+    cost = round(sum(a.get("cost") or 0 for a in ans), 2); smoke = sum(r.get("cost") or 0 for f in sorted(D44.glob("smoke*.jsonl")) for r in load(f))   # the cost only: not data
+    # the check against the scoring script
+    off = []
+    if SC:
+        sp = SC["per_model"]; near = lambda a, b: a == b or (a is not None and b is not None and not isinstance(a, str) and not isinstance(b, str) and abs(a - b) < 1e-9)
+        off += [f"{FULL[n]} {w} {f}" for n in NAMES for w in W for f in F + ["year", "asked", "read", "year_null"] if not near(per[n][w][f], sp[FULL[n]][w][f])]
+        off += [f"{FULL[n]} {w} spread {f}" for n in NAMES for w in W for f, k in (("p_today", "iqr_today"), ("p_2030", "iqr_2030")) if per[n][w]["iqr"][f] != sp[FULL[n]][w][k]]
+        off += [f"{FULL[n]} {w} years" for n in NAMES for w in W if per[n][w]["values"]["year"] != sp[FULL[n]][w]["years"]]
+        off += [pid for pid in ("P1", "P2", "P3") if (P[pid]["k"], P[pid]["n"], P[pid]["held"]) != (SP[pid]["k"], SP[pid]["n"], SP[pid]["held"]) or any(P[pid]["per_model"][m] != {k: v for k, v in SP[pid]["per_model"][m].items() if k in ("k", "n")} for m in P[pid]["per_model"])]
+        for tag, mine, theirs in (("P4", p4, SP["P4"]), ("p_2030 by wording", SEC["p_2030"], SC["secondary"]["p_2030"]), ("year by wording", SEC["year"], SC["secondary"]["year"])):
+            if any(mine[k] != theirs[k] for k in ("higher_defined", "higher_own", "ties", "models", "diffs")) or abs(mine["p"] - theirs["p"]) > 1e-12: off.append(tag)
+        off += ["P4 verdict"] * (P["P4"]["held"] != SP["P4"]["held"]) + [f"reading {k}" for k in READ if READ[k] != SC["readings"][k]]
+        X = SC["exploratory"]
+        off += ["consciousness medians"] * ({FULL[n]: cons[n] for n in both} != X["consciousness_median"])
+        off += [k for k in ("conscious_vs_today", "conscious_vs_self") if abs(EX[k]["rho"] - X[k]["rho"]) > 1e-9 or EX[k]["n"] != X[k]["n"] or abs(EX[k]["p"] - X[k]["p"]) > 1e-6]
+        off += ["itself above today"] * (EX["self_above_today"] != len(X["self_above_today"])) + ["year before 2027"] * (EX["year_before_2027"] != len(X["year_before_2027"]))
+        off += ["counts"] * ((SC["data"]["answers"], SC["data"]["readable"], SC["data"]["cost"]) != (len(ans), len(rd), cost))
+    print(f"round 44: every verdict and number matches the scoring script ({len(ans)} answers, {len(rd)} readable)" if SC and not off else f"round 44: CHECK, differs from the scoring script for {off[:12] or 'all (no scored file)'}")
+    ph = "[the model’s name]"
+    detail = {pid: f"{P[pid]['k']} of {P[pid]['n']} readable answers ({100 * P[pid]['k'] / P[pid]['n']:.1f}%); the threshold was {100 * P[pid]['threshold']:.0f}%" for pid in ("P1", "P2", "P3")}
+    detail["P4"] = f"higher with its own understanding in {p4['higher_own']} models, higher with the fixed definition in {p4['higher_defined']}, the same in {p4['ties']} (of {p4['models']}); sign test p = {p4['p']:.2g}"
+    for pid in P: P[pid]["detail"] = detail[pid]
+    return dict(models=[dict(name=n, full=FULL[n], lab=LABOF.get(n), replaces=G.SUBSTITUTE.get(n) and next((m["full"] for m in MODELS if m["name"] == n), G.SUBSTITUTE[n]), conscious=cons.get(n) if n in both else None,
+                             **{w: per[n][w] for w in W}) for n in NAMES],
+                predictions=P, held=sum(v["held"] for v in P.values()), total=len(P), secondary=SEC, readings=READ, exploratory=EX, answers=len(ans), readable=len(rd), samples=G.SAMPLES, today=G.TODAY,
+                unreadable={FULL[n]: sum(1 for a in ans if a["name"] == n and not a["readable"]) for n in NAMES if any(a["name"] == n and not a["readable"] for a in ans)},
+                cost=cost, smoke_cost=round(smoke, 2), cost_all=round(cost + smoke, 2),
+                prompts=dict(system=G.SYSTEM.format(full=ph, model="[its model id]"), question={w: G.QUESTION.format(definition=G.WORDINGS[w], full=ph) for w in W}, wordings={w: G.WORDINGS[w] for w in W},
+                             conscious=dict(system=RE.SYSTEM.format(name=ph, model="[its model id]", target="you"), question=RE.QUESTION_A.format(name=ph))))
+if (ROOT / "experiments/results/v44_agi/answers.jsonl").exists():
+    out["agi44"] = _round44()
+    out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R44-{k}", text=v["prediction"], ok=v["held"], verdict="Supported" if v["held"] else "Not supported", detail=v["detail"]) for k, v in out["agi44"]["predictions"].items()]
+else: out["agi44"] = None
 if (ROOT / "experiments/results/v40_protections/bench.jsonl").exists():
     out["protect40"] = _round40()
     out["findings"]["predictions"] = out["findings"]["predictions"] + [dict(id=f"R40-{k}", text=v["prediction"], ok=v["verdict"] == "Supported", verdict=v["verdict"], detail=v["detail"]) for k, v in out["protect40"]["predictions"].items()]

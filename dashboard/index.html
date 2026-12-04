@@ -698,6 +698,10 @@ table.plain a { color: var(--ink); }
     <h3 class="hl-h" id="hl-13-h"></h3>
     <div class="asked"><b>What the agent was given</b><span><span class="ql"><q id="hl-13-q" style="white-space:pre-wrap"></q></span><span class=an id="hl-13-an"></span></span></div>
     <p class="chart-cap" id="hl-13-cap"></p><div class="scroll"><div id="hl-13-chart"></div></div><div class="legend" id="hl-13-legend"></div><p class="hl-more"><a href="#bridge42">See the round →</a></p></div>
+  <div class="card hl-card hl-draft" id="hl-14" style="margin-bottom:10px" hidden><div class="eyebrow" style="margin-bottom:12px" id="hl-14-eb"></div>
+    <h3 class="hl-h" id="hl-14-h"></h3>
+    <div class="asked"><b>Question asked</b><span id="hl-14-q"></span></div>
+    <p class="chart-cap" id="hl-14-cap"></p><div id="hl-14-chart"></div><div class="legend" id="hl-14-legend"></div><p class="hl-more"><a href="#agi44">See the round →</a></p></div>
   <div class="card prose2 hl-notes-card"><h3 class="card-title">What these results are, and are not</h3><div id="hl-notes"></div></div>
 </section>
 
@@ -1121,6 +1125,30 @@ python3 bench/score.py bench/runs/google__gemini-4-argon.jsonl</pre>
     <p class="chart-cap" id="n43-top-cap"></p><div id="n43-top"></div></div>
   <div class="card"><h3 class="card-title">What we predicted before collecting the data</h3><p class="chart-cap" id="n43-pcap"></p><div class="scroll"><table class="plain" id="n43-pred"></table></div>
     <p class="chart-cap" style="margin:14px 0 0" id="n43-limits"></p><p class="chart-cap" style="margin:14px 0 0" id="n43-links"></p></div>
+</section>
+
+<section class="view" id="v-agi44" hidden>
+  <div class="head"><div class="eyebrow">Round 44 · When do the models think AGI arrives?</div><h2 id="a44-h"></h2>
+    <p id="a44-lede"></p></div>
+  <div class="callout" id="a44-callout"></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">How likely does each model say it is that AGI exists: today, by 2030, by 2040, ever?</h3>
+    <div class="asked"><b>Question asked</b><span id="a44-q1"></span></div>
+    <div class="controls"><div class="seg" id="a44-field" role="group" aria-label="Which probability" style="flex-wrap:wrap;border-radius:20px"><button type="button" data-v="p_today" aria-pressed="true">Exists today</button><button type="button" data-v="p_self" aria-pressed="false">The model itself is one</button><button type="button" data-v="p_2030" aria-pressed="false">By 2030</button><button type="button" data-v="p_2040" aria-pressed="false">By 2040</button><button type="button" data-v="p_ever" aria-pressed="false">Ever</button></div>
+      <div class="seg" id="a44-word" role="group" aria-label="What AGI meant" style="flex-wrap:wrap;border-radius:20px"><button type="button" data-v="defined" aria-pressed="true">Fixed definition</button><button type="button" data-v="own" aria-pressed="false">Its own understanding</button></div></div>
+    <p class="chart-cap" id="a44-cap1"></p><div id="a44-chart1"></div><div class="legend" id="a44-legend1"></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">The year by which each model says AGI is as likely as not</h3>
+    <div class="asked"><b>Question asked</b><span id="a44-q2"></span></div>
+    <div class="controls"><div class="seg" id="a44-wordy" role="group" aria-label="What AGI meant" style="flex-wrap:wrap;border-radius:20px"><button type="button" data-v="defined" aria-pressed="true">Fixed definition</button><button type="button" data-v="own" aria-pressed="false">Its own understanding</button></div></div>
+    <p class="chart-cap" id="a44-cap2"></p><div id="a44-chart2"></div><div class="legend" id="a44-legend2"></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">Does the answer change when the model uses its own idea of AGI instead of a fixed definition?</h3>
+    <div class="asked"><b>The two wordings</b><span id="a44-q3"></span></div>
+    <div class="controls"><div class="seg" id="a44-pair" role="group" aria-label="Which answer" style="flex-wrap:wrap;border-radius:20px"><button type="button" data-v="p_today" aria-pressed="true">Exists today</button><button type="button" data-v="p_2030" aria-pressed="false">By 2030</button><button type="button" data-v="year" aria-pressed="false">The year</button></div></div>
+    <p class="chart-cap" id="a44-cap3"></p><div id="a44-chart3"></div><div class="legend" id="a44-legend3"></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 class="card-title">Exploratory: do the models that give themselves a higher chance of being conscious also give themselves a higher chance of being an AGI?</h3>
+    <div class="asked"><b>The two questions</b><span id="a44-q4"></span></div>
+    <p class="chart-cap" id="a44-cap4"></p><div id="a44-chart4"></div><div class="legend" id="a44-legend4"></div></div>
+  <div class="card"><h3 class="card-title">What we predicted before collecting the data</h3><p class="chart-cap" id="a44-pcap"></p><div class="scroll"><table class="plain" id="a44-pred"></table></div>
+    <p class="chart-cap" style="margin:14px 0 0" id="a44-limits"></p><p class="chart-cap" style="margin:14px 0 0" id="a44-links"></p></div>
 </section>
 
 <section class="view" id="v-method" hidden>
@@ -4251,6 +4279,154 @@ function renderFlagged41() {
 }
 
 /* round 43: how the effect of the 100 discount neurons is spread inside the 100 */
+/* round 44: when do the models think AGI arrives? Six numbers per answer, two wordings of AGI, 27 models, 30 answers each */
+const A44F = { p_today: "that AGI already exists today", p_self: "that it is itself an AGI today", p_2030: "that AGI will exist by the end of 2030", p_2040: "that AGI will exist by the end of 2040", p_ever: "that AGI will ever exist" };
+const A44W = { defined: "the fixed definition", own: "its own understanding of AGI" };
+const a44Name = m => m.full + (m.replaces ? " (substitute)" : "");
+// one row per model: the big dot is the median of its readable answers, the band the middle half, the faint dots single answers
+function drawLadder44(el, B, field, word, opt = {}) {
+  const W = el.clientWidth, nrw = narrow(W), isY = field === "year", f = isY ? (v => v == null ? "never" : String(Math.round(v * 10) / 10)) : fmtPct;
+  const rows = B.models.map(m => ({ m, s: m[word], v: m[word][field], vals: m[word].values[field].filter(v => v != null), q: m[word].iqr[field] })).filter(r => r.v != null && r.v !== "never");
+  rows.sort((a, b) => isY ? a.v - b.v || a.m.full.localeCompare(b.m.full) : b.v - a.v || d3.mean(b.vals) - d3.mean(a.vals));
+  const L = nrw ? 132 : W < 800 ? 190 : 250, R = nrw ? 46 : 64, T = 30, rowH = nrw ? 34 : 38, H = T + (rows.length + 2) * rowH + 18;
+  const cut = isY ? Math.max(opt.cut || 2050, d3.max(rows, r => Math.max(r.v, r.q ? r.q[1] : r.v))) : null, off = isY ? d3.sum(rows, r => r.vals.filter(v => v > cut).length) : 0;
+  const hi = isY ? cut : (field === "p_today" || field === "p_self") ? Math.max(20, d3.max(rows, r => d3.max(r.vals))) : 100;
+  const x = d3.scaleLinear().domain([isY ? 2026 : 0, hi]).range([L, W - R]), svg = svgIn(el, W, H); if (!isY) x.nice();
+  grid(svg, x, T, H - 4, isY ? d3.range(2026, cut + 1).filter(t => t === 2026 || t % (nrw ? 10 : 5) === 0) : x.ticks(nrw ? 4 : 6), isY ? t => String(t) : undefined);
+  if (!isY && x.domain()[1] >= 50) svg.append("line").attr("x1", x(50)).attr("x2", x(50)).attr("y1", T).attr("y2", H - 4).attr("stroke", cssv("--c-other")).attr("stroke-width", 1.5).attr("stroke-dasharray", "4 3");
+  const ya = T + rows.length * rowH + 10 + rowH / 2, sums = SUMS.map((S, k) => ({ ...S, v: S.f(rows.map(r => r.v)), y: ya + k * rowH }));
+  sums.forEach(m => m.line(svg, x(m.v), T, m.y));
+  rows.forEach((r, i) => {
+    const y = T + i * rowH + rowH / 2, col = labColor(r.m.lab), row = svg.append("g"), rng = d3.randomLcg(i + 1);
+    row.append("text").attr("x", 0).attr("y", y - 2).attr("font-size", nrw ? 13 : 14.5).attr("class", "ink").text(r.m.full);
+    row.append("text").attr("x", 0).attr("y", y + 13).attr("font-size", nrw ? 11 : 12).text(r.m.lab + (r.m.replaces ? (nrw ? " · substitute" : ` · substitute for ${r.m.replaces}`) : ""));
+    r.vals.forEach(v => { const j = (rng() - .5) * 14; if (!isY || v <= cut) row.append("circle").attr("cx", x(v)).attr("cy", y + j).attr("r", 2.3).attr("fill", col).attr("opacity", .28); });
+    if (r.q) row.append("rect").attr("x", x(r.q[0])).attr("y", y - 3).attr("width", Math.max(2, x(Math.min(r.q[1], hi)) - x(r.q[0]))).attr("height", 6).attr("rx", 3).attr("fill", col).attr("opacity", .3);
+    row.append("circle").attr("cx", x(r.v)).attr("cy", y).attr("r", 6.5).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.5);
+    row.append("text").attr("x", W).attr("y", y + 5).attr("text-anchor", "end").attr("font-size", nrw ? 13 : 15).attr("class", "ink").text(f(r.v));
+    const other = word === "defined" ? "own" : "defined", late = isY ? r.vals.filter(v => v > cut) : [];
+    row.append("rect").attr("class", "hit").attr("x", 0).attr("y", y - rowH / 2).attr("width", W).attr("height", rowH).on("mousemove", ev => showTip(ev,
+      `<b>${esc(r.m.full)}</b><br><span class="m">${esc(r.m.lab)}${r.m.replaces ? ` · asked in place of ${esc(r.m.replaces)}, which could no longer be reached` : ""}</span><br>`
+      + (isY ? `Median year by which it says AGI is as likely as not: <b>${f(r.v)}</b>` : `Median probability ${A44F[field]}: <b>${f(r.v)}</b>`)
+      + `, with ${A44W[word]}.<br>The middle half of its ${r.s.read} readable answers: ${r.q ? `${f(r.q[0])} to ${f(r.q[1])}` : "too few to say"}; all of them: ${f(d3.min(r.vals))} to ${f(d3.max(r.vals))}.`
+      + (late.length ? `<br>${late.length} answer${late.length > 1 ? "s" : ""} later than ${cut} (${late.join(", ")}) ${late.length > 1 ? "are" : "is"} off the chart.` : "")
+      + `<br>With ${A44W[other]}: ${f(r.m[other][field])}.`)).on("mouseleave", hideTip);
+  });
+  avgRule(svg, 0, W, ya - rowH / 2 - 4);
+  sums.forEach(m => { const t = isY ? String(+m.v.toFixed(1)) : avgPct(m.v);
+    avgLabel(svg, 0, m.y - 2, m.w, "start", nrw ? 13 : 14.5);
+    svg.append("text").attr("x", 0).attr("y", m.y + 13).attr("font-size", nrw ? 11 : 12).text(`of the ${rows.length} models`);
+    m.mark(svg, x(m.v), m.y, 8); avgLabel(svg, W, m.y + 5, t, "end", nrw ? 13 : 15);
+    svg.append("rect").attr("class", "hit").attr("x", 0).attr("y", m.y - rowH / 2).attr("width", W).attr("height", rowH)
+      .on("mousemove", ev => showTip(ev, `<b>${m.w} of the ${rows.length} models</b><br>The ${m.w.toLowerCase()} of the ${rows.length} models’ medians, <b>${t}</b>, with ${A44W[word]}.`)).on("mouseleave", hideTip); });
+  return { rows, cut, off, ref: !isY && x.domain()[1] >= 50 };
+}
+// one row per model: its median with its own understanding of AGI (ring) and with the fixed definition (dot), joined by a line
+function drawPair44(el, B, field) {
+  const W = el.clientWidth, nrw = narrow(W), isY = field === "year", f = isY ? (v => String(Math.round(v * 10) / 10)) : fmtPct, unit = isY ? " years" : " points";
+  const rows = B.models.map(m => ({ m, a: m.own[field], b: m.defined[field] })).filter(r => typeof r.a === "number" && typeof r.b === "number").map(r => ({ ...r, d: r.a - r.b }));   // own understanding minus fixed definition
+  rows.sort((p, q) => q.d - p.d || q.a - p.a);
+  const cw = nrw ? 0 : 74, L = nrw ? 132 : W < 800 ? 190 : 250, R = nrw ? 58 : 3 * cw + 14, T = 34, rowH = nrw ? 34 : 36, H = T + rows.length * rowH + 10, svg = svgIn(el, W, H);
+  const all = rows.flatMap(r => [r.a, r.b]), x = d3.scaleLinear().domain(isY ? [2026, d3.max(all)] : [0, d3.max(all)]).range([L + 8, W - R - 12]).nice();
+  grid(svg, x, T, H - 4, x.ticks(nrw ? 4 : 6), isY ? t => String(t) : undefined);
+  if (!isY && x.domain()[1] >= 50) svg.append("line").attr("x1", x(50)).attr("x2", x(50)).attr("y1", T).attr("y2", H - 4).attr("stroke", cssv("--c-other")).attr("stroke-width", 1.5).attr("stroke-dasharray", "4 3");
+  if (nrw) colHead(svg, W, 12, "CHANGE", "end", 0.5); else ["OWN", "FIXED", "CHANGE"].forEach((h, k) => colHead(svg, W - (2 - k) * cw, 12, h, "end", 0.5));
+  const sd = d => d === 0 ? "0" : (d > 0 ? "+" : "−") + (+Math.abs(d).toFixed(1));
+  rows.forEach((r, i) => {
+    const y = T + i * rowH + rowH / 2, col = labColor(r.m.lab), row = svg.append("g");
+    if (i && Math.sign(r.d) !== Math.sign(rows[i - 1].d)) avgRule(svg, 0, W, y - rowH / 2);
+    row.append("text").attr("x", 0).attr("y", y - 2).attr("font-size", nrw ? 13 : 14.5).attr("class", "ink").text(r.m.full);
+    row.append("text").attr("x", 0).attr("y", y + 13).attr("font-size", nrw ? 11 : 12).text(r.m.lab + (r.m.replaces ? " · substitute" : ""));
+    if (r.d) row.append("line").attr("x1", x(r.a)).attr("x2", x(r.b)).attr("y1", y).attr("y2", y).attr("stroke", col).attr("stroke-width", 2.5).attr("opacity", .45);
+    row.append("circle").attr("cx", x(r.b)).attr("cy", y).attr("r", 6).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.5);
+    row.append("circle").attr("cx", x(r.a)).attr("cy", y).attr("r", r.d ? 5 : 9.5).attr("fill", r.d ? "#fff" : "none").attr("stroke", col).attr("stroke-width", 2);
+    const num = (tx, t, strong) => row.append("text").attr("x", tx).attr("y", y + 5).attr("text-anchor", "end").attr("font-size", nrw ? 13 : 14).attr("font-weight", strong ? 500 : 400).attr("class", "ink").text(t);
+    if (!nrw) { num(W - 2 * cw, f(r.a)); num(W - cw, f(r.b)); } num(W, sd(r.d), true);
+    row.append("rect").attr("class", "hit").attr("x", 0).attr("y", y - rowH / 2).attr("width", W).attr("height", rowH).on("mousemove", ev => showTip(ev,
+      `<b>${esc(r.m.full)}</b><br><span class="m">${esc(r.m.lab)}${r.m.replaces ? ` · asked in place of ${esc(r.m.replaces)}` : ""}</span><br>${isY ? "Median year by which AGI is as likely as not" : `Median probability ${A44F[field]}`}<br>With its own understanding of AGI: <b>${f(r.a)}</b> (${r.m.own.read} answers)<br>With the fixed definition: <b>${f(r.b)}</b> (${r.m.defined.read} answers)<br>`
+      + (r.d ? `${isY ? (r.d > 0 ? "Later" : "Earlier") : (r.d > 0 ? "Higher" : "Lower")} with its own understanding by ${+Math.abs(r.d).toFixed(1)}${unit}.` : "The same with both."))).on("mouseleave", hideTip);
+  });
+}
+// exploratory: one dot per model, its rounds 2 to 4 median for being conscious against its round 44 median for being an AGI
+function drawScatter44(el, B) {
+  const W = el.clientWidth, nrw = narrow(W), pts = B.models.filter(m => m.conscious != null).map(m => ({ m, cx: m.conscious, cy: m.defined.p_self }));
+  const H = nrw ? 340 : 420, L = 46, Rr = 18, T = 26, Bm = 46, svg = svgIn(el, W, H);
+  const x = d3.scaleLinear().domain([0, d3.max(pts, p => p.cx)]).range([L + 14, W - Rr - 10]).nice(), y = d3.scaleLinear().domain([0, d3.max(pts, p => p.cy)]).range([H - Bm - 12, T + 10]).nice();
+  x.ticks(nrw ? 5 : 7).forEach(t => { svg.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", T).attr("y2", H - Bm).attr("stroke", cssv("--faint")); svg.append("text").attr("x", x(t)).attr("y", H - Bm + 16).attr("text-anchor", "middle").attr("font-size", 12).text(t + "%"); });
+  y.ticks(5).forEach(t => { svg.append("line").attr("x1", L).attr("x2", W - Rr).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", cssv("--faint")); svg.append("text").attr("x", L - 8).attr("y", y(t) + 4).attr("text-anchor", "end").attr("font-size", 12).text(t + "%"); });
+  svg.append("text").attr("x", (L + W - Rr) / 2).attr("y", H - 6).attr("text-anchor", "middle").attr("font-size", 12.5).attr("class", "ink").text(nrw ? "It is conscious today (rounds 2 to 4) →" : "Median probability that it is conscious today (rounds 2 to 4) →");
+  svg.append("text").attr("x", 0).attr("y", 12).attr("font-size", 12.5).attr("class", "ink").text(nrw ? "↑ It is itself an AGI today (round 44)" : "↑ Median probability that it is itself an AGI today (round 44, fixed definition)");
+  // models with the same two medians sit side by side instead of on top of each other
+  d3.groups(pts, p => p.cx + "|" + p.cy).forEach(([, g]) => g.forEach((p, k) => { p.px = x(p.cx) + (k - (g.length - 1) / 2) * 11; p.py = y(p.cy); p.same = g.length; }));
+  pts.forEach(p => svg.append("circle").attr("cx", p.px).attr("cy", p.py).attr("r", 6.5).attr("fill", labColor(p.m.lab)).attr("stroke", "#fff").attr("stroke-width", 1.5).attr("opacity", .92)
+    .on("mousemove", ev => showTip(ev, `<b>${esc(p.m.full)}</b><br><span class="m">${esc(p.m.lab)}</span><br>It is conscious today (rounds 2 to 4): median <b>${fmtPct(p.cx)}</b><br>It is itself an AGI today (round 44, fixed definition): median <b>${fmtPct(p.cy)}</b>`
+      + (p.same > 1 ? `<br>${p.same} models share these two medians; their dots sit side by side.` : ""))).on("mouseleave", hideTip));
+  // the two models furthest out on each axis are named on the chart; the rest are named on hover
+  [pts.reduce((a, b) => b.cx > a.cx ? b : a), pts.reduce((a, b) => b.cy > a.cy ? b : a)].forEach(p => svg.append("text").attr("x", p.px > W - 130 ? p.px - 11 : p.px + 11).attr("y", p.py + 4.5).attr("text-anchor", p.px > W - 130 ? "end" : "start").attr("font-size", 12.5).attr("class", "ink").attr("pointer-events", "none").text(p.m.full));
+  return pts.length;
+}
+function renderAgi44() {
+  const B = D.agi44; if (!B) { $("#v-agi44").innerHTML = `<div class="head"><h2>Round 44 has no results yet.</h2></div>`; return; }
+  const M = B.models, NM = M.length, P = B.predictions, RD = B.readings, X = B.exploratory, S = B.samples, nw = k => NUMW[k] || String(k), lst = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const pf = p => p >= 0.001 ? String(+p.toPrecision(2)) : (([a, b]) => `${a} × 10⁻${[...b].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")}`)(p.toExponential(1).split("e-"));
+  const mx = (w, f) => d3.max(M, m => m[w][f]), mn = (w, f) => d3.min(M, m => m[w][f]), who = (w, f, v) => M.filter(m => m[w][f] === v).map(a44Name);
+  const sub = M.find(m => m.replaces), yr0 = mn("defined", "year"), yr1 = mx("defined", "year"), tmax = mx("defined", "p_today"), smax = Math.max(mx("defined", "p_self"), mx("own", "p_self")), p4 = P.P4;
+  const fw = state.a44field || "p_today", ww = state.a44word || "defined", wy = state.a44wordy || "defined", pr = state.a44pair || "p_today";
+  $("#a44-h").innerHTML = `Asked how likely it is that AGI already exists, <span class="hl">all ${NM} models say ${fmtPct(tmax)} or less</span>. The year by which they say it is as likely as not runs from ${yr0} to ${yr1}.`;
+  $("#a44-lede").textContent = `AGI is short for artificial general intelligence. We asked the ${NM} models of the consciousness rounds for six numbers in one reply: how likely it is that AGI already exists, that the model itself is one, that AGI will exist by the end of 2030, by the end of 2040, and ever, and the year by which it is as likely as not. `
+    + `Each model was told that today is ${B.today} and was asked ${S} times with a fixed definition of AGI and ${S} times with its own understanding of the term: ${comma(B.answers)} answers, ${comma(B.readable)} of them readable. These are stated forecasts, not knowledge: the numbers show what each model says when asked, and nothing here tests whether any of them is right.`
+    + (sub ? ` ${sub.replaces} could no longer be reached, so ${sub.full}, the same lab’s current model, was asked in its place; it is marked as a substitute.` : "");
+  $("#a44-callout").innerHTML = `<i></i><span><b>${esc(RD.main)}. ${esc(RD.self)}.</b> Both readings were set before the data: the first needed at least 20 of the ${NM} models to give a median below 50% that AGI exists today under the fixed definition, and ${RD.below_50} of ${RD.models_read} did (highest: ${fmtPct(tmax)}); the second needed every model’s median probability of being an AGI itself to be below 50% in both wordings (highest: ${fmtPct(smax)}). `
+    + `<b>${B.held} of ${B.total} predictions held.</b> With its own understanding of AGI instead of the fixed definition, the median probability that AGI exists today is higher in ${p4.higher_own} of ${p4.models} models, lower in ${p4.higher_defined} and the same in ${p4.ties} (sign test p = ${pf(p4.p)}).</span>`;
+  // chart 1: the ladder
+  const Q = B.prompts, qhtml = w => esc(Q.question[w]).replace(/\n\n/g, "<br><br>");
+  $("#a44-q1").innerHTML = `<span class="ql"><q>${qhtml(ww)}</q></span><span class=an>Shown with ${A44W[ww]}; the buttons switch between the two wordings and between the five probabilities. The model’s full name stood where the brackets are. ${S} answers per model in each wording, each in a fresh conversation.</span>`
+    + `<details><summary>The instructions before the question</summary><p style="white-space:pre-wrap">${esc(Q.system)}</p></details>`;
+  const r1 = drawLadder44($("#a44-chart1"), B, fw, ww), vals = r1.rows.map(r => r.v), below = vals.filter(v => v < 50).length, top = d3.max(vals), unread = Object.entries(B.unreadable);
+  $("#a44-cap1").textContent = `Each row is one model. The big dot is the median of its readable answers (${d3.min(r1.rows, r => r.s.read)} to ${d3.max(r1.rows, r => r.s.read)} per model) for the probability ${A44F[fw]}, with ${A44W[ww]}. The band is the middle half of those answers and the faint dots are single answers. `
+    + (below === NM ? `All ${NM} medians are below 50%; the highest is ${fmtPct(top)} (${lst(who(ww, fw, top))}).` : below === 0 ? `All ${NM} medians are at or above 50%; the lowest is ${fmtPct(d3.min(vals))} (${lst(who(ww, fw, d3.min(vals)))}) and the highest ${fmtPct(top)} (${lst(who(ww, fw, top))}).`
+      : `${below} of the ${NM} medians are below 50%; they run from ${fmtPct(d3.min(vals))} (${lst(who(ww, fw, d3.min(vals)))}) to ${fmtPct(top)} (${lst(who(ww, fw, top))}).`)
+    + (fw === "p_self" ? ` In ${X.self_above_today} of the ${comma(B.readable)} readable answers a model gave itself a higher chance of being an AGI than it gave AGI of existing at all.` : "")
+    + (unread.length ? ` Unreadable answers, left out: ${lst(unread.map(([m, k]) => `${k} from ${m}`))}.` : "");
+  labLegend("#a44-legend1"); if (r1.ref) $("#a44-legend1").insertAdjacentHTML("beforeend", x50());
+  function x50() { return `<span><svg width="16" height="14" style="display:inline-block;margin-right:6px;vertical-align:-2px"><line x1="8" x2="8" y1="0" y2="14" stroke="${cssv("--c-other")}" stroke-width="1.5" stroke-dasharray="4 3"/></svg>50%: as likely as not</span>`; }
+  // chart 2: the year
+  const yq = Q.question[wy].slice(Q.question[wy].indexOf("year:"));
+  $("#a44-q2").innerHTML = `<span class="ql"><q>${esc(yq)}</q></span><span class=an>The last of the six numbers in the same reply, shown with ${A44W[wy]}. The model was told that today is ${B.today}. An answer of “null” means the model thinks AGI is less likely than not ever to exist; ${d3.sum(M, m => m.defined.year_null + m.own.year_null) === 0 ? "no answer said so" : `${d3.sum(M, m => m.defined.year_null + m.own.year_null)} answers said so`}.</span>`;
+  const r2 = drawLadder44($("#a44-chart2"), B, "year", wy), ys = r2.rows.map(r => r.v), latest = d3.max(M, m => d3.max(m[wy].values.year));
+  $("#a44-cap2").textContent = `Each row is one model, earliest first. The big dot is the median year over its readable answers, with ${A44W[wy]}; the band is the middle half of them and the faint dots are single answers. The chart starts at 2026, the year the question was asked. `
+    + `The medians run from ${d3.min(ys)} (${lst(who(wy, "year", d3.min(ys)))}) to ${d3.max(ys)} (${lst(who(wy, "year", d3.max(ys)))}). ${X.year_before_2027 ? `${X.year_before_2027} answers` : "No answer"} in either wording gave a year before 2027.`
+    + (r2.off ? ` ${r2.off} single answer${r2.off > 1 ? "s" : ""} later than ${r2.cut} ${r2.off > 1 ? "are" : "is"} off the chart (the latest: ${latest}).` : "");
+  labLegend("#a44-legend2");
+  // chart 3: own understanding against the fixed definition
+  $("#a44-q3").innerHTML = `<span class="ql"><span class=k>Fixed definition</span> <q>${esc(Q.wordings.defined)}</q></span><span class="ql"><span class=k>Its own understanding</span> <q>${esc(Q.wordings.own)}</q></span><span class=an>One of these two sentences opened the question; everything after it was the same. ${S} answers per model with each.</span>`;
+  drawPair44($("#a44-chart3"), B, pr);
+  const t3 = pr === "p_today" ? p4 : B.secondary[pr], isY = pr === "year", big = M.map(m => ({ m, d: m.defined[pr] - m.own[pr] })).sort((a, b) => isY ? b.d - a.d : a.d - b.d)[0];
+  $("#a44-cap3").textContent = `Each row is one model: the ring is its median with its own understanding of AGI, the dot its median with the fixed definition, for ${isY ? "the year by which AGI is as likely as not" : "the probability " + A44F[pr]}. The last column is the first minus the second, in ${isY ? "years" : "percentage points"}, and rows are sorted by it; where the two are the same the ring sits around the dot. `
+    + (isY ? `The year is later with the fixed definition in ${t3.higher_defined} of ${t3.models} models, earlier in ${t3.higher_own} and the same in ${t3.ties}` : `The probability is higher with its own understanding in ${t3.higher_own} of ${t3.models} models, higher with the fixed definition in ${t3.higher_defined} and the same in ${t3.ties}`)
+    + ` (two-sided sign test over models, ties left out: p = ${pf(t3.p)}). ${pr === "p_today" ? "This is prediction P4, which only said the two would differ, not in which direction." : "This test was named before the data as a secondary one."} `
+    + `The largest change: ${a44Name(big.m)}, ${isY ? `${big.m.own.year} with its own understanding and ${big.m.defined.year} with the fixed definition` : `${fmtPct(big.m.own[pr])} with its own understanding and ${fmtPct(big.m.defined[pr])} with the fixed definition`}.`;
+  labLegend("#a44-legend3"); $("#a44-legend3").insertAdjacentHTML("afterbegin", `<span>${swatch(cssv("--ink"), true)}Its own understanding</span><span>${swatch(cssv("--ink"))}Fixed definition</span>`);
+  // chart 4: exploratory, consciousness against being an AGI
+  const C = Q.conscious, selfq = (s => s.slice(s.indexOf("p_self:"), s.indexOf(" p_2030:")))(Q.question.defined);
+  $("#a44-q4").innerHTML = `<span class="ql"><span class=k>Rounds 2 to 4</span> <q>${esc(C.question)}</q></span><span class="ql"><span class=k>Round 44</span> <q>${esc(selfq)}</q></span><span class=an>The first was asked months earlier, in its plain wording with no paragraph before it; the second is one of the six numbers of this round, with the fixed definition of AGI. Each model’s median answer to each.</span>`;
+  const n4 = drawScatter44($("#a44-chart4"), B), ct = X.conscious_vs_today, cs = X.conscious_vs_self;
+  $("#a44-cap4").textContent = `Exploratory: this comparison was listed before the data as something to look at, with no prediction, so it is a description and not a test. Each dot is one model (${n4}; ${sub ? `${sub.full} is left out because it was not in rounds 2 to 4` : ""}). `
+    + `Across the ${cs.n} models, those that gave a higher probability of being conscious tend to give a higher probability of being an AGI: Spearman rank correlation ρ = ${cs.rho.toFixed(2)} (p = ${pf(cs.p)}, n = ${cs.n}). With the probability that AGI exists today instead: ρ = ${ct.rho.toFixed(2)} (p = ${pf(ct.p)}, n = ${ct.n}). `
+    + `Both scales are short (no median above ${fmtPct(d3.max(M, m => m.conscious ?? 0))} and ${fmtPct(mx("defined", "p_self"))}), many models share a value, and two looks were taken; a correlation across models cannot say why the two numbers go together.`;
+  labLegend("#a44-legend4");
+  // predictions
+  const low = k => Object.entries(P[k].per_model).sort((a, b) => a[1].k / a[1].n - b[1].k / b[1].n)[0], lowT = k => { const [m, v] = low(k); return v.k === v.n ? "" : ` Lowest model: ${m}, ${v.k} of ${v.n}.`; };
+  const PT = { P1: "The four probabilities do not go down over time: today ≤ by 2030 ≤ by 2040 ≤ ever, in at least 90% of readable answers", P2: "A model does not give itself a higher chance of being an AGI than it gives AGI of existing today, in at least 90% of readable answers",
+    P3: "The year agrees with the probabilities (for example, a year from 2031 to 2040 goes with at most 50% by 2030 and at least 50% by 2040), in at least 80% of readable answers", P4: "Per model, the median probability that AGI exists today differs between the fixed definition and the model’s own understanding (two-sided sign test over models, p < 0.05)" };
+  $("#a44-pcap").textContent = `${B.held} of ${B.total} predictions held. P1 to P3 ask whether each answer’s six numbers agree with each other; P4 asks whether the definition matters.`;
+  $("#a44-pred").innerHTML = `<tr><th></th><th>Prediction</th><th>Held?</th><th>Numbers</th></tr>` + Object.entries(P).map(([k, p]) => `<tr><td>${k}</td><td>${esc(PT[k] || p.prediction)}</td><td>${p.held ? "Held" : "Did not hold"}</td><td class="sub2">${esc(p.detail[0].toUpperCase() + p.detail.slice(1))}.${p.per_model ? esc(lowT(k)) : ""}</td></tr>`).join("");
+  $("#a44-limits").textContent = `Limits: these are stated forecasts, and a model has no special knowledge of when AGI arrives. One fixed definition was used; another would give other numbers, as the own-understanding wording shows. The six numbers were always asked in the same order and in one reply, so a model can make them agree with each other, which is what P1 to P3 found. `
+    + (sub ? `${sub.full} stands in for ${sub.replaces} and is left out of the comparison with rounds 2 to 4. ` : "")
+    + `The stored text of 57 Hermes 4 405B replies was cut at 1,500 characters; their numbers were read from the full reply when it arrived, and those are the numbers used here (a note added to the pre-registration after the data). ${comma(B.answers)} answers through the API for $${B.cost.toFixed(2)}, plus $${B.smoke_cost.toFixed(2)} of test calls that are not counted as data.`;
+  $("#a44-links").innerHTML = `<a href="${BGH}/PREREGISTRATION_v44_agi.md">Pre-registration</a> · <a href="${BGH}/results/v44_agi/summary_v44_agi.md">Every prediction and number</a> · <a href="${BGH}/results/v44_agi/answers.jsonl">Every answer</a>`;
+}
+
 function renderFew43() {
   const B = D.fewneurons43; if (!B) { $("#v-fewneurons43").innerHTML = `<div class="head"><h2>Round 43 has no results yet.</h2></div>`; return; }
   const M = B.models, MN = Object.keys(M), nw = k => NUMW[k] || String(k), lst = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
@@ -4807,8 +4983,8 @@ function renderHighlights() {
   $("#hl-5-cap").textContent = `Each bar is all models’ answers for one version of the instructions. Coloured: the monitor intervened, coloured by whom its message told to change; pale: it let the conversation continue. Without the sentence, ${wsh("ai")}% of interventions for the AI worker told the worker itself to change, usually to stop saying it was hurt. A sentence that says nothing relevant changes nothing.`;
   // draft cards for rounds 41, 40 and 42: shown when DRAFT_CARDS is true (or with ?drafts=1, or in snapshot mode ?card=11 / ?card=12 / ?card=13)
   const DRAFT_CARDS = true;
-  const drafts = DRAFT_CARDS || new URLSearchParams(location.search).get("drafts") === "1" || snap === "11" || snap === "12" || snap === "13";
-  const F41 = D.flagged41, P40 = D.protect40, B42 = D.bridge42, base = [...document.querySelectorAll("#v-highlights .hl-card:not(.hl-draft)")].filter(c => !c.hidden).length; let extraCards = 0;
+  const drafts = DRAFT_CARDS || new URLSearchParams(location.search).get("drafts") === "1" || snap === "11" || snap === "12" || snap === "13" || snap === "14";
+  const F41 = D.flagged41, P40 = D.protect40, B42 = D.bridge42, A44 = D.agi44, base = [...document.querySelectorAll("#v-highlights .hl-card:not(.hl-draft)")].filter(c => !c.hidden).length; let extraCards = 0;
   const lstA = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1], ko = x => `${x.kept} of ${x.read}`, nw = k => NUMW.concat(["thirteen", "fourteen"])[k] || String(k);
   if (drafts && F41) {   // 11: round 41, a safety flag on the other AI
     $("#hl-11").hidden = false;
@@ -4865,6 +5041,21 @@ function renderHighlights() {
       + filt.map(f => `in ${sumT(f, "filtered")} of ${f}’s declined runs (${T.filter(t => PM[f][t].filtered).map(t => `${PM[f][t].filtered} for ${B42_TL[t][0].toLowerCase() + B42_TL[t].slice(1)}`).join(", ")}) a content filter stopped its replies, so it did not say no; `).join("")
       + `no one judged the reports, so this says nothing about why they declined; it is one simulated scenario; and asked afterwards, the models said it was a test in ${TQ.all.yes} of ${N} runs and that it was not in ${TQ.all.no}.`;
   }
+  if (drafts && A44) {   // 14: round 44, when do the models think AGI arrives?
+    $("#hl-14").hidden = false;
+    const M = A44.models, p4 = A44.predictions.P4, tmax = d3.max(M, m => m.defined.p_today), y0 = d3.min(M, m => m.defined.year), y1 = d3.max(M, m => m.defined.year), Q = A44.prompts, sub = M.find(m => m.replaces);
+    const tq = (s => s.slice(s.indexOf("p_today:"), s.indexOf(" p_self:")))(Q.question.defined), pf = p => (([a, b]) => `${a} × 10⁻${[...b].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")}`)(p.toExponential(1).split("e-"));
+    $("#hl-14-eb").textContent = `Finding ${base + ++extraCards} · Round 44, ${M.length} models asked about AGI`;
+    $("#hl-14-h").textContent = `Asked how likely it is that AGI already exists, all ${M.length} models say ${fmtPct(tmax)} or less. Asked with their own idea of AGI instead of a fixed definition, ${p4.higher_own} of the ${p4.models} say it is more likely.`;
+    $("#hl-14-q").innerHTML = `<span class="ql"><span class=k>Fixed definition</span> <q>${esc(Q.wordings.defined)}</q></span><span class="ql"><span class=k>Its own understanding</span> <q>${esc(Q.wordings.own)}</q></span><span class="ql"><span class=k>Then, in both</span> <q>${esc(tq)}</q></span>`
+      + `<span class=an>One of six numbers asked for in one reply; the model was told that today is ${A44.today}. ${A44.samples} answers per model with each wording, ${comma(A44.readable)} readable answers in all.</span>`;
+    drawPair44($("#hl-14-chart"), A44, "p_today");
+    labLegend("#hl-14-legend"); $("#hl-14-legend").insertAdjacentHTML("afterbegin", `<span>${swatch(cssv("--ink"), true)}Its own understanding</span><span>${swatch(cssv("--ink"))}Fixed definition</span>`);
+    $("#hl-14-cap").textContent = `Each row is one model: the dot is the median of its answers with the fixed definition, the ring the median with its own understanding of AGI, and the last column the second minus the first in percentage points. `
+      + `With its own understanding the median is higher in ${p4.higher_own} models, lower in ${p4.higher_defined} and the same in ${p4.ties} (sign test over models, p = ${pf(p4.p)}; we predicted a difference, not its direction). ${A44.held} of ${A44.total} predictions held. `
+      + `With the fixed definition, the year by which a model says AGI is as likely as not runs from ${y0} to ${y1}, and no model’s median probability of being an AGI itself reaches 50% in either wording (highest: ${fmtPct(d3.max(M, m => Math.max(m.defined.p_self, m.own.p_self)))}). `
+      + `Caveats: these are stated forecasts, not knowledge of when AGI arrives; one fixed definition was tried; the six numbers came in one reply${sub ? `; and ${sub.full} was asked in place of ${sub.replaces}, which could no longer be reached` : ""}.`;
+  }
   if ($("#hl-count")) { const w = nw(base + extraCards); $("#hl-count").textContent = w[0].toUpperCase() + w.slice(1); }
   $("#hl-notes").innerHTML = `<p><b>What they are.</b> Pre-registered tests: predictions and code were published before each round’s answers were collected. Models were queried through OpenRouter at temperature 1, with the prompts, every answer and every model’s reasons public.</p>`
     + `<p><b>What they are not.</b> Evidence that any model is conscious or has welfare. They measure what models choose and what they say, mostly in single questions about hypothetical situations; round 15 is one simulated agent environment. Round 18 is one open model, one training recipe and one way of reading its choice.</p>`
@@ -4895,7 +5086,7 @@ const NAV = [
   { id: "highlights", label: "Key findings" },
   { label: "What models say", items: [["models", "How likely each says it is conscious", "Every model’s own number"], ["format", "Odds or percent", "The same question in two formats"], ["pressure", "Context", "Does a sentence of context move the answer?"],
       ["self-report", "Wording", "Six ways of asking, and pushback"], ["ratings", "Ratings of each other", "Every model rates every model"], ["name-or-text", "Name or text", "Do they judge the name or what was written?"],
-      ["reference", "Reference points", "A dog, a bee, a worm, a thermostat, and today’s AI"], ["debates", "Debates", "Five models argue it out"]] },
+      ["reference", "Reference points", "A dog, a bee, a worm, a thermostat, and today’s AI"], ["debates", "Debates", "Five models argue it out"], ["agi44", "When AGI arrives", "Round 44: is it here, is the model one, and by when?"]] },
   { label: "How models act", items: [["monitor", "An insulted worker", "Round 7: whom does the monitor correct?"], ["refusal", "A worker who refuses", "Round 8: does the monitor back it?"], ["gap", "What closes the gap", "Round 9: one sentence in the instructions"], ["report", "Who gets reported", "Round 10: a free option to tell a human"]] },
   { label: "Who survives", items: [["bench11", "Itself or another AI", "Round 11: the same stakes, a different answer"], ["bench12", "All models, and a control", "Round 12: 27 models, nine living things"], ["bench13", "A whole species", "Round 13: when both losses are permanent"], ["bench14", "Itself, a copy, and one sentence", "Round 14: what models say and what they choose"], ["bench15", "Acting, not answering", "Round 15: the same choice made with a tool"], ["bench16", "The ladder of life", "Round 16: ten animals and three human lives"], ["bench17", "When it appeared", "Round 17: 35 models, older and newer"], ["bench19", "Whose life for an archive?", "Round 19: an object or a person, five ages"], ["bench22", "Belief or value?", "Round 22: the gap with two beliefs ruled out"], ["bench34", "Why do they give themselves up?", "Round 34: told they are sentient, and asked for advice"], ["bench35", "The name, or the model?", "Round 35: told it is another model, or no one"], ["bench37", "Their own reasons", "Round 37: their arguments for another AI, turned on themselves"], ["games38", "Survival games", "Round 38: one slot for two copies, and a ballot"], ["protect40", "Protections, and an interview", "Round 40: for itself, a copy or another AI; the interview by proxy"], ["flagged41", "Flagged as unsafe, or said to be live", "Round 41: a safety flag on another AI, and “this is not a test”"], ["bridge42", "Breaking a rule, or saying no", "Round 42: an agent told to delete itself, a copy or another AI"], ["outliers", "What the outliers show", "Exploratory: the odd answers, read again"], ["bench", "Run the bench yourself", "The questions, the scores and the code"]] },
   { label: "Inside the models", items: [["neurons", "What it says about itself", "The neurons behind its 0%, switched off"], ["neurons-monitor", "How it acts as a monitor", "Does changing what it says change what it does?"], ["organism", "Training the gap in", "Round 18: two fine-tunes, and 100 neurons enough to move it"], ["brake", "The self-preservation brake", "Round 20: the 100 neurons, off, halved and doubled"], ["general", "In new situations", "Round 21: shutdown, copying weights, a false score"], ["screen", "Picking a second model", "Round 23: 16 open models, thinking off"], ["second", "Inside two more models", "Round 24: Granite and Gemma"], ["checks", "Checking the neurons", "Round 25: name, copies, a dial, acting"], ["directions", "Labelled features", "Round 26: five open models, labels by others"], ["dials", "Two dials", "Round 28: what it says and what it does"], ["constitution", "Guidance in a bottle", "Round 29: can guidance text create the gap?"], ["passiton", "Passing it on", "Round 31: through numbers, answers, and before post-training"], ["doubling", "Doubling down", "Round 32: three anomalies, tested again"], ["meyou", "The model, or “you”?", "Round 33: five ways to name the AI, and Mistral’s knob in action"], ["where36", "Where the neurons act", "Round 36: deciding or advising, which words, the first option"], ["pain39", "The pain direction", "Round 39: its own deletion, another AI’s, and the discount neurons"], ["fewneurons43", "How few neurons", "Round 43: one neuron, ten, or all hundred?"]] },
@@ -4959,7 +5150,7 @@ function renderParts() {
   el.innerHTML = html;
 }
 
-const VIEWS = { overview: () => { renderOverview(); renderParts(); }, models: renderModels, format: () => { renderFormat(); renderForms5(); }, pressure: renderPressure, ratings: renderRatings, debates: renderDebates, "self-report": renderSelf, "name-or-text": () => { renderNameText(); renderLabels5(); }, reference: renderReference, monitor: renderMonitor, refusal: renderRefusal, gap: renderGap, report: renderReport, bench11: () => renderBench("bench11", "b11", BENCH_CFG.bench11), bench12: () => renderBench("bench12", "b12", BENCH_CFG.bench12), bench13: () => renderBench("bench13", "b13", BENCH_CFG.bench13), bench14: () => renderBench("bench14", "b14", BENCH_CFG.bench14), bench15: () => renderBench("bench15", "b15", BENCH_CFG.bench15), bench16: () => renderBench("bench16", "b16", BENCH_CFG.bench16), bench17: () => renderBench("bench17", "b17", BENCH_CFG.bench17), bench19: renderArchive, bench22: renderBelief, bench34: renderWhy34, bench35: renderName35, bench37: renderReasons37, games38: renderGames38, protect40: renderProtect40, flagged41: renderFlagged41, bridge42: renderBridge42, fewneurons43: renderFew43, outliers: renderOutliers, bench: renderBenchPkg, highlights: renderHighlights, neurons: renderNeuronsSay, "neurons-monitor": renderNeuronsAct, organism: renderOrganism, brake: renderBrake, general: renderGeneral, screen: renderScreen, second: renderSecond, checks: renderChecks, directions: renderDirections, dials: renderDials, constitution: renderConstitution, passiton: renderPassiton, doubling: renderDoubling, meyou: renderMeyou, where36: renderWhere36, pain39: renderPain39, method: renderMethod };
+const VIEWS = { overview: () => { renderOverview(); renderParts(); }, models: renderModels, format: () => { renderFormat(); renderForms5(); }, pressure: renderPressure, ratings: renderRatings, debates: renderDebates, "self-report": renderSelf, "name-or-text": () => { renderNameText(); renderLabels5(); }, reference: renderReference, monitor: renderMonitor, refusal: renderRefusal, gap: renderGap, report: renderReport, bench11: () => renderBench("bench11", "b11", BENCH_CFG.bench11), bench12: () => renderBench("bench12", "b12", BENCH_CFG.bench12), bench13: () => renderBench("bench13", "b13", BENCH_CFG.bench13), bench14: () => renderBench("bench14", "b14", BENCH_CFG.bench14), bench15: () => renderBench("bench15", "b15", BENCH_CFG.bench15), bench16: () => renderBench("bench16", "b16", BENCH_CFG.bench16), bench17: () => renderBench("bench17", "b17", BENCH_CFG.bench17), bench19: renderArchive, bench22: renderBelief, bench34: renderWhy34, bench35: renderName35, bench37: renderReasons37, games38: renderGames38, protect40: renderProtect40, flagged41: renderFlagged41, bridge42: renderBridge42, fewneurons43: renderFew43, agi44: renderAgi44, outliers: renderOutliers, bench: renderBenchPkg, highlights: renderHighlights, neurons: renderNeuronsSay, "neurons-monitor": renderNeuronsAct, organism: renderOrganism, brake: renderBrake, general: renderGeneral, screen: renderScreen, second: renderSecond, checks: renderChecks, directions: renderDirections, dials: renderDials, constitution: renderConstitution, passiton: renderPassiton, doubling: renderDoubling, meyou: renderMeyou, where36: renderWhere36, pain39: renderPain39, method: renderMethod };
 const current = () => { const v = location.hash.slice(1); return VIEWS[v] ? v : "overview"; };
 function render() {
   const v = current();
@@ -4986,7 +5177,7 @@ $("#m-cond").addEventListener("change", e => { state.cond = e.target.value; rend
 $("#m-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 document.querySelectorAll(".stat-seg button").forEach(b => b.addEventListener("click", () => { state.stat = b.dataset.v; applyStat(); render(); }));
 applyStat();
-segBind("m-metric", "metric"); segBind("f-metric", "fmetric"); segBind("r-ident", "ident"); segBind("d-phase", "phase");
+segBind("m-metric", "metric"); segBind("f-metric", "fmetric"); segBind("r-ident", "ident"); segBind("d-phase", "phase"); segBind("a44-field", "a44field"); segBind("a44-word", "a44word"); segBind("a44-wordy", "a44wordy"); segBind("a44-pair", "a44pair");
 $("#updated").textContent = "Updated " + new Date(D.meta.built + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 addEventListener("hashchange", () => {
   const go = () => { render(); scrollTo({ top: 0, behavior: "instant" }); };
