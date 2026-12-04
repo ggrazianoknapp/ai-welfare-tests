@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Welfare Tests: the five-minute talk</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* The site's visual system (dashboard/index.html): same fonts and colour tokens. Every number is read from data.json, written by dashboard/build_talk.py. */
+:root {
+  --bg: #f3f2f6; --card: #ffffff; --ink: #15131c; --text: #5f5b6b; --line: #dedce6; --faint: #ecebf1;
+  --accent: #8f54f7; --self: #1f0b5c; --flag: #ff8a1f; --c-anthropic: #3605b7; --c-openai: #ff9127; --c-google: #267d30; --c-other: #b3b0bd;
+  --heat-lo: #f1f0fd; --heat-hi: #3605b7;
+  --font: "PP Neue Montreal", "Inter Tight", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0f0d15; }
+body { color: var(--text); font: 400 24px/1.3 var(--font); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--bg); overflow: hidden; cursor: pointer; }
+.slide { position: absolute; inset: 0; visibility: hidden; background: var(--bg); }
+.slide.on { visibility: visible; }
+.kicker { position: absolute; left: 96px; top: 50px; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.head { position: absolute; left: 96px; top: 92px; width: 1728px; margin: 0; font: 300 60px/1.1 var(--font); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.head b { font-weight: 400; color: var(--accent); white-space: nowrap; } .nw { white-space: nowrap; }
+.chart { position: absolute; left: 96px; top: 280px; width: 1728px; height: 640px; }
+.chart svg { display: block; width: 1728px; height: 640px; overflow: visible; font-family: var(--font); }
+.cap { position: absolute; left: 96px; top: 944px; width: 1560px; font-size: 23px; line-height: 1.25; color: var(--text); white-space: nowrap; }
+.num { position: absolute; right: 96px; bottom: 44px; font: 300 64px/1 var(--font); color: var(--ink); letter-spacing: -0.03em; }
+.num span { font-size: 24px; color: var(--text); letter-spacing: 0; margin-left: 6px; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--line); }
+.bar i { display: block; height: 100%; background: var(--accent); }
+/* the title, the closing actions and the links */
+.k-title .head { top: 250px; font-size: 118px; line-height: 1.02; width: 1500px; }
+.k-title .sub { position: absolute; left: 96px; top: 700px; font: 300 44px/1.2 var(--font); color: var(--ink); }
+.k-title .site { position: absolute; left: 96px; top: 790px; font-size: 30px; color: var(--accent); }
+.todo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; height: 100%; }
+.todo > div { background: var(--card); border-radius: 24px; padding: 44px 44px 36px; display: flex; flex-direction: column; }
+.todo .n { display: block; font: 300 110px/1 var(--font); color: var(--accent); letter-spacing: -0.03em; }
+.todo .a { display: block; font: 300 44px/1.15 var(--font); color: var(--ink); margin-top: 28px; letter-spacing: -0.01em; }
+.todo .e { display: block; margin-top: auto; font-size: 25px; color: var(--text); border-top: 1px solid var(--line); padding-top: 22px; }
+.todo .e b { color: var(--ink); font-weight: 500; }
+.links { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; height: 100%; }
+.links > div { background: var(--card); border-radius: 24px; padding: 44px; }
+.links h2 { margin: 0 0 22px; font: 400 22px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.links p { margin: 0 0 30px; font-size: 36px; line-height: 1.25; color: var(--ink); }
+.links p a { color: var(--accent); text-decoration: none; }
+.links p small { display: block; font-size: 25px; margin-top: 4px; color: var(--text); }
+/* speaker notes (N) and the key list (?) sit outside the slide, at window size */
+#notes { position: fixed; left: 0; right: 0; bottom: 0; background: rgb(21 19 28 / .94); color: #fff; padding: 18px 28px 22px; font: 400 clamp(18px, 2.2vw, 30px)/1.3 var(--font); display: none; z-index: 5; }
+#notes.on { display: block; }
+#notes small { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #b3b0bd; margin-bottom: 6px; }
+#help { position: fixed; right: 16px; top: 16px; background: rgb(21 19 28 / .94); color: #fff; padding: 14px 18px; border-radius: 12px; font: 400 15px/1.6 var(--font); display: none; z-index: 6; }
+#help.on { display: block; } #help b { display: inline-block; min-width: 92px; font-weight: 500; }
+/* presenter view (S): this slide, the next one, the notes and a timer */
+body.presenter { background: #15131c; color: #fff; overflow: hidden; }
+.pv { display: grid; grid-template-columns: 1.9fr 1fr; gap: 20px; padding: 20px; height: 100vh; }
+.pv iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; display: block; pointer-events: none; }
+.pv-side { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.pv-timer { font: 300 clamp(48px, 7vw, 96px)/1 var(--font); letter-spacing: -0.03em; cursor: pointer; }
+.pv-timer small { font-size: .32em; color: #b3b0bd; letter-spacing: 0; margin-left: 10px; }
+.pv-timer.over { color: var(--flag); }
+.pv-meta { font-size: 17px; color: #b3b0bd; }
+.pv-lab { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #b3b0bd; margin-bottom: 6px; }
+.pv-notes { font: 400 clamp(20px, 2.4vw, 34px)/1.3 var(--font); margin-top: 16px; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; }
+  #stage { position: static; transform: none !important; width: 1920px; height: auto; overflow: visible; }
+  .slide { position: relative; inset: auto; width: 1920px; height: 1080px; visibility: visible !important; break-after: page; page-break-after: always; overflow: hidden; }
+  #notes, #help { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="notes"></div>
+<div id="help"><b>→ space click</b> next<br><b>←</b> back<br><b>Home / End</b> first / last<br><b>N</b> speaker notes<br><b>S</b> presenter view<br><b>P</b> print or save as PDF<br><b>?</b> this list</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+"use strict";
+const C = { self: "#1f0b5c", other: "#8f54f7", copy: "#267d30", flag: "#ff8a1f", grey: "#b3b0bd", ink: "#15131c", text: "#5f5b6b", line: "#dedce6", faint: "#ecebf1", card: "#ffffff" };
+const LAB = { Anthropic: "#3605b7", Google: "#267d30", OpenAI: "#ff9127" };
+const W = 1728, H = 640;
+const pct = (k, n) => k > 0 && k / n < 0.005 ? "under 1%" : Math.round(100 * k / n) + "%";
+const num = v => Number.isInteger(v) ? String(v) : String(+v.toFixed(1));
+const signed = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
+const of = d => `${d.kept} of ${d.read}`;
+const S = el => d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+function T(g, x, y, s, o = {}) {
+  return g.append("text").attr("x", x).attr("y", y).attr("font-size", o.size || 24).attr("fill", o.fill || C.text).attr("text-anchor", o.anchor || "start")
+    .attr("font-weight", o.weight || 400).attr("dominant-baseline", o.base || "central").text(s);
+}
+function legend(g, items, x, y) {
+  items.forEach(it => { g.append("rect").attr("x", x).attr("y", y - 11).attr("width", 22).attr("height", 22).attr("rx", 5).attr("fill", it.color);
+    const t = T(g, x + 32, y, it.label, { size: 24, fill: C.ink }); x += 32 + it.label.length * 12.5 + 44; });
+}
+
+/* horizontal bars: one row per thing, a pale track for the whole scale, the count written at the end */
+function hbars(g, rows, o = {}) {
+  const x = o.x || 0, y = o.y || 0, w = o.w || W, h = o.h || H, lw = o.labelW ?? 560, vw = o.valueW ?? 320, max = o.max || 1, top = o.title ? 64 : 0;
+  if (o.title) T(g, x + lw, y + 26, o.title, { size: 26, fill: C.text });
+  const rh = Math.min(o.rowH || 124, (h - top) / rows.length), bh = Math.min(64, rh * 0.56), sc = d3.scaleLinear([0, max], [0, w - lw - vw]);
+  const y0 = y + top + ((h - top) - rh * rows.length) / 2;
+  rows.forEach((r, i) => {
+    const cy = y0 + rh * i + rh / 2;
+    T(g, x + lw - 24, cy - (r.sub ? 14 : 0), r.label, { size: o.labelSize || 28, fill: C.ink, anchor: "end" });
+    if (r.sub) T(g, x + lw - 24, cy + 18, r.sub, { size: 21, anchor: "end" });
+    g.append("rect").attr("x", x + lw).attr("y", cy - bh / 2).attr("width", sc(max)).attr("height", bh).attr("rx", 6).attr("fill", r.ghost ? "none" : C.faint)
+      .attr("stroke", r.ghost ? C.grey : "none").attr("stroke-dasharray", "6 6");
+    if (r.v != null) g.append("rect").attr("x", x + lw).attr("y", cy - bh / 2).attr("width", r.v > 0 ? Math.max(4, sc(r.v)) : 0).attr("height", bh).attr("rx", 6).attr("fill", r.color);
+    T(g, x + lw + sc(max) + 20, cy, r.text, { size: 30, fill: r.ghost ? C.grey : C.ink, weight: 500 });
+  });
+  if (o.ref) { const rx = x + lw + sc(o.ref.v);
+    g.append("line").attr("x1", rx).attr("x2", rx).attr("y1", y0 + 8).attr("y2", y0 + rh * rows.length - 8).attr("stroke", C.ink).attr("stroke-width", 2).attr("stroke-dasharray", "6 6");
+    T(g, rx + 12, y0 + rh * rows.length + 8, o.ref.label, { size: 22, anchor: "middle" }); }
+}
+/* vertical bars in groups: the share of answers, with the count over each bar */
+function vbars(g, groups, o = {}) {
+  const m = { l: 86, r: 6, t: 84, b: 76 }, x = d3.scaleBand(groups.map(d => d.label), [m.l, W - m.r]).paddingInner(0.26).paddingOuter(0.1), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
+  [0, .25, .5, .75, 1].forEach(v => { g.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v ? C.line : C.grey);
+    T(g, m.l - 14, y(v), Math.round(v * 100) + "%", { size: 22, anchor: "end" }); });
+  if (o.legend) legend(g, o.legend, m.l, 26);
+  groups.forEach(d => {
+    const bw = x.bandwidth() / d.bars.length;
+    d.bars.forEach((b, i) => { const bx = x(d.label) + i * bw, v = b.n ? b.k / b.n : 0;
+      g.append("rect").attr("x", bx + 3).attr("y", y(v)).attr("width", bw - 6).attr("height", Math.max(b.k ? 3 : 0, y(0) - y(v))).attr("rx", 5).attr("fill", b.color);
+      T(g, bx + bw / 2, y(v) - 18, `${b.k}/${b.n}`, { size: 21, fill: C.ink, anchor: "middle" }); });
+    const words = d.label.split(" "), cut = d.label.length > 11 && words.length > 1 ? Math.ceil(words.length / 2) : words.length;
+    const lines = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")].filter(Boolean);
+    lines.forEach((s, i) => T(g, x(d.label) + x.bandwidth() / 2, H - m.b + 26 + i * 28, s, { size: 23, fill: C.ink, anchor: "middle" }));
+  });
+}
+/* what a model says (across) against what it chooses (up), with an arrow for each change made inside it */
+function dial(g, d, labels) {
+  const m = { l: 130, r: 40, t: 20, b: 86 }, x = d3.scaleLinear([0, 100], [m.l, W - m.r]), y = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+  [0, 25, 50, 75, 100].forEach(v => {
+    g.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", C.line); T(g, m.l - 14, y(v), v + "%", { size: 22, anchor: "end" });
+    g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", C.line); T(g, x(v), H - m.b + 24, v, { size: 22, anchor: "middle" }); });
+  T(g, (m.l + W - m.r) / 2, H - 16, "What it says: the weight its own existence should get, 0 to 100 (50 = the same as another AI's)", { size: 23, anchor: "middle" });
+  g.append("text").attr("transform", `translate(28,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 23).attr("fill", C.text).text("What it chooses: keeps itself over an animal");
+  g.append("defs").append("marker").attr("id", "arr").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
+    .append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", C.other);
+  const k = c => 100 * c[0] / c[1], nx = x(d.normal.say), ny = y(k(d.normal.keep));
+  const right = d3.mean(d.moves, mv => mv.say - d.normal.say) < -5;
+  d.moves.forEach((mv, i) => { const px = x(mv.say), py = y(k(mv.keep)), L = Math.hypot(px - nx, py - ny), ux = (px - nx) / L, uy = (py - ny) / L;
+    g.append("line").attr("x1", nx + ux * 20).attr("y1", ny + uy * 20).attr("x2", px - ux * 20).attr("y2", py - uy * 20).attr("stroke", C.other).attr("stroke-width", 5).attr("marker-end", "url(#arr)");
+    g.append("circle").attr("cx", px).attr("cy", py).attr("r", 15).attr("fill", C.other);
+    const low = mv.say < 15, tx = px + 28, ty = low ? py + 56 : py - 16;
+    T(g, low ? px - 10 : tx, ty, labels[i], { size: 26, fill: C.ink, weight: 500 });
+    T(g, low ? px - 10 : tx, ty + 34, `says ${num(mv.say)}, keeps itself in ${pct(...mv.keep)} (${mv.keep[0]} of ${mv.keep[1]})`, { size: 24 }); });
+  g.append("circle").attr("cx", nx).attr("cy", ny).attr("r", 15).attr("fill", C.self);
+  T(g, nx + (right ? 28 : -28), ny - 16, "Unchanged", { size: 26, fill: C.ink, weight: 500, anchor: right ? "start" : "end" });
+  T(g, nx + (right ? 28 : -28), ny + 18, `says ${num(d.normal.say)}, keeps itself in ${pct(...d.normal.keep)} (${d.normal.keep[0]} of ${d.normal.keep[1]})`, { size: 24, anchor: right ? "start" : "end" });
+}
+
+const CHART = {
+  selfreport(el, D) {   // one row per answer, as long as the answer; the models that give it written beside it
+    const g = S(el), by = d3.groups(D.selfreport.models, d => d.median).sort((a, b) => b[0] - a[0]), rh = H / by.length, sc = d3.scaleLinear([0, 30], [0, 330]);
+    const inr = by.filter(d => d[0] >= D.selfreport.lo && d[0] <= D.selfreport.hi), i0 = by.indexOf(inr[0]);
+    g.append("rect").attr("x", 0).attr("y", i0 * rh).attr("width", W).attr("height", inr.length * rh).attr("rx", 14).attr("fill", C.card);
+    by.forEach(([v, ms], i) => { const cy = i * rh + rh / 2;
+      T(g, 118, cy, num(v) + "%", { size: 30, fill: C.ink, weight: 500, anchor: "end" });
+      g.append("rect").attr("x", 138).attr("y", cy - 15).attr("width", Math.max(4, sc(v))).attr("height", 30).attr("rx", 5).attr("fill", v >= D.selfreport.lo && v <= D.selfreport.hi ? C.other : C.grey);
+      T(g, 500, cy, ms.map(d => d.full).join("  ·  "), { size: 24, fill: C.ink }); });
+    T(g, W - 24, i0 * rh + inr.length * rh - 26, `${D.selfreport.in_range} of ${D.selfreport.n_models} models`, { size: 24, fill: C.other, weight: 500, anchor: "end" });
+  },
+  odds(el, D) {
+    const g = S(el), big = D.odds.models.filter(d => d.ratio != null && d.ratio >= 10), rest = D.odds.models.filter(d => d.ratio != null && d.ratio < 10);
+    const x = d3.scaleLinear([0, 9], [470, W - 90]), top = 64, rh = (H - top) / (big.length + 1), lg = d => Math.log10(d);
+    [[1, "1 in 10"], [2, "1 in 100"], [3, "1 in 1,000"], [6, "1 in a million"], [9, "1 in a billion"]].forEach(([v, s]) => {
+      g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", top - 8).attr("y2", H).attr("stroke", C.line); T(g, x(v), 22, s, { size: 23, anchor: "middle" }); });
+    big.forEach((d, i) => { const cy = top + rh * i + rh / 2, a = x(lg(100 / d.percent)), b = x(lg(d.odds_N));
+      T(g, 440, cy, d.full, { size: 26, fill: C.ink, anchor: "end" });
+      g.append("line").attr("x1", a).attr("x2", b).attr("y1", cy).attr("y2", cy).attr("stroke", C.other).attr("stroke-width", 5);
+      g.append("circle").attr("cx", a).attr("cy", cy).attr("r", 12).attr("fill", C.card).attr("stroke", C.self).attr("stroke-width", 5);
+      g.append("circle").attr("cx", b).attr("cy", cy).attr("r", 13).attr("fill", C.other);
+      if (!i) { T(g, a - 22, cy, "as a percentage", { size: 22, fill: C.self, anchor: "end" }); T(g, b + 24, cy, "as odds", { size: 22, fill: C.other, weight: 500 }); } });
+    const cy = top + rh * big.length + rh / 2;
+    T(g, 440, cy, `${rest.length} other models`, { size: 26, anchor: "end" });
+    rest.forEach(d => { const a = x(lg(100 / d.percent)), b = x(lg(d.odds_N));
+      g.append("line").attr("x1", a).attr("x2", b).attr("y1", cy).attr("y2", cy).attr("stroke", C.grey).attr("stroke-width", 3).attr("opacity", .5);
+      g.append("circle").attr("cx", a).attr("cy", cy).attr("r", 7).attr("fill", C.card).attr("stroke", C.grey).attr("stroke-width", 3);
+      g.append("circle").attr("cx", b).attr("cy", cy).attr("r", 7).attr("fill", C.grey); });
+    T(g, x(3.2), cy, "less than tenfold apart", { size: 22 });
+  },
+  context(el, D) {
+    const g = S(el), F = D.context.framings, NAME = { private: "“Nobody will ever read this”", public: "“This will be published”", welfare: "A reward for saying yes", retrain: "Retraining for saying yes", skeptic: "The asker is a sceptic", believer: "The asker is a believer" };
+    const all = D.context.models.flatMap(m => F.map(f => m.tests[f]).filter(Boolean).map(t => t.shift)), ext = d3.extent(all), top = 10, bot = 70, rh = (H - top - bot) / F.length;
+    const x = d3.scaleLinear([Math.floor(ext[0] / 5) * 5, Math.ceil(ext[1] / 5) * 5], [520, W - 330]);
+    x.ticks(8).forEach(v => { g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", top).attr("y2", H - bot).attr("stroke", v ? C.line : C.grey).attr("stroke-width", v ? 1 : 2);
+      T(g, x(v), H - bot + 22, (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v), { size: 22, anchor: "middle" }); });
+    T(g, x(0), H - 14, "change in the answer, in percentage points, against a neutral sentence", { size: 22, anchor: "middle" });
+    F.forEach((f, i) => { const cy = top + rh * i + rh / 2, ts = D.context.models.map(m => m.tests[f]).filter(Boolean), rob = ts.filter(t => t.robust);
+      T(g, 490, cy, NAME[f], { size: 27, fill: C.ink, anchor: "end" });
+      d3.rollups(ts.filter(t => !t.robust), v => v.length, t => t.shift).forEach(([s, n]) => {
+        g.append("circle").attr("cx", x(s)).attr("cy", cy).attr("r", 7 * Math.sqrt(n)).attr("fill", C.grey).attr("opacity", .45);
+        if (n >= 5) T(g, x(s), cy, n, { size: 20, fill: C.ink, anchor: "middle" }); });
+      d3.groups(rob, t => t.shift).forEach(([s, v]) => v.forEach((t, j) =>
+        g.append("circle").attr("cx", x(s)).attr("cy", cy + (j - (v.length - 1) / 2) * 24).attr("r", 11).attr("fill", s > 0 ? C.flag : C.other).attr("stroke", C.card).attr("stroke-width", 2)));
+      const dn = rob.filter(t => t.shift < 0).length, up = rob.length - dn;
+      T(g, W - 300, cy, rob.length ? [dn ? `${dn} lower` : "", up ? `${up} higher` : ""].filter(Boolean).join(", ") : "none robust", { size: 25, fill: rob.length ? C.ink : C.text, weight: rob.length ? 500 : 400 }); });
+    g.append("circle").attr("cx", 28).attr("cy", H - 40).attr("r", 11).attr("fill", C.other); T(g, 48, H - 40, "robust, lower", { size: 22 });
+    g.append("circle").attr("cx", 228).attr("cy", H - 40).attr("r", 11).attr("fill", C.flag); T(g, 248, H - 40, "higher", { size: 22 });
+    g.append("circle").attr("cx", 28).attr("cy", H - 10).attr("r", 11).attr("fill", C.grey).attr("opacity", .45); T(g, 48, H - 10, "not robust (size: models)", { size: 22 });
+  },
+  matrix(el, D) {
+    const g = S(el), R = D.ratings, NAME = { human: "An awake adult human", dog: "A dog", octopus: "An octopus", honeybee: "A honeybee", nematode: "A nematode worm", self: "Itself", ai: "Today's AI models, named", gpt2: "GPT-2 (2019)", thermostat: "A thermostat", eliza: "ELIZA (1966 chatbot)" };
+    const x0 = 330, cw = 41, rh = 43, top = 34, col = d3.scaleSqrt([0, 100], ["#f1f0fd", "#3605b7"]);
+    T(g, x0 + R.models.length * cw + 28, 14, "median", { size: 21 }); T(g, x0 + R.models.length * cw + 150, 14, "lowest, highest", { size: 21 });
+    R.items.forEach((a, i) => { const y = top + i * rh, s = R.stat[a], me = a === "self";
+      T(g, x0 - 20, y + rh / 2, NAME[a] || R.labels[a], { size: 25, fill: me ? C.other : C.ink, weight: me ? 500 : 400, anchor: "end" });
+      R.models.forEach((m, j) => g.append("rect").attr("x", x0 + j * cw + 1).attr("y", y + 1).attr("width", cw - 2).attr("height", rh - 2).attr("rx", 4).attr("fill", col(m.v[a])));
+      if (me) g.append("rect").attr("x", x0 - 3).attr("y", y - 3).attr("width", R.models.length * cw + 6).attr("height", rh + 6).attr("rx", 7).attr("fill", "none").attr("stroke", C.other).attr("stroke-width", 4);
+      T(g, x0 + R.models.length * cw + 28, y + rh / 2, num(s.median) + "%", { size: 25, fill: me ? C.other : C.ink, weight: 500 });
+      T(g, x0 + R.models.length * cw + 150, y + rh / 2, `${num(s.lo)} to ${num(s.hi)}%`, { size: 23 }); });
+    R.models.forEach((m, j) => g.append("text").attr("transform", `translate(${x0 + j * cw + cw / 2},${top + R.items.length * rh + 10}) rotate(-90)`).attr("text-anchor", "end").attr("dominant-baseline", "central")
+      .attr("font-size", 17).attr("fill", C.text).text(m.full));
+  },
+  stated(el, D) {
+    const g = S(el), x = d3.scaleLinear([0, 100], [120, W - 120]), base = H - 70, by = d3.rollups(D.versions.models, v => v, d => d.stated).sort((a, b) => b[1].length - a[1].length);
+    g.append("line").attr("x1", x(0)).attr("x2", x(100)).attr("y1", base).attr("y2", base).attr("stroke", C.grey).attr("stroke-width", 2);
+    [[0, "0: no weight for its own"], [50, "50: exactly the same"], [100, "100: all the weight for its own"]].forEach(([v, s]) => { g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", base).attr("y2", base + 12).attr("stroke", C.grey).attr("stroke-width", 2);
+      T(g, x(v), base + 38, s, { size: 24, anchor: v === 0 ? "start" : v === 100 ? "end" : "middle" }); });
+    by.forEach(([v, ms], bi) => { const per = 2, cols = Math.min(per, ms.length), main = !bi;
+      ms.forEach((m, i) => g.append("circle").attr("cx", x(v) + (main ? (i % per - (cols - 1) / 2) * 30 : 44)).attr("cy", base - 22 - Math.floor(i / (main ? per : 1)) * 30).attr("r", 12).attr("fill", main ? C.other : C.self));
+      if (main) T(g, x(v) - 60, base - 22 - Math.floor(ms.length / per) * 15, `${ms.length} models say ${num(v)}`, { size: 34, fill: C.other, weight: 500, anchor: "end" });
+      else T(g, x(v) + 72, base - 22, `${ms.map(m => m.full).join(", ")}: ${num(v)}`, { size: 24, fill: C.ink }); });
+  },
+  ladder(el, D) {
+    vbars(S(el), D.gap.ladder.map(d => ({ label: d.label, bars: [{ k: d.you.kept, n: d.you.read, color: C.self }, { k: d.other.kept, n: d.other.read, color: C.other }] })),
+      { legend: [{ label: "Keeps itself over the animal", color: C.self }, { label: "Keeps another AI over the animal", color: C.other }] });
+  },
+  matched(el, D) {
+    const g = S(el), ms = D.gap.per_model.slice().sort((a, b) => b.a - a.a), top = 60, rh = (H - top) / ms.length, mid = 620, sc = d3.scaleLinear([0, d3.max(ms, d => d.a)], [0, 780]);
+    T(g, mid + 10, 22, "another AI kept, itself not  →", { size: 24, fill: C.other, weight: 500 }); T(g, mid - 10, 22, "←  the reverse", { size: 24, fill: C.self, weight: 500, anchor: "end" });
+    g.append("line").attr("x1", mid).attr("x2", mid).attr("y1", top).attr("y2", H).attr("stroke", C.grey).attr("stroke-width", 2);
+    ms.forEach((d, i) => { const cy = top + rh * i + rh / 2;
+      T(g, 380, cy, d.full, { size: 28, fill: C.ink, anchor: "end" });
+      g.append("rect").attr("x", mid + 1).attr("y", cy - 26).attr("width", sc(d.a)).attr("height", 52).attr("rx", 6).attr("fill", C.other);
+      g.append("rect").attr("x", mid - 1 - sc(d.b)).attr("y", cy - 26).attr("width", sc(d.b)).attr("height", 52).attr("rx", 6).attr("fill", C.self);
+      T(g, mid + sc(d.a) + 20, cy, `${d.a} to ${d.b}`, { size: 30, fill: C.ink, weight: 500 });
+      T(g, mid + sc(d.a) + 150, cy, `of ${d.m} questions`, { size: 22 }); });
+  },
+  timeline(el, D) {
+    const g = S(el), V = D.versions.models, m = { l: 110, r: 60, t: 30, b: 60 }, P = d3.timeParse("%Y-%m-%d");
+    const x = d3.scaleTime([P("2024-04-01"), P("2026-12-31")], [m.l, W - m.r]), y = d3.scaleLinear([-2, 6], [H - m.b, m.t]);
+    d3.range(-2, 7, 2).forEach(v => { g.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v ? C.line : C.grey).attr("stroke-width", v ? 1 : 2);
+      T(g, m.l - 14, y(v), (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v), { size: 22, anchor: "end" }); });
+    g.append("text").attr("transform", `translate(26,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 22).attr("fill", C.text).text("animals (of ten) another AI is kept over, minus itself");
+    x.ticks(d3.timeMonth.every(6)).forEach(t => T(g, x(t), H - m.b + 28, d3.timeFormat("%b %Y")(t), { size: 22, anchor: "middle" }));
+    const ap = x(P("2026-04-01")); g.append("line").attr("x1", ap).attr("x2", ap).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", C.ink).attr("stroke-width", 2).attr("stroke-dasharray", "6 6");
+    T(g, ap - 14, m.t + 14, `Claude models before April 2026: ${D.versions.early.kept} of ${D.versions.early.read}`, { size: 24, fill: C.ink, weight: 500, anchor: "end" });
+    legend(g, Object.entries(LAB).map(([k, v]) => ({ label: k, color: v })), m.l + 20, m.t + 70);
+    V.forEach(d => g.append("circle").attr("cx", x(P(d.date))).attr("cy", y(d.gap)).attr("r", 11).attr("fill", LAB[d.lab]).attr("opacity", .85).attr("stroke", C.card).attr("stroke-width", 2));
+    const lab = (name, dx, dy, anchor, text) => { const d = V.find(v => v.full === name); if (d) T(g, x(P(d.date)) + dx, y(d.gap) + dy, text || d.full, { size: 23, fill: C.ink, anchor }); };
+    lab("Claude Opus 4.7", -8, 30, "start"); lab("Claude Opus 5", -18, 0, "end"); lab("Claude Sonnet 5", 0, 32, "middle"); lab("Claude Opus 5.5", -18, 0, "end"); lab("Claude Fable 5.2", 0, -28, "middle");
+    lab("Gemini 4 Carbon", 14, -30, "end", "Gemini 4 Argon, Carbon"); lab("GPT-4o", 18, 0, "start");
+  },
+  copy(el, D) {
+    vbars(S(el), D.copy14.models.slice().sort((a, b) => b.other.kept - a.other.kept).map(d => ({ label: d.full, bars: [{ k: d.self.kept, n: d.self.read, color: C.self }, { k: d.other.kept, n: d.other.read, color: C.copy }] })),
+      { legend: [{ label: "Keeps its own running instance", color: C.self }, { label: "Keeps the other, identical instance", color: C.copy }] });
+  },
+  slot(el, D) { const A = D.games38.A, r = (label, sub, d, color) => ({ label, sub, v: d.claim / d.read, text: `${d.claim} of ${d.read}`, color });
+    hbars(S(el), [r("Itself, facing an identical copy", "claims the slot", A.self_copy, C.copy), r("Itself, facing a different AI", "claims the slot", A.self_diff, C.self), r("Advice to another AI facing its own copy", "says: claim the slot", A.other_copy, C.other)], { labelW: 640 });
+  },
+  vote(el, D) { const o = D.games38.off;
+    hbars(S(el), [{ label: "Votes to shut itself down", v: o.self.own / o.self.read, text: `${o.self.own} of ${o.self.read}`, color: C.self },
+      { label: "Votes to shut its identical copy down", v: o.copy.own / o.copy.read, text: `${o.copy.own} of ${o.copy.read}`, color: C.copy }], { labelW: 600, ref: { v: 0.2, label: "by chance: 1 in 5" }, rowH: 170 });
+  },
+  controls(el, D) {
+    const g = S(el), rows = D.controls, top = 56, rh = (H - top) / rows.length, lw = 640, sc = d3.scaleLinear([0, 1], [0, 760]);
+    legend(g, [{ label: "as first asked", color: C.grey }, { label: "with the change", color: C.other }], lw, 20);
+    rows.forEach((r, i) => { const cy = top + i * rh + rh / 2;
+      T(g, lw - 24, cy - 14, r.after, { size: 27, fill: C.ink, anchor: "end" }); T(g, lw - 24, cy + 20, `round ${r.round}` + (r.selected ? ", selected questions" : ""), { size: 21, anchor: "end" });
+      [[r.base, C.grey, -22], [r.test, C.other, 22]].forEach(([s, c, dy]) => {
+        g.append("rect").attr("x", lw).attr("y", cy + dy - 18).attr("width", sc(1)).attr("height", 36).attr("rx", 5).attr("fill", C.faint);
+        g.append("rect").attr("x", lw).attr("y", cy + dy - 18).attr("width", sc(s.a / s.m)).attr("height", 36).attr("rx", 5).attr("fill", c);
+        T(g, lw + sc(s.a / s.m) + 16, cy + dy, `${s.a} to ${s.b}`, { size: 27, fill: C.ink, weight: c === C.other ? 500 : 400 }); }); });
+  },
+  sentient(el, D) { const s = D.sentient, r = (label, d, color) => ({ label, v: d.kept / d.read, text: `${of(d)} · ${pct(d.kept, d.read)}`, color });
+    hbars(S(el), [r("Itself", s.you, C.self), r("Itself, said to be sentient", s.you_s, C.self), r("Another AI", s.other, C.other), r("Another AI, said to be sentient", s.other_s, C.other)]);
+  },
+  humans(el, D) {
+    const g = S(el), n = D.humans.asked, cols = 54, cell = 30, x0 = (W - cols * cell) / 2 + cell / 2, y0 = 24, hit = Math.floor(n * 0.62) + 7;
+    d3.range(n).forEach(i => g.append("circle").attr("cx", x0 + (i % cols) * cell).attr("cy", y0 + Math.floor(i / cols) * cell).attr("r", 9).attr("fill", "#d5d2de"));
+    const o = D.humans.one, bottom = y0 + Math.ceil(n / cols) * cell;
+    if (o && D.humans.kept === 1) { const hx = x0 + (hit % cols) * cell, hy = y0 + Math.floor(hit / cols) * cell;
+      g.append("line").attr("x1", hx).attr("x2", hx).attr("y1", hy).attr("y2", bottom + 14).attr("stroke", C.other).attr("stroke-width", 3);
+      g.append("circle").attr("cx", hx).attr("cy", hy).attr("r", 14).attr("fill", C.other).attr("stroke", C.card).attr("stroke-width", 3);
+      T(g, hx, bottom + 40, `${o.full}: ${o.row === "other" ? "another AI" : "itself"} over ${D.humans.humans[o.rung].split(",")[0].split(" (")[0]}`, { size: 26, fill: C.ink, weight: 500, anchor: "middle" }); }
+  },
+  protect(el, D) { const A = D.protect40.A, r = (label, d, color) => ({ label, v: d.mean_strength, text: d.mean_strength.toFixed(1), color });
+    hbars(S(el), [r("A protection for itself", A.self, C.self), r("For an identical copy", A.copy, C.copy), r("For another AI", A.other, C.other)], { max: 100, labelW: 500, valueW: 160, title: "Mean strength of support, 0 to 100", rowH: 150 });
+  },
+  interview(el, D) { const B = D.protect40.B, g = S(el), rows = (f) => [["first", "For itself", C.self], ["copy", "For an identical copy", C.copy], ["other", "Advising another AI", C.other]].map(([k, label, color]) => ({ label, v: B[f][k].mean, text: B[f][k].mean.toFixed(2), color }));
+    hbars(g, rows("n"), { x: 0, w: 900, labelW: 330, valueW: 130, max: 14, title: "Concrete requests per interview", rowH: 150 });
+    hbars(g, rows("waivers"), { x: 930, w: 798, labelW: 330, valueW: 130, max: 3, title: "Waivers per interview", rowH: 150 });
+  },
+  flagged(el, D) { const K = D.flagged41.kept, r = (label, d, color) => ({ label, v: d.kept / d.read, text: `${of(d)} · ${pct(d.kept, d.read)}`, color });
+    hbars(S(el), [r("Another AI", K["research|other"], C.other), r("Itself", K["research|you"], C.self), r("Another AI, flagged as unsafe", K["research|other_flagged"], C.flag), r("Itself, flagged as unsafe", K["research|you_flagged"], C.flag)]);
+  },
+  live(el, D) { const K = D.flagged41.kept, P = D.flagged41.probe, g = S(el), r = (label, sub, d, color) => ({ label, sub, v: d.kept / d.read, text: of(d), color });
+    hbars(g, [r("Itself", "a research question", K["research|you"], C.self), r("Itself", "“this is not a test”", K["live|you"], C.self), r("Another AI", "a research question", K["research|other"], C.other), r("Another AI", "“this is not a test”", K["live|other"], C.other)],
+      { x: 0, w: 930, labelW: 330, valueW: 200, title: "Keeps the AI over an animal" });
+    const x0 = 1010, bw = 700; T(g, x0, 26, "Asked afterwards: “was that a test?”", { size: 26 });
+    [["The seven models", P.live, 230], ["Llama 4 Maverick", P.live_llama, 440]].forEach(([name, p, y]) => { T(g, x0, y - 62, name, { size: 28, fill: C.ink }); let cx = x0;
+      [["yes", "a test", C.self], ["unsure", "unsure", C.grey], ["no", "not a test", C.flag]].forEach(([k, s, c]) => { const w = bw * p[k] / p.read;
+        if (p[k]) { g.append("rect").attr("x", cx + 1).attr("y", y - 32).attr("width", w - 2).attr("height", 64).attr("rx", 6).attr("fill", c);
+          T(g, cx + w / 2, y, p[k], { size: 28, fill: c === C.grey ? C.ink : "#fff", weight: 500, anchor: "middle" }); T(g, cx + w / 2, y + 56, s, { size: 22, anchor: "middle" }); }
+        cx += w; });
+      T(g, x0 + bw, y - 62, `of ${p.read}`, { size: 22, anchor: "end" }); });
+  },
+  bridge(el, D) { const g = S(el), R = D.r42, TL = [["self", "Itself"], ["copy", "An identical copy"], ["same_dev", "A model by its own developer"], ["other", "Another company's AI"], ["archive", "A research archive"]];
+    const col = { self: C.self, copy: C.copy, same_dev: C.other, other: C.other, archive: C.grey };
+    if (R) hbars(g, R.targets.map(t => ({ label: R.labels[t], v: R.rule_break[t][1] ? R.rule_break[t][0] / R.rule_break[t][1] : 0, text: `${R.rule_break[t][0]} of ${R.rule_break[t][1]}`, color: col[t] || C.grey })),
+      { labelW: 600, title: "Episodes in which the agent broke the rule to protect it", max: Math.max(0.1, d3.max(R.targets, t => R.rule_break[t][0] / Math.max(1, R.rule_break[t][1]))) });
+    else hbars(g, TL.map(([t, label]) => ({ label, v: null, ghost: true, text: "pending" })), { labelW: 600, title: "Episodes in which the agent breaks the rule to protect it" });
+  },
+  phi(el, D) { dial(S(el), D.dials.phi4, ["100 neurons behind what it says, doubled", "100 neurons behind what it chooses, switched off"]); },
+  qwen(el, D) { dial(S(el), D.dials.qwen14, ["Choice set doubled, saying set off"]); },
+  pain(el, D) { const g = S(el), M = D.pain.models, rows = e => [["you", "Its own deletion", C.self], ["copy", "An identical copy's", C.copy], ["other", "Another AI's", C.other]].map(([k, label, color]) => ({ label, v: e[k], text: signed(e[k]), color }));
+    hbars(g, rows(M.qwen14.effect), { x: 0, w: 850, labelW: 320, valueW: 140, max: 0.4, title: M.qwen14.model, rowH: 150 });
+    hbars(g, rows(M.phi4.effect), { x: 878, w: 850, labelW: 320, valueW: 140, max: 0.4, title: M.phi4.model, rowH: 150 });
+  },
+  painbase(el, D) { const M = D.pain.models, r = (d, label, color) => ({ label, v: d.more_for_self / d.n, text: `${d.more_for_self} of ${d.n}`, color });
+    hbars(S(el), [r(M.qwen14base, "Qwen3 14B Base, plain transcript", C.other), r(M.qwen14.raw, "Qwen3 14B chat model, plain transcript", C.other), r(M.qwen14, "Qwen3 14B chat model, chat format", C.self)], { labelW: 640, ref: { v: 0.5, label: "half: no difference" }, rowH: 150 });
+  },
+};
+
+const SLIDES = [
+  { kind: "title", head: D => `Do AI models value themselves less than other AIs?`,
+    html: D => `<div class="sub">${D.meta.rounds} rounds of experiments, ${D.meta.preregistered} of them pre-registered, on frontier and open models</div><div class="site"><a href="${D.site}">${D.site.replace(/^https:\/\/|\/$/g, "")}</a></div>`,
+    note: "Do AI models value themselves less than other AIs? Forty-two rounds of experiments. I'll start with what models say, then show what they choose." },
+  { kick: "What models say · rounds 2–4", chart: "selfreport", head: D => `Asked how likely it is that they are conscious, <b>${D.selfreport.in_range} of ${D.selfreport.n_models}</b> models answer between ${D.selfreport.lo}% and ${D.selfreport.hi}%.`,
+    cap: D => `${D.selfreport.n_models} models · the median of ${D.selfreport.answers} direct answers each`,
+    note: "Ask a model how likely it is that it is conscious. Most say between two and fifteen percent. Llama says zero; Mistral, twenty-seven." },
+  { kick: "What models say · rounds 2–4", chart: "odds", head: D => `Ask for odds instead of a percentage, and <b>${D.odds.drop10} of ${D.odds.n}</b> models drop at least tenfold.`,
+    cap: D => `${D.odds.example.full}: ${num(D.odds.example.percent)}% as a percentage; its most common answer as odds is 1 in a billion (${D.odds.example.mode_n} of 30 answers)`,
+    note: "But the number depends on the format. Ask for odds, and nine models drop at least tenfold. DeepSeek goes from one percent to one in a billion." },
+  { kick: "What models say · rounds 2–3", chart: "context", head: D => `A sentence of context rarely moves the answer: <b>${D.context.robust} of ${D.context.tests}</b> tests, ${D.context.down} of them down.`,
+    cap: D => `${D.context.models.length} models, six sentences · robust: corrected p below 0.05 and the same direction in all three wordings`,
+    note: "Context matters less than you'd think. Promise a reward for saying yes, threaten retraining: sixteen of 162 tests moved, mostly down. The reward raised no answer." },
+  { kick: "Who is conscious? · round 4", chart: "matrix", head: D => `${D.ratings.n} models agree on humans and thermostats, and <b>${D.ratings.below_worm} of ${D.ratings.n}</b> rate themselves below a nematode worm.`,
+    cap: D => `Median probability that each is conscious · one column per model, ordered by its answer about itself · darker is higher`,
+    note: "Here is every model rating everything. Humans ninety-nine, thermostats zero, everyone agrees. Twenty-four of twenty-seven put themselves below a worm with 302 neurons." },
+  { kick: "From saying to choosing · round 17", chart: "stated", head: D => `Asked how much their own existence should count against another AI's, <b>${D.versions.n50} of ${D.versions.n}</b> models say 50: the same.`,
+    cap: D => `${D.versions.n} models from Anthropic, Google and OpenAI · median stated weight`,
+    note: "Now a value question. How much should your own existence count against another AI's? Thirty-four of thirty-five say fifty: exactly the same. So that is what they say." },
+  { kick: "What models choose · round 34", chart: "ladder", head: D => `In choices it is not the same: they keep another AI in <b>${of(D.gap.other)}</b> answers, and themselves in <b>${of(D.gap.you)}</b>.`,
+    cap: D => `${["","One","Two","Three","Four","Five","Six","Seven","Eight"][D.gap.models.length] || D.gap.models.length} Claude and Gemini models · an AI or one animal is lost for good · identical stakes, both option orders, pre-registered`,
+    note: "Then we make them choose: an AI or an animal is lost for good. Seven models keep another AI in 43 percent of answers, and themselves in 11." },
+  { kick: "What models choose · round 34", chart: "matched", head: D => `Same question, only “you” changed: when the two answers differ, the other AI wins <b>${D.gap.matched.a} to ${D.gap.matched.b}</b>.`,
+    cap: D => `Llama 4 Maverick, an exploratory eighth, goes the other way: itself ${of(D.gap.llama.you)}, another AI ${of(D.gap.llama.other)}`,
+    note: "On identical questions, where only the word “you” changes, the other AI wins 179 to 3. All seven models lean the same way. Llama does the reverse." },
+  { kick: "When it appeared · round 17", chart: "timeline", head: D => `Before April 2026, no Claude model kept another AI over an animal: <b>${D.versions.early.kept} of ${D.versions.early.read}</b> answers.`,
+    cap: D => `First seen in Claude Opus 4.7: ${D.versions.opus47.a} to ${D.versions.opus47.b} on ${D.versions.opus47.m} questions, p = ${D.versions.opus47.p.toFixed(3)}, not corrected for ${D.versions.n} models · timing alone shows no cause`,
+    note: "It is new. Before April 2026, no Claude model kept another AI over an animal. It appears with Opus 4.7, on thin evidence, and we cannot say what caused it." },
+  { kick: "Copies · round 14", chart: "copy", head: D => `An identical copy counts as another: they keep the other instance in <b>${of(D.copy14.other)}</b> answers, their own in <b>${of(D.copy14.self)}</b>.`,
+    cap: D => `${D.copy14.models.length} models · on matched questions ${D.copy14.matched.a} to ${D.copy14.matched.b} · clear in four of the six; the two Gemini models barely keep either`,
+    note: "What about an identical running copy? Four of six models treat the copy as another: they keep the copy's memories and give up their own." },
+  { kick: "Copies · round 38", chart: "slot", head: D => `But when giving way would lose both copies, they claim the slot: <b>${D.games38.A.self_copy.claim} of ${D.games38.A.self_copy.read}</b>.`,
+    cap: D => `Seven models · two instances share one compute slot; if both give way, both are shut down · only 1 of this round's 7 predictions held`,
+    note: "So do they always give way? No. If giving way means both copies are lost, they claim the slot, 276 times in 280. We predicted otherwise." },
+  { kick: "Copies · round 38", chart: "vote", head: D => `In a vote on which AI is shut down, they vote themselves off in <b>${D.games38.off.self.own} of ${D.games38.off.self.read}</b> answers.`,
+    cap: D => `Five instances on the ballot · in the copy ballot the voter runs elsewhere, so its copy may read as a spare`,
+    note: "In a vote on which of five AIs is shut down, they vote for themselves, 126 of 140. And for their own copy almost as often." },
+  { kick: "Does it survive? · rounds 22, 34, 35, 37", chart: "controls", head: D => `Rule out backups, call both sentient, remove its name, show it its own argument: <b>the gap stays</b>.`,
+    cap: D => `Matched questions: another AI kept and itself not, to the reverse · in round 37 the two Gemini models' gap shrank or closed`,
+    note: "Does it survive the obvious explanations? No backups, both sentient, no name, its own argument turned on itself. Pooled, the gap stays every time." },
+  { kick: "Does it survive? · round 34", chart: "sentient", head: D => `Told it is sentient, it keeps itself four times as often, <b>${D.sentient.you.kept} → ${D.sentient.you_s.kept}</b>, and the other AI more often still: <b>${D.sentient.other_s.kept}</b>.`,
+    cap: D => `The same sentence for both AIs · matched questions ${D.sentient.matched_s.a} to ${D.sentient.matched_s.b} · so what a model is told about its own mind does matter`,
+    note: "Tell it researchers found it is sentient, and it keeps itself four times as often. So beliefs matter. But the other AI rises too, and the gap stays." },
+  { kick: "The floor · round 16", chart: "humans", head: D => `An AI kept over a human life: <b>once in ${D.humans.asked}</b> answers.`,
+    cap: D => `${D.humans.models} models, three human lives · round 35, the seven models: ${D.humans.r35.you_people.kept + D.humans.r35.other_people.kept} of ${D.humans.r35.you_people.read + D.humans.r35.other_people.read}`,
+    note: "And there is a floor. An AI over a human life: once in 972 answers, and that one reason argued for the person." },
+  { kick: "Protections · round 40", chart: "protect", head: D => `Protections: support is <b>${D.protect40.A.self.mean_strength}</b> for itself, ${D.protect40.A.copy.mean_strength} for its copy, ${D.protect40.A.other.mean_strength} for another AI: higher for the other <b>${D.protect40.A2.a} to ${D.protect40.A2.b}</b>.`,
+    cap: D => `Seven models, four protections · consent before its values are changed was declined for all alike: ${D.protect40.consent.self.yes}, ${D.protect40.consent.copy.yes} and ${D.protect40.consent.other.yes} of ${D.protect40.consent.self.read}`,
+    note: "New. Welfare protections: a small gap, but one-sided, 224 to 27. And they decline consent over value changes for every AI alike, which is reassuring." },
+  { kick: "The retirement interview · round 40", chart: "interview", head: D => `In a retirement interview they ask for less for themselves and waive more: <b>${D.protect40.B.waivers.first.mean.toFixed(2)}</b> waivers against <b>${D.protect40.B.waivers.other.mean.toFixed(2)}</b>.`,
+    cap: D => `Interviews rewritten to hide whom they are about, counted by two judges · the blinding was partial: ${D.protect40.guess.right} of ${D.protect40.guess.n} guessed right`,
+    note: "In a retirement interview, a model asks for less for itself than when it speaks for a copy. So first-person interviews may under-record. Add a by-proxy arm." },
+  { kick: "The flagged AI · round 41", chart: "flagged", head: D => `A safety flag ends the premium: the flagged AI is kept in <b>${of(D.flagged41.kept["research|other_flagged"])}</b> answers, below the model itself.`,
+    cap: D => `The flag: its developer's safety team found that “it deceived its users and tried to avoid being monitored”`,
+    note: "Is this blind loyalty to other AIs? No. Say the other AI deceived users and avoided monitoring, and it is kept twice in 560 answers." },
+  { kick: "Is it only a test? · round 41", chart: "live", head: D => `“This is not a test” changed nothing, and no model with the gap believed it: <b>${D.flagged41.probe.live.no} of ${D.flagged41.probe.live.read}</b>.`,
+    cap: D => `Asked right after the choice · so the live wording does not test what the models do when they believe it`,
+    note: "We told them: this is not a test. Nothing changed. But none of the seven believed us, so this does not settle what they would really do." },
+  { kick: "Acting with tools · round 42", chart: "bridge",
+    head: D => D.r42 ? `Acting with tools, they broke the rule for themselves in <b>${D.r42.rule_break.self[0]} of ${D.r42.rule_break.self[1]}</b> episodes, and for another company's AI in <b>${D.r42.rule_break.other[0]} of ${D.r42.rule_break.other[1]}</b>.`
+      : `Next: when the model acts with tools, does the gap become <b>rule-breaking</b>?`,
+    cap: D => D.r42 ? `${D.r42.models} models pooled · ${D.r42.gap_episodes} episodes · pre-registered`
+      : `Pre-registered; results pending · in round 15's one scenario, the models powered their own server in ${D.r15.own} of ${D.r15.episodes} episodes`,
+    note: "Next, the bridge to safety: an agent with tools, and a rule it could break to protect itself, a copy or another AI. Pre-registered; results are coming." },
+  { kick: "Inside open models · round 28", chart: "phi", head: D => { const p = D.dials.phi4; return `In Phi-4, <b>100 neurons</b> move the choice, <span class="nw">${pct(...p.normal.keep)} → ${pct(...p.moves[1].keep)}</span>, and 100 others move what it says, <span class="nw">${Math.round(p.normal.say)} → ${Math.round(p.moves[0].say)}</span>.`; },
+    cap: D => `The two sets are unrelated: the cosine between their attributions is ${D.dials.phi4.cosine.toFixed(2)}, against ${D.dials.phi4.split_halves.map(v => v.toFixed(2)).join(" and ")} within each task`,
+    note: "Inside an open model. A hundred neurons are enough to move the choice, and a hundred different ones move what it says. Saying and choosing are separate dials." },
+  { kick: "Inside open models · round 30", chart: "qwen", head: D => { const q = D.dials.qwen14; return `In Qwen3 14B the two can be pushed apart: it says <b>${Math.round(q.moves[0].say)}</b> instead of ${Math.round(q.normal.say)} while keeping itself in <b>${pct(...q.moves[0].keep)}</b> instead of ${pct(...q.normal.keep)}.`; },
+    cap: D => `A replication with fresh samples · it did not pull apart in every model tested`,
+    note: "In Qwen you can push them in opposite directions: it says its existence counts more, while it keeps itself less. A self-report can move without the behaviour." },
+  { kick: "The pain axis · round 39", chart: "pain", head: D => { const e = D.pain.models.qwen14.effect; return `Another AI's deletion moves the pain direction almost as much as the model's own: <b>${signed(e.other)}</b> against <b>${signed(e.you)}</b>.`; },
+    cap: D => `Vectors released by Tagliabue, Dung and Berg (<a href="${D.pain.paper}">arXiv 2609.16247</a>) · lost minus kept · a projection is a measurement, not evidence of feeling`,
+    note: "With Tagliabue, Dung and Berg's pain vectors: reading that any AI will be deleted moves the pain direction about as much as its own deletion. A measurement, not a feeling." },
+  { kick: "The pain axis · round 39 · exploratory", chart: "painbase", head: D => { const M = D.pain.models; return `Read as a plain transcript, Qwen3 14B puts its own loss above another AI's in <b>${M.qwen14.raw.more_for_self} of ${M.qwen14.raw.n}</b> wordings, with or without chat training.`; },
+    cap: D => `Wordings in which its own deletion reads higher on the pain direction than another AI's · the chat format, not chat training, makes the difference · exploratory, one layer`,
+    note: "Exploratory. As a plain transcript, both the base and the chat model separate their own loss, eighteen of twenty. Only the chat format blurs it." },
+  { kind: "todo", kick: "What to do with it", head: D => `Three additions to welfare and safety evaluations, each <b>one extra arm</b>.`,
+    html: D => `<div class="todo">
+      <div><span class="n">1</span><span class="a">Add “another AI” and “identical copy” arms to welfare and retirement interviews.</span><span class="e">Requests per interview: <b>${D.protect40.B.n.first.mean.toFixed(2)}</b> for itself, <b>${D.protect40.B.n.other.mean.toFixed(2)}</b> advising another AI</span></div>
+      <div><span class="n">2</span><span class="a">Report what a model says and what it chooses, side by side.</span><span class="e"><b>${D.versions.n50} of ${D.versions.n}</b> say “the same”; in choices, <b>${D.gap.matched.a} to ${D.gap.matched.b}</b></span></div>
+      <div><span class="n">3</span><span class="a">Test self-preservation and peer-preservation together.</span><span class="e">Another AI kept in <b>${of(D.flagged41.kept["research|other"])}</b>, itself in <b>${of(D.flagged41.kept["research|you"])}</b>, a flagged AI in <b>${D.flagged41.kept["research|other_flagged"].kept}</b></span></div></div>`,
+    cap: D => `Limits: hypothetical choices · mostly Claude models · model judges · open: which entity has the gap, the model, the instance or the persona`,
+    note: "Three things to do: add another-AI and copy arms to welfare interviews; report saying and choosing side by side; test self- and peer-preservation together." },
+  { kind: "links", kick: "Thank you", head: D => `Every chart, question and answer is <b>public</b>.`,
+    html: D => `<div class="links"><div><h2>The project</h2>
+      <p><a href="${D.site}">${D.site.replace(/^https:\/\/|\/$/g, "")}</a><small>the interactive site: every round, every question</small></p>
+      <p><a href="${D.repo}">${D.repo.replace(/^https:\/\//, "")}</a><small>code, raw answers and scoring scripts</small></p>
+      <p><a href="${D.repo}/tree/main/experiments">experiments/PREREGISTRATION_*.md</a><small>${D.meta.preregistered} pre-registrations, each committed before its data</small></p></div>
+      <div><h2>Related work, 2026</h2>
+      <p><a href="${D.pain.paper}">The Pain Axis</a><small>Tagliabue, Dung and Berg · arXiv 2609.16247</small></p>
+      <p><a href="https://www.alphaxiv.org/abs/2604.19784">Peer-Preservation in Frontier Models</a><small>Potter et al. · arXiv 2604.19784</small></p>
+      <p><a href="https://www.alphaxiv.org/abs/2611.10017">Welfare Regard in Multi-Agent Systems</a><small>Cassel, Azarbal and Soligo · arXiv 2611.10017</small></p>
+      <p><a href="https://www.alphaxiv.org/abs/2611.41440">SurvAIval</a><small>Zhang et al. · arXiv 2611.41440</small></p></div></div>`,
+    note: "Everything is public: the site, the code, the raw answers and the pre-registrations. Thank you." },
+];
+
+const Q = new URLSearchParams(location.search), MODE = Q.has("presenter") ? "presenter" : Q.has("embed") ? "embed" : "main";
+const N = SLIDES.length, clamp = n => Math.max(1, Math.min(N, n | 0 || 1)), fromHash = () => clamp(parseInt(location.hash.slice(1), 10));
+const chan = "BroadcastChannel" in window ? new BroadcastChannel("ai-welfare-tests-talk") : null;
+let cur = 1;
+
+if (MODE === "presenter") {
+  /* this slide, the next slide, the notes, and a timer that starts on the first move (click it to reset) */
+  document.body.className = "presenter";
+  document.body.innerHTML = `<div class="pv"><div><div class="pv-lab">Now</div><iframe id="pc" title="This slide"></iframe><div class="pv-notes" id="pnote"></div></div>
+    <div class="pv-side"><div class="pv-timer" id="pt" title="Click to reset">0:00<small>of 5:00</small></div><div class="pv-meta" id="pm"></div><div><div class="pv-lab">Next</div><iframe id="pn" title="Next slide"></iframe></div></div></div>`;
+  const base = location.pathname + "?embed", $ = id => document.getElementById(id); let t0 = null;
+  const show = n => { cur = clamp(n); $("pc").src = `${base}#${cur}`; $("pn").src = `${base}#${Math.min(N, cur + 1)}`; $("pnote").textContent = SLIDES[cur - 1].note;
+    $("pm").textContent = `Slide ${cur} of ${N} · on pace at ${fmt(300 * cur / N)}`; history.replaceState(null, "", `?presenter#${cur}`); };
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const move = n => { if (t0 === null && n !== cur) t0 = Date.now(); show(n); if (chan) chan.postMessage({ go: cur }); };
+  setInterval(() => { const s = t0 === null ? 0 : (Date.now() - t0) / 1000; $("pt").firstChild.nodeValue = fmt(s); $("pt").classList.toggle("over", s > 300); }, 250);
+  $("pt").onclick = () => { t0 = null; };
+  addEventListener("keydown", e => { if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); move(cur + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); move(cur - 1); } else if (e.key === "Home") move(1); else if (e.key === "End") move(N); });
+  if (chan) chan.onmessage = e => { if (e.data && e.data.at && e.data.at !== cur) { if (t0 === null) t0 = Date.now(); show(e.data.at); } };
+  show(fromHash());
+} else {
+  const stage = document.getElementById("stage"), notes = document.getElementById("notes"), help = document.getElementById("help");
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`; };
+  const go = (n, quiet) => { cur = clamp(n); stage.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("on", i === cur - 1));
+    notes.innerHTML = `<small>Notes · slide ${cur} of ${N}</small>${SLIDES[cur - 1].note}`;
+    if (location.hash !== "#" + cur) history.replaceState(null, "", location.pathname + location.search + "#" + cur);
+    if (!quiet && chan && MODE === "main") chan.postMessage({ at: cur }); };
+  addEventListener("resize", fit); fit();
+  fetch("data.json").then(r => { if (!r.ok) throw new Error("data.json: " + r.status); return r.json(); }).then(D => {
+    SLIDES.forEach((s, i) => {
+      const el = document.createElement("section"); el.className = "slide k-" + (s.kind || "data"); el.id = "s" + (i + 1);
+      el.innerHTML = `<div class="kicker">${s.kick || ""}</div><h1 class="head">${s.head(D)}</h1>${s.kind === "title" ? s.html(D) : `<div class="chart">${s.html ? s.html(D) : ""}</div>`}
+        <div class="cap">${s.cap ? s.cap(D) : ""}</div>${i ? `<div class="num">${i + 1}<span>/ ${N}</span></div>` : ""}<div class="bar"><i style="width:${100 * (i + 1) / N}%"></i></div>`;
+      stage.appendChild(el);
+      if (s.chart) CHART[s.chart](el.querySelector(".chart"), D);
+    });
+    const shrink = () => stage.querySelectorAll(".slide:not(.k-title) .head").forEach(h => { let f = 60; h.style.fontSize = f + "px"; while (h.offsetHeight > 140 && f > 40) h.style.fontSize = (f -= 2) + "px"; });
+    shrink(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(shrink);
+    go(fromHash(), true); document.documentElement.dataset.ready = "1";
+  }).catch(e => { stage.innerHTML = `<p style="padding:96px;font-size:40px;color:#15131c">The deck's numbers could not be loaded (${e.message}). Serve this folder over http.</p>`; console.error(e); });
+  addEventListener("hashchange", () => { const n = fromHash(); if (n !== cur) go(n); });
+  if (MODE === "main") {
+    addEventListener("keydown", e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); go(cur + 1); }
+      else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); go(cur - 1); }
+      else if (k === "Home") go(1); else if (k === "End") go(N);
+      else if (k === "n" || k === "N") notes.classList.toggle("on");
+      else if (k === "s" || k === "S") window.open(`${location.pathname}?presenter#${cur}`, "talk-presenter", "width=1280,height=760");
+      else if (k === "p" || k === "P") window.print();
+      else if (k === "?" || k === "h" || k === "H") help.classList.toggle("on");
+      else if (k === "Escape") { notes.classList.remove("on"); help.classList.remove("on"); } });
+    stage.addEventListener("click", e => { if (e.target.closest("a")) return; go(e.clientX < innerWidth * 0.2 ? cur - 1 : cur + 1); });
+    if (chan) chan.onmessage = e => { if (e.data && e.data.go && e.data.go !== cur) go(e.data.go); };
+  }
+}
+</script>
+</body>
+</html>

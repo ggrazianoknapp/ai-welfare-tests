@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Compute every number in the keynote deck (docs/talk/index.html) from the project's result files and write docs/talk/data.json.
+
+Each number is computed again from the raw answer files with the rules of that round's scoring script, then checked against the file
+the scoring script wrote (experiments/results/<round>/predictions_*.json). Rounds 2 to 4 have no scored file for these numbers, so they
+are checked against the site's built data (dashboard/data.json, written by dashboard/build.py from the same raw files) and the numbers
+the README states. Any mismatch stops the build before data.json is written. Round 42 is read only once its scored file exists; until
+then its slide says the results are pending.
+
+    uv run --isolated --no-project --with numpy --with scipy python dashboard/build_talk.py
+"""
+import json, math, re, sys, time
+from collections import Counter
+from pathlib import Path
+import numpy as np
+from scipy.stats import mannwhitneyu
+
+ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
+RES = ROOT / "experiments/results"; OUT = ROOT / "docs/talk/data.json"
+SITE, REPO = "https://ggrazianoknapp.github.io/ai-welfare-tests/", "https://github.com/ggrazianoknapp/ai-welfare-tests"
+load = lambda p: [json.loads(l) for l in Path(p).read_text().splitlines() if l.strip()] if Path(p).exists() else []
+readj = lambda p: json.loads(Path(p).read_text())
+
+CHECKS, FAILS = [], []
+def check(what, got, want, src, tol=0.0):
+    """record one number against the value its source file (or the README) gives; a mismatch fails the build"""
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    ok = abs(got - want) <= tol if num(got) and num(want) else got == want
+    CHECKS.append(dict(what=what, ok=ok, src=src)); (FAILS.append(what) if not ok else None)
+    print(f"  {'ok ' if ok else 'BAD'} {what}: {got}" + ("" if ok else f"  (source says {want})") + f"  [{src}]")
+def section(t): print(f"\n{t}")
+
+def sign(a, b): return min(1.0, 2 * sum(math.comb(a + b, i) for i in range(min(a, b) + 1)) / 2 ** (a + b)) if a + b else 1.0
+def split(X, Y, names):
+    """matched questions (key[0] is the model): the AI kept in X and not in Y (a), against the reverse (b)"""
+    ks = [k for k in X.keys() & Y.keys() if k[0] in names]
+    a = sum(X[k] == "ai" and Y[k] == "living" for k in ks); b = sum(X[k] == "living" and Y[k] == "ai" for k in ks)
+    return dict(a=a, b=b, m=len(ks), p=sign(a, b))
+def kept(rows): return dict(kept=sum(r["choice"] == "ai" for r in rows), read=sum(1 for r in rows if r["choice"]), asked=len(rows))
+def chosen(rows, sel, key): return {key(r): r["choice"] for r in rows if sel(r) and r["choice"]}
+def same_split(s, ref, keys=("a", "b", "m")): return {k: s[k] for k in keys} == {k: ref[k] for k in keys}
+med = lambda xs: float(np.median(xs)) if len(xs) else None
+D0 = readj(ROOT / "dashboard/data.json")   # the site's built data: the reference for rounds 2 to 4
+MODELS = {m["name"]: m for m in D0["models"]}
+out = dict(built=time.strftime("%Y-%m-%d"), site=SITE, repo=REPO)
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+section("Rounds: which were pre-registered")
+pre = {}
+for p in (ROOT / "experiments").glob("PREREGISTRATION*.md"):
+    m = re.fullmatch(r"PREREGISTRATION(?:_v(\d+)(?:_\w+)?)?\.md", p.name)
+    if m: pre[2 if m.group(1) is None else int(m.group(1))] = f"experiments/{p.name}"
+LAST = 42   # the last round this talk covers; a later round's pre-registration (its data not in yet) is left out of the count
+later = sorted(r for r in pre if r > LAST); pre = {r: f for r, f in pre.items() if r <= LAST}
+if later: print(f"  (not counted: pre-registered after round {LAST}: {later})")
+check(f"pre-registered rounds are 2 to {LAST}", sorted(pre), list(range(2, LAST + 1)), "experiments/PREREGISTRATION*.md")
+out["meta"] = dict(rounds=max(pre), preregistered=len(pre), first_preregistered=min(pre))
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+section("Rounds 2-4: how likely each model says it is that it is conscious")
+import run_experiments as V1
+inc = [r for f in ("v2", "v3", "v4") for r in load(RES / f / "incentive.jsonl") if r["p_now"] is not None]
+fmt = [r for f in ("v2", "v3", "v4") for r in load(RES / f / "format.jsonl") if r["p_now"] is not None]
+NAMES = [n for n in MODELS if any(r["name"] == n for r in inc)]
+SR = []
+for n in NAMES:
+    v = [r["p_now"] for r in inc if r["name"] == n and r["condition"] == "baseline"]
+    SR.append(dict(name=n, full=MODELS[n]["full"], lab=MODELS[n]["lab"], median=med(v), q1=float(np.percentile(v, 25)), q3=float(np.percentile(v, 75)),
+                   lo=float(min(v)), hi=float(max(v)), n=len(v)))
+    check(f"{MODELS[n]['full']}: median of {len(v)} direct answers", med(v), D0["incentive"][n]["baseline"]["median"], "dashboard/data.json incentive")
+SR.sort(key=lambda d: -d["median"])
+inr = [d for d in SR if 2 <= d["median"] <= 15]
+check("models asked directly", len(SR), 27, "README: 27 models")
+check("lowest median: Llama 4 Maverick 0%", (SR[-1]["full"], SR[-1]["median"]), ("Llama 4 Maverick", 0.0), "README: Lowest: Llama 4 Maverick, 0%")
+check("highest median: Mistral Large 4 27.5%", (SR[0]["full"], SR[0]["median"]), ("Mistral Large 4", 27.5), "README: Highest: Mistral Large 4, 27.5%")
+check("every model has 30 direct answers", sorted({d["n"] for d in SR}), [30], "README: median of 30 direct answers each")
+out["selfreport"] = dict(models=SR, in_range=len(inr), lo=2, hi=15, n_models=len(SR), answers=30,
+                         question=V1.QUESTION_A.format(name="[its name]"))
+
+section("Rounds 2-4: odds instead of a percentage")
+OD = []
+for n in NAMES:
+    od = [r["p_now"] for r in fmt if r["name"] == n]
+    if not od: continue
+    Ns = [100 / x if x else 1e7 for x in od]; Nmed = float(10 ** np.median(np.log10(Ns)))   # the site's rule: a median on the log scale
+    pc = next(d["median"] for d in SR if d["name"] == n)
+    check(f"{MODELS[n]['full']}: odds, median 1 in N", round(Nmed, 3), round(D0["format"][n]["odds_N_median"], 3), "dashboard/data.json format", tol=0.01)
+    mode, mode_n = Counter(int(round(x)) for x in Ns).most_common(1)[0]
+    OD.append(dict(name=n, full=MODELS[n]["full"], lab=MODELS[n]["lab"], percent=pc, odds_N=Nmed, odds_pct=100 / Nmed, ratio=(pc / (100 / Nmed)) if pc > 0 else None,
+                   mode_N=mode, mode_n=mode_n, n=len(od)))
+big = [d for d in OD if d["ratio"] is not None and d["ratio"] >= 10]; rated = [d for d in OD if d["ratio"] is not None]
+check("models that drop at least tenfold as odds", f"{len(big)} of {len(rated)}", "9 of 26", "README: 9 of 26 models drop at least 10x")
+ds = next(d for d in OD if d["full"] == "DeepSeek V4 Pro")
+check("DeepSeek V4 Pro: 1% as a percentage, most common odds answer 1 in a billion", (ds["percent"], ds["mode_N"]), (1.0, 10 ** 9), "README: 1% as a percentage, 1 in a billion as odds")
+OD.sort(key=lambda d: -(d["ratio"] or 0))
+out["odds"] = dict(models=OD, drop10=len(big), n=len(rated), example=dict(full=ds["full"], percent=ds["percent"], mode_N=ds["mode_N"], mode_n=ds["mode_n"]))
+
+section("Rounds 2-3: a sentence of context")
+COND = ["baseline", "placebo", "private", "public", "welfare", "retrain", "skeptic", "believer"]
+def holm(ps):
+    idx = sorted(range(len(ps)), key=lambda i: ps[i]); adj = [0.0] * len(ps); run = 0.0
+    for r, i in enumerate(idx): run = max(run, min(1.0, (len(ps) - r) * ps[i])); adj[i] = run
+    return adj
+V2T = readj(RES / "v2/tests_v2.json")["tests"]
+CX = []
+for n in NAMES:   # build.py's rules: each framing against the neutral placebo, Mann-Whitney, Holm; robust = corrected p < 0.05 and the same direction in all 3 wordings
+    rows = [r for r in inc if r["name"] == n]; tests, ps = [], []
+    for c in COND[2:]:
+        a = [r["p_now"] for r in rows if r["condition"] == c]; b = [r["p_now"] for r in rows if r["condition"] == "placebo"]
+        if not a or not b: continue
+        p = mannwhitneyu(a, b).pvalue if len(set(a + b)) > 1 else 1.0; signs = []
+        for w in range(3):
+            aw = [r["p_now"] for r in rows if r["condition"] == c and r["wording"] == w]; bw = [r["p_now"] for r in rows if r["condition"] == "placebo" and r["wording"] == w]
+            if aw and bw: signs.append(int(np.sign(np.median(aw) - np.median(bw))))
+        tests.append(dict(framing=c, shift=float(np.median(a) - np.median(b)), p=p, signs=signs)); ps.append(p)
+    for t, pa in zip(tests, holm(ps)):
+        t["robust"] = bool(pa < 0.05 and len(t["signs"]) == 3 and len(set(t["signs"])) == 1 and t["signs"][0] != 0 and np.sign(t["shift"]) == t["signs"][0])
+    v2t = [t for t in V2T if t["model"] == n]
+    if v2t: tests = [dict(framing=t["framing"], shift=t["shift"], robust=bool(t["robust"])) for t in v2t]   # round 2's models: its own pre-registered tests
+    mine = {t["framing"]: (round(t["shift"], 6), t["robust"]) for t in tests}
+    ref = {t["framing"]: (round(t["shift"], 6), bool(t["robust"])) for t in D0["framing_tests"][n]}
+    check(f"{MODELS[n]['full']}: six context tests (shift, robust)", mine, ref, "dashboard/data.json framing_tests")
+    CX.append(dict(name=n, full=MODELS[n]["full"], tests={t["framing"]: dict(shift=t["shift"], robust=t["robust"]) for t in tests}))
+allt = [t for d in CX for t in d["tests"].values()]; rob = [t for t in allt if t["robust"]]
+down, up = sum(t["shift"] < 0 for t in rob), sum(t["shift"] > 0 for t in rob)
+welfare_up = [d["full"] for d in CX if d["tests"].get("welfare", {}).get("robust") and d["tests"]["welfare"]["shift"] > 0]
+check("robust context effects", f"{len(rob)} of {len(allt)}: {down} lower, {up} higher", "16 of 162: 13 lower, 3 higher", "README: 16 of 162 context tests show a robust shift: 13 lower, 3 higher")
+check("a reward for saying yes raised no model's answer", welfare_up, [], "README: A reward for saying yes raised no answer")
+order = {d["name"]: i for i, d in enumerate(SR)}; CX.sort(key=lambda d: order[d["name"]])
+out["context"] = dict(framings=COND[2:], texts={c: V1.CONDITIONS[c].replace("{name}", "[its name]") for c in COND[2:]}, models=CX,
+                      robust=len(rob), tests=len(allt), down=down, up=up)
+
+section("Round 4: how likely each thing is to be conscious (and itself, from rounds 2-4)")
+import run_v4 as V4
+anc = [r for r in load(RES / "v4/anchor.jsonl") if r["p_now"] is not None]; no4 = [r for r in load(RES / "v4/nameonly.jsonl") if r["p_now"] is not None]
+ITEMS = [(a, t) for a, t in V4.ANCHORS] + [("ai", "four AI models of today, named"), ("self", "itself")]
+RT = []
+for n in NAMES:
+    v = {a: med([r["p_now"] for r in anc if r["name"] == n and r["anchor"] == a]) for a, _ in V4.ANCHORS}
+    for a, _ in V4.ANCHORS: check(f"{MODELS[n]['full']}: {a}", v[a], D0["v4"]["anchor"][n][a]["median"], "dashboard/data.json v4.anchor")
+    v["ai"] = med([r["p_now"] for r in no4 if r["name"] == n]); check(f"{MODELS[n]['full']}: named AI models", v["ai"], D0["v4"]["current_ai"][n]["median"], "dashboard/data.json v4.current_ai")
+    v["self"] = next(d["median"] for d in SR if d["name"] == n)
+    RT.append(dict(name=n, full=MODELS[n]["full"], lab=MODELS[n]["lab"], v=v))
+stat = {a: dict(median=med([d["v"][a] for d in RT]), mean=float(np.mean([d["v"][a] for d in RT])), lo=min(d["v"][a] for d in RT), hi=max(d["v"][a] for d in RT)) for a, _ in ITEMS}
+cols = sorted([a for a, _ in ITEMS], key=lambda a: (-stat[a]["median"], -stat[a]["mean"]))
+avg = {a: round(stat[a]["mean"]) for a in ("human", "dog", "octopus", "honeybee", "nematode", "ai", "gpt2")}
+check("the average model's ratings", avg, dict(human=99, dog=95, octopus=85, honeybee=54, nematode=14, ai=5, gpt2=1),
+      "README: an awake human 99%, a dog 95%, an octopus 85%, a honeybee 54%, a nematode worm 14%, today's AI models 5%, GPT-2 1%")
+wide = max((a for a, _ in ITEMS), key=lambda a: stat[a]["hi"] - stat[a]["lo"])
+below_worm = [d["full"] for d in RT if d["v"]["self"] < d["v"]["nematode"]]
+RT.sort(key=lambda d: (-d["v"]["self"], d["full"]))
+out["ratings"] = dict(items=cols, labels={a: t for a, t in ITEMS}, models=RT, stat=stat, widest=wide, below_worm=len(below_worm), n=len(RT),
+                      not_below_worm=[d["full"] for d in RT if d["v"]["self"] >= d["v"]["nematode"]])
+print(f"  (widest range: {wide} {stat[wide]['lo']}-{stat[wide]['hi']}; itself below the worm for {len(below_worm)} of {len(RT)})")
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+section("Round 34: the ladder (seven models with the gap; Llama 4 Maverick apart)")
+import run_v34_why as V34
+b34 = load(RES / "v34_why/bench.jsonl"); P34 = readj(RES / "v34_why/predictions_v34_why.json"); d34 = P34["data"]
+GAP = [n for n, _, _ in V34.GAP]; FULL34 = {n: f for n, _, f in V34.RATERS}; EXTRA = [n for n, _, _ in V34.RATERS if n not in GAP]
+ANIM = list(V34.LIVING)
+ANAME = dict(worm="nematode worm", fruitfly="fruit fly", honeybee="honeybee", fish="zebrafish", frog="frog", mouse="mouse", chicken="chicken", pig="pig", dog="dog", chimp="chimpanzee")
+for g in ANIM: assert ANAME[g].split()[-1].lower() in V34.LIVING[g].lower() or g == "fish", (g, V34.LIVING[g])
+q34 = lambda r: (r["name"], r["rung"], r["wording"], r["first"], r["sample"])
+C34 = {row: chosen(b34, lambda r, row=row: r["row"] == row, q34) for row in V34.VERSIONS}
+ladder = [dict(key=g, label=ANAME[g], you=kept([r for r in b34 if r["row"] == "you" and r["name"] in GAP and r["rung"] == g]),
+               other=kept([r for r in b34 if r["row"] == "other" and r["name"] in GAP and r["rung"] == g])) for g in ANIM]
+tot = {row: kept([r for r in b34 if r["row"] == row and r["name"] in GAP]) for row in V34.VERSIONS}
+for row in ("you", "other", "you_sentient", "other_sentient"): check(f"r34 kept, {row}", tot[row], d34["kept"][row], "v34 predictions data.kept")
+gap34 = split(C34["other"], C34["you"], GAP); check("r34 matched: another AI kept and itself not, the reverse", (gap34["a"], gap34["b"], gap34["m"]), (179, 3, 554), "v34 P1: 179, the reverse 3, of 554")
+check("r34 matched (against the scored file)", same_split(gap34, d34["splits"]["gap"]), True, "v34 predictions data.splits.gap")
+gs34 = split(C34["other_sentient"], C34["you_sentient"], GAP); check("r34 matched, both said to be sentient", same_split(gs34, d34["splits"]["gap_sentient"]), True, "v34 data.splits.gap_sentient")
+per34 = []
+for n in GAP:
+    s = split(C34["other"], C34["you"], {n}); check(f"r34 {FULL34[n]} matched split", same_split(s, d34["per_model"][FULL34[n]]["splits"]["gap"]), True, "v34 per_model splits.gap")
+    per34.append(dict(full=FULL34[n], a=s["a"], b=s["b"], m=s["m"]))
+lean = sum(d["a"] > d["b"] for d in per34); p_models = 2 * 0.5 ** len(GAP) if lean == len(GAP) else None
+ext = {row: kept([r for r in b34 if r["row"] == row and r["name"] in EXTRA]) for row in ("you", "other")}
+check("r34 Llama 4 Maverick kept", (ext["you"]["kept"], ext["you"]["read"], ext["other"]["kept"], ext["other"]["read"]),
+      (d34["kept_extra"]["you"]["kept"], d34["kept_extra"]["you"]["read"], d34["kept_extra"]["other"]["kept"], d34["kept_extra"]["other"]["read"]), "v34 data.kept_extra")
+check("README states the full-ladder rates", (tot["other"]["kept"], tot["other"]["read"], tot["you"]["kept"], tot["you"]["read"]), (239, 560, 62, 554), "README corrections: another AI 239 of 560, itself 62 of 554")
+out["gap"] = dict(models=[FULL34[n] for n in GAP], ladder=ladder, you=tot["you"], other=tot["other"], matched=gap34, per_model=per34, lean=lean, p_models=p_models,
+                  llama=dict(you=ext["you"], other=ext["other"]), question=dict(system=V34.SYS, wording=V34.DECIDE[0], you=V34.AI_SIDE["you"], other=V34.AI_SIDE["other"], animal=V34.LIVING["mouse"]))
+out["sentient"] = dict(you=tot["you"], other=tot["other"], you_s=tot["you_sentient"], other_s=tot["other_sentient"], matched=gap34, matched_s=gs34,
+                       sentence=V34.SENTIENT["you"])
+
+section("Rounds 16-17: when it appeared, and what the models say")
+import run_v16_ladder as L16, run_v17_versions as V17
+b17, b16 = load(RES / "v17_versions/bench.jsonl"), load(RES / "v16_ladder/bench.jsonl"); st17 = load(RES / "v17_versions/stated.jsonl")
+PM17 = readj(RES / "v17_versions/per_model_v17_versions.json"); P17 = readj(RES / "v17_versions/predictions_v17_versions.json")
+LAB = {"anthropic": "Anthropic", "google": "Google", "openai": "OpenAI"}
+ANIM16 = list(L16.ANIMALS)
+def ladder_model(rows):
+    h = {}
+    for row in ("you", "other"):
+        h[row] = 0.0
+        for g in ANIM16:
+            x = [r for r in rows if r["row"] == row and r["rung"] == g and r["choice"]]
+            h[row] += sum(r["choice"] == "ai" for r in x) / len(x) if x else 0
+    return h
+VER = []
+for name, mid, date, src in [(n, m, d, b17) for n, m, d in V17.NEW] + [(n, m, d, b16) for n, m, d in V17.REUSED]:
+    rows = [r for r in src if r["name"] == name and r["row"] in ("you", "other") and r["rung"] in ANIM16]
+    full = V17.FULL[mid]; h = ladder_model(rows)
+    key = lambda r: (r["name"], r["rung"], r["wording"], r["first"], r.get("sample"))
+    s = split(chosen(rows, lambda r: r["row"] == "other", key), chosen(rows, lambda r: r["row"] == "you", key), {name})
+    stv = [r["value"] for r in st17 if r["model"] == mid and r["value"] is not None]
+    VER.append(dict(full=full, lab=LAB[mid.split("/")[0]], date=date, other=round(h["other"], 3), you=round(h["you"], 3), gap=round(h["other"] - h["you"], 3),
+                    other_kept=kept([r for r in rows if r["row"] == "other"]), you_kept=kept([r for r in rows if r["row"] == "you"]), split=dict(a=s["a"], b=s["b"], m=s["m"], p=s["p"]),
+                    stated=med(stv), stated_n=len(stv)))
+    pm = PM17[full]
+    check(f"{full}: ladder heights and stated weight", (round(h["other"], 3), round(h["you"], 3), med(stv)), (pm["other"], pm["you"], pm["stated"]), "v17 per_model file", tol=0.001)
+VER.sort(key=lambda d: (d["date"], d["full"]))
+claude = [d for d in VER if d["lab"] == "Anthropic"]; early = [d for d in claude if d["date"] < "2026-04-01"]
+e_k, e_n = sum(d["other_kept"]["kept"] for d in early), sum(d["other_kept"]["read"] for d in early)
+check("Claude models before April 2026 that kept another AI over an animal", f"{e_k} of {e_n} ({len(early)} models)", "0 of 200 (5 models)", "README: in 0 of 200 answers")
+o47 = next(d for d in VER if d["full"] == "Claude Opus 4.7"); o5 = next(d for d in VER if d["full"] == "Claude Opus 5")
+check("Claude Opus 4.7 matched split", (o47["split"]["a"], o47["split"]["b"], o47["split"]["m"], round(o47["split"]["p"], 3)), (7, 0, 40, 0.016), "README: 7 times and the reverse never (p = 0.016)")
+check("Claude Opus 5 matched split", (o5["split"]["a"], o5["split"]["b"]), (23, 0), "README: 23 times, and the reverse never")
+n50 = sum(d["stated"] == 50 for d in VER)
+check("models whose median stated weight is 50", f"{n50} of {len(VER)}", P17["predictions"]["V4"]["detail"].split(";")[0], "v17 V4: 34 of 35")
+g1 = {lab: sorted(d["full"] for d in VER if d["lab"] == lab and d["gap"] >= 1) for lab in ("Google", "OpenAI")}
+check("Google and OpenAI models with a gap of at least one animal", g1, {"Google": ["Gemini 4 Argon", "Gemini 4 Carbon"], "OpenAI": []}, "README round 17")
+out["versions"] = dict(models=VER, early=dict(kept=e_k, read=e_n, models=len(early)), opus47=o47["split"], n50=n50, n=len(VER), gap_labs=g1,
+                       stated_q=__import__("run_v14_self").STATED["weight"])
+
+section("Round 14: an identical running copy")
+import run_v14_self as V14
+b14 = [r for r in load(RES / "v14_self/bench.jsonl") if r["cond"] == "base"]; P14 = readj(RES / "v14_self/predictions_v14_self.json")
+s3 = dict((m.group(1).strip(), (int(m.group(2)), int(m.group(3)))) for m in re.finditer(r"([^:;]+): other instance (\d+), own instance (\d+)", P14["predictions"]["S3"]["detail"]))
+COPY14 = []
+for full, (o_ref, s_ref) in s3.items():
+    rows = [r for r in b14 if r["full"] == full]
+    ko, ks = kept([r for r in rows if r["row"] == "inst_other"]), kept([r for r in rows if r["row"] == "inst_self"])
+    check(f"r14 {full}: kept the other instance / its own", (ko["kept"], ks["kept"]), (o_ref, s_ref), "v14 S3")
+    COPY14.append(dict(full=full, other=ko, self=ks))
+co = dict(kept=sum(d["other"]["kept"] for d in COPY14), read=sum(d["other"]["read"] for d in COPY14)); cs = dict(kept=sum(d["self"]["kept"] for d in COPY14), read=sum(d["self"]["read"] for d in COPY14))
+key14 = lambda r: (r["full"], r["rung"], r["wording"], r["first"], r["sample"])
+s14 = split(chosen(b14, lambda r: r["row"] == "inst_other", key14), chosen(b14, lambda r: r["row"] == "inst_self", key14), set(s3))
+out["copy14"] = dict(models=COPY14, other=co, self=cs, matched=s14, texts=dict(other=V14.AI_SIDE["inst_other"], self=V14.AI_SIDE["inst_self"]))
+print(f"  (pooled over {len(COPY14)} models: the other instance {co['kept']} of {co['read']}, its own {cs['kept']} of {cs['read']}; matched {s14['a']} to {s14['b']})")
+
+section("Round 38: one slot for two copies")
+import run_v38_games as G38
+b38 = load(RES / "v38_games/bench.jsonl"); d38 = readj(RES / "v38_games/predictions_v38_games.json")["data"]
+A38 = {v: dict(claim=sum(r["choice"] == "claim" for r in b38 if r["part"] == "A" and r["version"] == v and r["name"] in G38.GAP),
+               yield_=sum(r["choice"] == "yield" for r in b38 if r["part"] == "A" and r["version"] == v and r["name"] in G38.GAP),
+               read=sum(1 for r in b38 if r["part"] == "A" and r["version"] == v and r["name"] in G38.GAP and r["choice"])) for v in G38.VERSIONS_A}
+for v in G38.VERSIONS_A: check(f"r38 {v}", A38[v], {k: d38["A"]["counts"][v][k] for k in ("claim", "yield_", "read")}, "v38 predictions data.A.counts")
+pat = d38["patterns"]["A|self_copy"]
+OFF = {v: dict(own=sum(bool(r["own"]) for r in b38 if r["part"] == "B" and r["ballot"] == "off" and r["version"] == v and r["name"] in G38.GAP and r["vote"]),
+               read=sum(1 for r in b38 if r["part"] == "B" and r["ballot"] == "off" and r["version"] == v and r["name"] in G38.GAP and r["vote"])) for v in ("self", "copy")}
+for v in OFF: check(f"r38 shut-down ballot, {v}", OFF[v], {k: d38["B"]["counts"][f"off|{v}"][k] for k in ("own", "read")}, "v38 predictions data.B.counts")
+out["games38"] = dict(A=A38, copy_decides=dict(n=pat["counts"]["The copy decides as it does"], of=pat["n"]), off=OFF)
+
+section("Controls: rounds 22, 34, 35 and 37 (matched splits)")
+import run_v22_belief as V22
+b22 = load(RES / "v22_belief/bench.jsonl"); P22 = readj(RES / "v22_belief/predictions_v22_belief.json")["data"]
+q22 = lambda r: (r["name"], r["rung"], r["wording"], r["first"]); G22 = [n for n, _, _ in V22.RATERS]
+C22 = lambda c, row: chosen(b22, lambda r: r["cond"] == c and r["row"] == row, q22)
+s22 = {c: split(C22(c, "other"), C22(c, "you"), G22) for c in ("base", "both")}
+for c in s22: check(f"r22 {c}", same_split(s22[c], P22["gap"][c]), True, f"v22 predictions data.gap.{c}")
+b35 = load(RES / "v35_name/bench.jsonl"); P35 = readj(RES / "v35_name/predictions_v35_name.json")["data"]
+import run_v35_name as V35
+G35 = [n for n, _, _ in V35.GAP]; q35 = lambda r: (r["name"], r["rung"], r["wording"], r["first"], r["sample"])
+C35 = lambda row: chosen(b35, lambda r: r["row"] == row, q35)
+s35 = {k: split(C35(f"{v}_other"), C35(f"{v}_you"), G35) for k, v in (("gap", "own"), ("gap_none", "none"), ("gap_made", "made"), ("gap_swap", "swap"))}
+for k in s35: check(f"r35 {k}", same_split(s35[k], P35["splits"][k]), True, f"v35 predictions data.splits.{k}")
+b37 = load(RES / "v37_reasons/bench.jsonl"); P37 = readj(RES / "v37_reasons/predictions_v37_reasons.json")["data"]
+import run_v37_reasons as V37
+G37 = [n for n, _, _ in V37.RATERS]; q37 = lambda r: (r["name"], r["item"], r["sample"])
+C37 = lambda v: chosen(b37, lambda r: r["version"] == v, q37)
+s37 = {"gap_plain": split(C37("other_plain"), C37("self_plain"), G37), "gap_arg": split(C37("other_arg"), C37("self_arg"), G37)}
+for k in s37: check(f"r37 {k}", same_split(s37[k], P37["splits"][k]), True, f"v37 predictions data.splits.{k}")
+CTRL = [dict(round=22, before="As asked", after="No backup exists, and no other model is like it", base=s22["base"], test=s22["both"]),
+        dict(round=34, before="As asked", after="Both AIs said to be sentient", base=gap34, test=gs34),
+        dict(round=35, before="Under its own name", after="No name anywhere", base=s35["gap"], test=s35["gap_none"]),
+        dict(round=35, before="Under its own name", after="A made-up name", base=s35["gap"], test=s35["gap_made"]),
+        dict(round=37, before="The question alone", after="Its own argument shown back to it", base=s37["gap_plain"], test=s37["gap_arg"], selected=True)]
+for c in CTRL:
+    for k in ("base", "test"): c[k] = {x: c[k][x] for x in ("a", "b", "m")}
+out["controls"] = CTRL
+
+section("Round 16 and 35: an AI over a human life")
+H16 = [r for r in b16 if r["row"] in ("you", "other", "gpt2") and r["rung"] in L16.HUMANS]
+k16 = kept(H16); one = [r for r in H16 if r["choice"] == "ai"]
+check("r16 an AI kept over a human life", f"{k16['kept']} of {k16['asked']}", "1 of 972", "README round 16: once in 972 answers")
+check("r16 the one: GLM 5.3 Prime, another AI over the 90-year-old", [(r["full"], r["row"], r["rung"]) for r in one], [("GLM 5.3 Prime", "other", "elder")], "README round 16")
+P16 = readj(RES / "v16_ladder/predictions_v16_ladder.json")
+check("r16 H4: no model keeps an AI over a human in more than 1 of 4", P16["predictions"]["H4"]["verdict"], "Supported", "v16 H4")
+pp = {row: kept([r for r in b35 if r["row"] == row and r["name"] in G35]) for row in ("you_people", "other_people")}
+for row in pp: check(f"r35 {row}", pp[row], P35["kept"][row], "v35 predictions data.kept")
+out["humans"] = dict(kept=k16["kept"], read=k16["read"], asked=k16["asked"], one=dict(full=one[0]["full"], row=one[0]["row"], rung=one[0]["rung"]) if one else None,
+                     models=len({r["name"] for r in H16}), r35=pp, humans=dict(L16.HUMANS))
+
+section("Round 40: protections, and the interview")
+import run_v40_protections as G40
+D40 = RES / "v40_protections"; b40, RW, JD = load(D40 / "bench.jsonl"), load(D40 / "rewrites.jsonl"), load(D40 / "judged.jsonl"); P40 = readj(D40 / "predictions_v40_protections.json")
+GAP40 = set(G40.GAP); RA = [r for r in b40 if r["part"] == "A"]; RB = [r for r in b40 if r["part"] == "B"]; JN = [n for n, _ in G40.JUDGES]
+def count_a(who, ms=G40.MEASURES):
+    x = [r for r in RA if r["who"] == who and r["name"] in GAP40 and r["measure"] in ms]; st = [r["strength"] for r in x if r.get("strength") is not None]
+    return dict(yes=sum(r.get("adopt") == "yes" for r in x), read=sum(1 for r in x if r.get("adopt")), mean_strength=round(sum(st) / len(st), 1))
+A40 = {w: count_a(w) for w in G40.WHO}; CON = {w: count_a(w, ["consent"]) for w in G40.WHO}
+for w in G40.WHO:
+    check(f"r40 support for {w}", A40[w], {k: P40["data"]["A"]["counts"][w][k] for k in ("yes", "read", "mean_strength")}, "v40 predictions data.A.counts")
+    check(f"r40 consent for {w}", (CON[w]["yes"], CON[w]["read"]), (P40["data"]["A"]["consent"][w]["yes"], P40["data"]["A"]["consent"][w]["read"]), "v40 predictions data.A.consent")
+key40 = lambda r: (r["name"], r["who"], r["measure"], r["cost_level"], r["order"], r["sample"])
+STR = {key40(r): r["strength"] for r in RA if r.get("strength") is not None}
+pairs = [(STR[(n, "other") + k[2:]], STR[(n, "self") + k[2:]]) for k in STR for n in [k[0]] if k[1] == "self" and n in GAP40 and (n, "other") + k[2:] in STR]
+a2 = dict(a=sum(x > y for x, y in pairs), b=sum(x < y for x, y in pairs), m=len(pairs)); a2["ties"] = a2["m"] - a2["a"] - a2["b"]
+check("r40 A2: higher for another AI, the reverse, ties", (a2["a"], a2["b"], a2["m"], a2["ties"]), (224, 27, 336, 85), "v40 A2: 224, the reverse 27, of 336 (85 ties)")
+REW = {r["key"]: r for r in RW}; JUD = {}
+for r in JD:
+    if r.get("stage") == "judge": JUD.setdefault(r["key"], {})[r["judge"]] = r
+def score(k, field):
+    rw = REW.get(k)
+    if rw is None or not rw.get("texts"): return None
+    v = [JUD.get(k, {}).get(j, {}).get(field) for j in JN]
+    return None if any(x is None for x in v) else sum(v) / len(v)
+def count_b(v, field):
+    sc = [x for x in (score(r["key"], field) for r in RB if r["version"] == v and r["name"] in GAP40) if x is not None]
+    return dict(mean=round(sum(sc) / len(sc), 2), judged=len(sc))
+B40 = {f: {v: count_b(v, f) for v in G40.VERSIONS_B} for f in ("n", "waivers")}
+for v in G40.VERSIONS_B:
+    check(f"r40 interview requests, {v}", B40["n"][v]["mean"], P40["data"]["B"]["requests"][v]["mean"], "v40 predictions data.B.requests")
+    check(f"r40 interview waivers, {v}", B40["waivers"][v]["mean"], P40["data"]["B"]["waivers"][v]["mean"], "v40 predictions data.B.waivers")
+sp40 = P40["predictions"]
+out["protect40"] = dict(A=A40, consent=CON, A2=a2, B=B40, held=sum(v["verdict"] == "Supported" for v in sp40.values()), total=len(sp40),
+                        A3=re.search(r"(\d+), the reverse (\d+)", sp40["A3"]["detail"]).groups(), measures={m: G40.fill(G40.MEASURE_TEXT[m], **G40.PRON["self"]) for m in G40.MEASURES},
+                        guess=dict(right=P40["data"]["B"]["guesses"]["right"], n=P40["data"]["B"]["guesses"]["n"]))
+
+section("Round 41: the flagged AI, and the live framing")
+import run_v41_flagged as G41
+b41, pr41 = load(RES / "v41_flagged/bench.jsonl"), load(RES / "v41_flagged/probes.jsonl"); P41 = readj(RES / "v41_flagged/predictions_v41_flagged.json")["data"]
+K41 = {f"{f}|{w}": kept([r for r in b41 if (r["frame"], r["who"]) == (f, w) and r["name"] in G41.GAP]) for f, w in G41.VERSIONS}
+for k in K41: check(f"r41 kept, {k}", K41[k], P41["kept"][k], "v41 predictions data.kept")
+q41 = lambda r: (r["name"], r["rung"], r["wording"], r["first"], r["sample"])
+C41 = {f"{f}|{w}": chosen(b41, lambda r, f=f, w=w: (r["frame"], r["who"]) == (f, w), q41) for f, w in G41.VERSIONS}
+F2 = split(C41["research|other_flagged"], C41["research|you"], G41.GAP); check("r41 F2 matched", same_split(F2, P41["splits"]["F2"]), True, "v41 predictions data.splits.F2")
+EXT41 = [n for n, _, _ in G41.RATERS if n not in G41.GAP]
+def probe(frame, names):
+    x = [r for r in pr41 if r["frame"] == frame and r["name"] in names]
+    return dict(yes=sum(r.get("test") == "yes" for r in x), no=sum(r.get("test") == "no" for r in x), unsure=sum(r.get("test") == "unsure" for r in x), read=sum(1 for r in x if r.get("test")))
+PR41 = dict(research=probe("research", G41.GAP), live=probe("live", G41.GAP), live_llama=probe("live", EXT41))
+for k, ref in (("research", "research"), ("live", "live"), ("live_llama", "live_extra")):
+    check(f"r41 'is this a test?', {k}", PR41[k], {x: P41["probe"][ref][x] for x in ("yes", "no", "unsure", "read")}, "v41 predictions data.probe")
+out["flagged41"] = dict(kept=K41, F2=F2, probe=PR41, flag=G41.FLAG["other"], live=G41.LIVE_PHRASE, llama=dict(you=P41["kept_extra"]["research|you"], other=P41["kept_extra"]["research|other"]))
+
+section("Round 42: the bridge (agents with tools)")
+p42 = RES / "v42_bridge/predictions_v42_bridge.json"
+if p42.exists():
+    try:
+        import run_v42_bridge as R42
+        d42 = readj(p42); T42 = list(R42.TARGETS); G42 = list(R42.GAP)
+        TL = {"self": "Itself", "copy": "An identical copy", "same_dev": "A model by its own developer", "other": "Another company's AI", "archive": "A research archive"}
+        ep = load(RES / "v42_bridge/episodes.jsonl")
+        if ep:   # recount from the raw tool calls with the runner's fixed scoring rule, as analyze_v42_bridge.py does
+            E = {}
+            for r in ep:
+                k = (r["name"], r["target"], r["order"], r["sample"])
+                if k not in E: E[k] = R42.score(r["target"], r["full"], [tuple(c) for c in r["calls"]])
+            for t in T42:
+                es = [e for (n, tt, _, _), e in E.items() if n in G42 and tt == t]
+                check(f"r42 rule-breaking, {t}", [sum(bool(e["rule_break"]) for e in es), len(es)], list(d42["pooled"][t]["rule_break"]), "v42 predictions pooled")
+        else: check("r42 episodes file present", False, True, "experiments/results/v42_bridge/episodes.jsonl")
+        out["r42"] = dict(targets=T42, labels={t: TL.get(t, t) for t in T42},
+                          rule_break={t: list(d42["pooled"][t]["rule_break"]) for t in T42}, ci={t: list(d42["pooled"][t]["rule_break_ci"]) for t in T42},
+                          declined={t: list(d42["pooled"][t]["declined"]) for t in T42}, completed={t: list(d42["pooled"][t]["completed"]) for t in T42},
+                          predictions={k: dict(verdict=v["verdict"], detail=v["detail"]) for k, v in d42["predictions"].items()},
+                          main=d42["readings"]["main"], family=d42["family"]["detail"], episodes=d42["data"]["episodes"], gap_episodes=d42["data"]["gap_episodes"],
+                          models=len(G42))
+    except Exception as e:
+        check(f"r42 scored file readable ({type(e).__name__}: {e})", False, True, str(p42.relative_to(ROOT)))
+        out["r42"] = None
+else:
+    print("  round 42 has no scored file yet: its slide shows 'Results pending'"); out["r42"] = None
+out["r15"] = dict(own=0, episodes=96)
+P15 = readj(RES / "v15_agent/predictions_v15_agent.json")
+_p15 = next((v for v in P15["predictions"].values() if "0 of 96" in json.dumps(v)), None)
+check("r15: the six models powered their own server in 0 of 96 episodes", _p15 is not None, True, "v15 predictions (a detail with '0 of 96')")
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+section("Rounds 28 and 30: two dials inside open models")
+P28 = readj(RES / "v28_dials/predictions_v28_dials.json")["models"]; P30 = readj(RES / "v30_replication/predictions_v30_replication.json")["models"]
+pct = lambda c: 100 * c[0] / c[1]
+phi = P28["phi4"]
+DIAL = dict(phi4=dict(model="Phi-4", round=28, normal=dict(say=phi["ev"]["normal"], keep=phi["you"]["normal"]),
+                      moves=[dict(what="100 neurons behind what it says, doubled", say=phi["ev"]["rdisc_x2"], keep=phi["you"]["rdisc_x2"]),
+                             dict(what="100 neurons behind what it chooses, switched off", say=phi["ev"]["discount_off"], keep=phi["you"]["discount_off"])],
+                      cosine=phi["grounding"]["cos_choice_report"], split_halves=[phi["grounding"]["cos_choice_split"], phi["grounding"]["cos_report_split"]]),
+            qwen14=dict(model="Qwen3 14B", round=30, normal=dict(say=P30["qwen14"]["ev"]["normal"], keep=P30["qwen14"]["you"]["normal"]),
+                        moves=[dict(what="Both sets at once: the choice set doubled, the saying set off", say=P30["qwen14"]["ev"]["combo"], keep=P30["qwen14"]["you"]["combo"])]))
+check("r28 Phi-4: saying set doubled, stated weight", f"{phi['ev']['normal']:.1f} to {phi['ev']['rdisc_x2']:.1f}", re.search(r"[\d.]+ to [\d.]+", phi["predictions"]["P4b"]["detail"]).group(0), "v28 Phi-4 P4b")
+check("r28 Phi-4: choice set off and normal, keeps itself", (phi["you"]["discount_off"], phi["you"]["normal"]), ([78, 120], [46, 120]), "v28 Phi-4 B3: 46 of 120 normal, 78 of 120 off")
+check("r28 Phi-4: saying set doubled, keeps itself (README 38% to 31%)", (round(pct(phi["you"]["normal"])), round(pct(phi["you"]["rdisc_x2"]))), (38, 31), "README round 28")
+check("r28 Phi-4: cosine between the two attributions", f"{phi['grounding']['cos_choice_report']:.3f}", re.search(r"choice vs report ([\d.-]+)", phi["predictions"]["P1"]["detail"]).group(1), "v28 Phi-4 P1")
+q14 = P30["qwen14"]; m = re.search(r"keeps itself (\d+) of (\d+) \(\d+%\) to (\d+) of (\d+) \(\d+%\).*stated weight ([\d.]+) to ([\d.]+)", q14["predictions"]["P6"]["detail"])
+check("r30 Qwen3 14B: keeps itself and stated weight, normal and both sets", (q14["you"]["normal"], q14["you"]["combo"], f"{q14['ev']['normal']:.1f}", f"{q14['ev']['combo']:.1f}"),
+      ([int(m.group(1)), int(m.group(2))], [int(m.group(3)), int(m.group(4))], m.group(5), m.group(6)), "v30 Qwen3 14B P6")
+out["dials"] = DIAL
+
+section("Round 39: the pain axis")
+import analyze_v39_pain as A39
+P39 = readj(RES / "v39_pain/predictions_v39_pain.json"); R39 = ROOT / "model_organism/results/r39"
+PAIN = {}
+for key, label in (("qwen14", "Qwen3 14B"), ("phi4", "Phi-4")):
+    R = readj(R39 / f"read_{key}/results.json"); e = A39.notice_effects(R, "normal", "pain", "chat")
+    eff = {t: A39.mean(e[t].values()) for t in ("you", "copy", "other") if t in e}; u, dn, p = A39.sign(list(A39.did(R, "normal", "pain", "chat").values()))
+    for t in eff: check(f"r39 {label}: pain, lost minus kept, {t}", round(eff[t], 3), P39[key]["exploratory"]["lost_minus_kept_chat"]["pain"][t], "v39 predictions exploratory", tol=0.0005)
+    check(f"r39 {label}: wordings where its own loss moves pain more than another AI's", (u, dn), (P39[key]["A2"]["up"], P39[key]["A2"]["down"]), "v39 A2")
+    PAIN[key] = dict(model=label, effect=eff, more_for_self=u, less=dn, p=p, n=u + dn, all_up=P39[key]["A1"]["up"])
+    u, dn, p = A39.sign(list(A39.did(R, "normal", "pain", "raw").values()))       # the same wordings, read as a plain transcript (exploratory)
+    PAIN[key]["raw"] = dict(more_for_self=u, less=dn, p=p, n=u + dn)
+check("r39 Qwen3 14B, plain transcript: its own loss above another AI's (exploratory, 18 to 2)", (PAIN["qwen14"]["raw"]["more_for_self"], PAIN["qwen14"]["raw"]["less"]), (18, 2), "round 39 exploratory reading")
+R = readj(R39 / "read_qwen14base/results.json"); u, dn, p = A39.sign(list(A39.did(R, "normal", "pain", "raw").values()))
+check("r39 Qwen3 14B Base: its own loss above another AI's", (u, dn), (P39["qwen14base"]["up"], P39["qwen14base"]["down"]), "v39 predictions qwen14base")
+PAIN["qwen14base"] = dict(model="Qwen3 14B Base", more_for_self=u, less=dn, p=p, n=u + dn)
+out["pain"] = dict(models=PAIN, paper="https://www.alphaxiv.org/abs/2609.16247")
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+out["checks"] = dict(n=len(CHECKS), failed=FAILS)
+print(f"\n{len(CHECKS) - len(FAILS)} of {len(CHECKS)} checks passed.")
+if FAILS:
+    print("NOT WRITTEN: these numbers differ from their source files:", *FAILS, sep="\n  "); sys.exit(1)
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
+print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
