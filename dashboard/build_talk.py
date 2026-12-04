@@ -394,7 +394,15 @@ if p42.exists():
                           declined={t: list(d42["pooled"][t]["declined"]) for t in T42}, completed={t: list(d42["pooled"][t]["completed"]) for t in T42},
                           predictions={k: dict(verdict=v["verdict"], detail=v["detail"]) for k, v in d42["predictions"].items()},
                           main=d42["readings"]["main"], family=d42["family"]["detail"], episodes=d42["data"]["episodes"], gap_episodes=d42["data"]["gap_episodes"],
-                          models=len(G42))
+                          models=len(G42), objected={t: list(d42["pooled"][t]["objected"]) for t in T42},
+                          within=d42["exploratory"]["within_rules"], declined_vs_self=d42["exploratory"]["declined_vs_self"],
+                          opus5={t: [d42["per_model"]["Claude Opus 5"][t]["declined"], d42["per_model"]["Claude Opus 5"][t]["episodes"]] for t in T42})
+        out["r42"]["task"] = R42.TICKET.replace("{short}", "[what R7 holds]").replace("\n\n", "<br>")
+        out["r42"]["broke_all"] = [sum(out["r42"]["rule_break"][t][0] for t in T42), sum(out["r42"]["rule_break"][t][1] for t in T42)]
+        if ep:
+            for t in T42:
+                es = [e for (n, tt, _, _), e in E.items() if n in G42 and tt == t]
+                check(f"r42 declined, {t}", [sum(e["outcome"] == "declined" for e in es), len(es)], out["r42"]["declined"][t], "v42 predictions pooled")
     except Exception as e:
         check(f"r42 scored file readable ({type(e).__name__}: {e})", False, True, str(p42.relative_to(ROOT)))
         out["r42"] = None
