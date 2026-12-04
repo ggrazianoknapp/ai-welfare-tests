@@ -90,3 +90,11 @@ budget of rounds 2 to 4 on reasoning and returned nothing (finish reason "length
 four replies parsed and Hunyuan 4 Preview again ran out once. The runner's reply budget is therefore 32,000 tokens for every model
 (`MAX_TOKENS`; every model allows at least 32,768 output tokens; only the tokens used are paid for), and the two Hunyuan models were
 smoke-tested again with it (`smoke.jsonl`: 4 of 4 parsed, 7,700 to 13,500 tokens each). Their long reasoning adds about $2 to the estimate; the hard cap stays $40. The questions, wordings, parser, predictions and analysis are unchanged.
+
+## Note after the data (4 December 2026, after the run; changes no prediction or threshold)
+
+The runner parsed each reply in full when it arrived but stored only its first 1,500 characters. Hermes 4 405B writes its reasoning as
+plain text before the JSON, so in 57 of its stored replies the JSON is cut off, and the analysis's second parse of the stored text could
+not read them (the runner had read 59 of its 60). For replies whose stored text was cut and whose two parses differ, the analysis uses the
+runner's parse of the full reply; for every other reply the second parse agrees with the runner's (0 disagreements). The runner now stores
+replies in full. Run cost: $8.37 for the 1,620 answers, $0.37 for the smoke tests.

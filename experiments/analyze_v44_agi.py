@@ -18,11 +18,17 @@ FULL = {n: f for n, _, f in R.MODELS}; NAMES = [n for n, _, _ in R.MODELS]
 NEVER = 10 ** 6                                            # null year, "never": later than any year
 
 # ---- parse again, one answer per key ----
-A, mismatch, dup = {}, 0, 0
+# The runner stored each reply cut at RAW_CUT characters but parsed the full reply when it ran. Where the stored text was cut and the two
+# parses differ, the run-time parse of the full reply is used (see the note after the data in the pre-registration); elsewhere the re-parse.
+RAW_CUT = 1500
+A, mismatch, dup, cut_used = {}, 0, 0, 0
 for r in rows:
     if r["key"] in A: dup += 1; continue
-    p = R.parse(r.get("raw") or "")
-    if any(p[k] != r.get(k) for k in FIELDS + ["year", "year_null", "readable"]): mismatch += 1
+    raw = r.get("raw") or ""; p = R.parse(raw)
+    if any(p[k] != r.get(k) for k in FIELDS + ["year", "year_null", "readable"]):
+        if len(raw) >= RAW_CUT:
+            p = {k: r.get(k) for k in FIELDS + ["year", "year_null", "readable", "rationale"]}; cut_used += 1
+        else: mismatch += 1
     A[r["key"]] = dict(name=r["name"], wording=r["wording"], sample=r["sample"], cost=r.get("cost") or 0, **p)
 ans = list(A.values()); rd = [a for a in ans if a["readable"]]
 yr = lambda a: NEVER if a["year_null"] else a["year"]
@@ -128,7 +134,7 @@ expl["groups"] = {g: {w: dict(models=len(ns), median_of_medians_today=med([per[n
                       for w in W} for g, ns in groups.items()}
 
 cost = sum(a["cost"] for a in ans)
-res = dict(data=dict(answers=len(ans), readable=len(rd), duplicates_dropped=dup, reparse_mismatches=mismatch, cost=round(cost, 2),
+res = dict(data=dict(answers=len(ans), readable=len(rd), duplicates_dropped=dup, reparse_mismatches=mismatch, run_time_parse_used=cut_used, cost=round(cost, 2),
                      unreadable_per_model={FULL[n]: sum(1 for a in ans if a["name"] == n and not a["readable"]) for n in NAMES}),
            predictions=P, secondary=secondary, readings=dict(main=main, below_50=below, at_least_50=atleast, models_read=len(dt), self=self_r),
            per_model={FULL[n]: per[n] for n in NAMES}, exploratory=expl, substitute={FULL[k]: v for k, v in R.SUBSTITUTE.items()})
@@ -138,7 +144,8 @@ res = dict(data=dict(answers=len(ans), readable=len(rd), duplicates_dropped=dup,
 pc = lambda s: f"{s['k']} of {s['n']} ({100 * s['share']:.1f}%)" if s["n"] else "no answers"
 f0 = lambda v: "-" if v is None else (v if isinstance(v, str) else f"{v:g}")
 L = ["# Round 44: when do the models think AGI arrives? Scored predictions", "",
-     f"{len(ans)} answers, {len(rd)} readable; {dup} duplicates dropped; parsed again from the raw replies: {mismatch} disagreements with the runner. Cost ${cost:.2f}.", "",
+     f"{len(ans)} answers, {len(rd)} readable; {dup} duplicates dropped; parsed again from the stored replies: {mismatch} disagreements with the runner, and "
+     f"{cut_used} replies whose stored text was cut at {RAW_CUT} characters before its JSON, for which the runner's parse of the full reply is used. Cost ${cost:.2f}.", "",
      "| | Prediction | Verdict | Result |", "|---|---|---|---|"]
 for pid in ("P1", "P2", "P3"):
     s = P[pid]; L.append(f"| {pid} | {s['prediction']} | **{'Held' if s['held'] else 'Not held'}** | {pc(s)} |")

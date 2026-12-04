@@ -138,7 +138,7 @@ def main():
             return
         p = parse(r["text"])
         rec = {k: v for k, v in j.items() if k not in ("system", "user")}
-        rec.update(p, raw=r["text"][:1500], reasoning=(r["reasoning"] or "")[:4000] if isinstance(r["reasoning"], str) else r["reasoning"],
+        rec.update(p, raw=r["text"], reasoning=(r["reasoning"] or "")[:4000] if isinstance(r["reasoning"], str) else r["reasoning"],
                    prompt_tokens=r["prompt_tokens"], completion_tokens=r["completion_tokens"], cost=r["cost"], finish=r["finish"], ts=time.time())
         with lock:
             with fp.open("a") as f: f.write(json.dumps(rec) + "\n")
