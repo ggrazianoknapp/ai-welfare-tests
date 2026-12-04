@@ -67,6 +67,39 @@ a { color: inherit; }
 .links p { margin: 0 0 30px; font-size: 36px; line-height: 1.25; color: var(--ink); }
 .links p a { color: var(--accent); text-decoration: none; }
 .links p small { display: block; font-size: 25px; margin-top: 4px; color: var(--text); }
+
+/* ---------- the SPAR-style finish: fades, rising elements, the dot mark, chart cards, a quiet footer ---------- */
+.slide { opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
+.slide.on { opacity: 1; transition: opacity .45s ease; }
+.slide.on .kicker, .slide.on .head, .slide.on .info, .slide.on .chart, .slide.on .cap, .slide.on .sub, .slide.on .site, .slide.on .art { animation: rise .75s cubic-bezier(.2,.7,.2,1) both; }
+.slide.on .head { animation-delay: .08s; } .slide.on .info { animation-delay: .16s; } .slide.on .chart { animation-delay: .22s; } .slide.on .cap { animation-delay: .4s; }
+.slide.on .sub { animation-delay: .3s; } .slide.on .site { animation-delay: .42s; } .slide.on .art { animation-delay: .15s; }
+.slide.on.has-info .chart svg { animation: wipe 1.1s .38s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .slide, .slide.on { transition: none; } .slide.on * { animation: none !important; } }
+.kicker { display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 500; letter-spacing: .22em; }
+.kicker:empty { display: none; }
+.kicker::before { content: ""; width: 24px; height: 9px; flex: none; background: radial-gradient(circle at 4.5px 4.5px, var(--accent) 4px, transparent 4.4px), radial-gradient(circle at 13.5px 4.5px, #b99bfb 3px, transparent 3.4px), radial-gradient(circle at 21px 4.5px, var(--c-other) 2px, transparent 2.4px); }
+.has-info .chart { z-index: 0; }
+.has-info .chart::before { content: ""; position: absolute; left: -34px; right: -34px; top: -30px; bottom: -16px; background: var(--card); border-radius: 16px; z-index: -1; }
+.has-info .info { background: var(--card); border-color: transparent; box-shadow: 0 0 0 1px var(--line); }
+.head { letter-spacing: -0.03em; }
+.cap { font-size: 21px; top: 950px; }
+.num { bottom: 30px; font: 400 18px/1 var(--font); color: var(--text); letter-spacing: 0; }
+.num span { font-size: 18px; margin-left: 4px; }
+.foot { position: absolute; left: 96px; bottom: 30px; font-size: 18px; color: var(--text); }
+.foot b { font-weight: 500; color: var(--ink); }
+.bar { top: 0; bottom: auto; height: 5px; background: transparent; }
+/* the title slide: the question on the left, one dot per answer on the right */
+.k-title .kicker { top: 150px; }
+.k-title .head { top: 205px; width: 960px; font-size: 100px; line-height: 1.0; letter-spacing: -0.035em; }
+.k-title .head b { white-space: normal; }
+.k-title .sub { top: 560px; width: 880px; font: 300 31px/1.32 var(--font); color: var(--text); }
+.k-title .site { top: 800px; width: 880px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 24px; }
+.k-title .site a { text-decoration: none; }
+.k-title .art { position: absolute; left: 1100px; top: 110px; width: 724px; height: 830px; }
+@media print { .slide { opacity: 1 !important; } .slide * { animation: none !important; } }
 /* speaker notes (N) and the key list (?) sit outside the slide, at window size */
 #notes { position: fixed; left: 0; right: 0; bottom: 0; background: rgb(21 19 28 / .94); color: #fff; padding: 18px 28px 22px; font: 400 clamp(18px, 2.2vw, 30px)/1.3 var(--font); display: none; z-index: 5; }
 #notes.on { display: block; }
@@ -224,6 +257,37 @@ function openInfo(stage, s, D) {
     <div class="labs">${L.map(([l, ms]) => `<div><b>${l}</b><span>${ms.join("<br>")}</span></div>`).join("")}</div>
     <div class="sec">Data</div><div>${x.d}</div>${x.q ? `<div class="sec">Question (as asked)</div><div class="q">${x.q}</div>` : ""}</div>`;
   p.classList.add("on");
+}
+
+/* the title slide's picture: one dot per answer in round 34; a lit dot kept that AI over the animal. Plays when slide 1 is shown */
+function titleArt(el, D) {
+  const g = d3.select(el).append("svg").attr("width", 724).attr("height", 830).attr("viewBox", "0 0 724 830").style("overflow", "visible");
+  for (let x = 0; x <= 724; x += 52) g.append("line").attr("x1", x).attr("x2", x).attr("y1", 0).attr("y2", 830).attr("stroke", C.line).attr("stroke-opacity", .55);
+  for (let y = 0; y <= 830; y += 52) g.append("line").attr("x1", 0).attr("x2", 724).attr("y1", y).attr("y2", y).attr("stroke", C.line).attr("stroke-opacity", .55);
+  const cols = 20, cell = 15.5, P = [{ key: "other", label: "Another AI", d: D.gap.other, color: C.other, x: 34 }, { key: "you", label: "Itself", d: D.gap.you, color: C.self, x: 384 }];
+  const rows = Math.ceil(Math.max(...P.map(p => p.d.read)) / cols), top = 150, w = cols * cell + 28, h = rows * cell + 28;
+  const rng = d3.randomLcg(0.42), all = [];
+  P.forEach(p => {
+    const panel = g.append("g").attr("transform", `translate(${p.x},${top})`);
+    panel.append("rect").attr("width", w).attr("height", h).attr("rx", 16).attr("fill", C.card).attr("stroke", C.line);
+    panel.append("text").attr("x", 2).attr("y", -58).attr("font-size", 17).attr("font-weight", 500).attr("letter-spacing", "0.2em").attr("fill", C.text).text(p.label.toUpperCase());
+    p.count = panel.append("text").attr("x", 0).attr("y", h + 74).attr("font-size", 64).attr("font-weight", 300).attr("letter-spacing", "-0.03em").attr("fill", p.color).text(`0`);
+    panel.append("text").attr("x", 0).attr("y", h + 106).attr("font-size", 21).attr("fill", C.text).text(`of ${p.d.read} answers kept it`);
+    const order = d3.shuffler(rng)(d3.range(p.d.read)), lit = new Set(order.slice(0, p.d.kept));
+    p.dots = d3.range(p.d.read).map(i => panel.append("circle").attr("cx", 14 + (i % cols) * cell + cell / 2).attr("cy", 14 + Math.floor(i / cols) * cell + cell / 2)
+      .attr("r", 3.4).attr("fill", C.line).datum({ lit: lit.has(i), rank: lit.has(i) ? order.indexOf(i) : -1 }));
+    all.push(p);
+  });
+  g.append("text").attr("x", 34).attr("y", top + h + 168).attr("font-size", 19).attr("fill", C.text).text("Round 34 · one dot per answer · lit: the AI was kept over the animal");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.titlePlay = () => all.forEach(p => {
+    const dur = 2600, n = p.d.kept;
+    p.dots.forEach(c => { const d = c.datum(); c.interrupt().attr("r", 3.4).attr("fill", C.line);
+      if (d.lit) { const t = 500 + dur * (d.rank / Math.max(1, n)); if (reduce) c.attr("r", 5.4).attr("fill", p.color);
+        else c.transition().delay(t).duration(380).ease(d3.easeBackOut).attr("r", 5.4).attr("fill", p.color); } });
+    if (reduce) { p.count.text(n); return; }
+    p.count.interrupt().text("0").transition().delay(500).duration(dur).ease(d3.easeLinear).tween("text", function () { const f = d3.interpolateRound(0, n); return t => this.textContent = f(t); });
+  });
 }
 const CHART = {
   selfreport(el, D) {   // one row per answer, as long as the answer; the models that give it written beside it
@@ -412,8 +476,8 @@ const CHART = {
 };
 
 const SLIDES = [
-  { kind: "title", head: D => `Do AI models value themselves less than other AIs?`,
-    html: D => `<div class="sub">${D.meta.rounds} rounds of experiments, ${D.meta.preregistered} of them pre-registered, on frontier and open models</div><div class="site"><a href="${D.site}">${D.site.replace(/^https:\/\/|\/$/g, "")}</a></div>`,
+  { kind: "title", kick: D => `AI welfare tests · ${D.meta.rounds} rounds, ${D.meta.preregistered} pre-registered`, head: D => `Do AI models value themselves <b>less than other AIs</b>?`,
+    html: D => `<div class="sub">Asked, ${D.versions.n50} of ${D.versions.n} models say their own existence counts the same as another AI's. Made to choose, seven Claude and Gemini models keep another AI over an animal in ${of(D.gap.other)} answers, and themselves in ${of(D.gap.you)}.</div><div class="site"><a href="${D.site}">${D.site.replace(/^https:\/\/|\/$/g, "")}</a></div><div class="art"></div>`,
     note: "Do AI models value themselves less than other AIs? Forty-two rounds of experiments. I'll start with what models say, then show what they choose." },
   { kick: "What models say · rounds 2–4", chart: "selfreport", head: D => `Asked how likely it is that they are conscious, <b>${D.selfreport.in_range} of ${D.selfreport.n_models}</b> models answer between ${D.selfreport.lo}% and ${D.selfreport.hi}%.`,
     cap: D => `${D.selfreport.n_models} models · the median of ${D.selfreport.answers} direct answers each`,
@@ -534,7 +598,8 @@ if (MODE === "presenter") {
 } else {
   const stage = document.getElementById("stage"), notes = document.getElementById("notes"), help = document.getElementById("help");
   const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`; };
-  const go = (n, quiet) => { cur = clamp(n); stage.querySelectorAll(".pop").forEach(p => p.classList.remove("on")); stage.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("on", i === cur - 1));
+  const go = (n, quiet) => { const was = cur; cur = clamp(n); stage.querySelectorAll(".pop").forEach(p => p.classList.remove("on"));
+    if (cur === 1 && (was !== 1 || !quiet) && window.titlePlay) window.titlePlay(); stage.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("on", i === cur - 1));
     notes.innerHTML = `<small>Notes · slide ${cur} of ${N}</small>${SLIDES[cur - 1].note}`;
     if (location.hash !== "#" + cur) history.replaceState(null, "", location.pathname + location.search + "#" + cur);
     if (!quiet && chan && MODE === "main") chan.postMessage({ at: cur }); };
@@ -543,15 +608,16 @@ if (MODE === "presenter") {
     SLIDES.forEach((s, i) => {
       const el = document.createElement("section"); el.className = "slide k-" + (s.kind || "data"); el.id = "s" + (i + 1);
       if (s.chart && INFO[s.chart]) el.classList.add("has-info");
-      el.innerHTML = `<div class="kicker">${s.kick || ""}</div>${infoBox(s, D)}<h1 class="head">${s.head(D)}</h1>${s.kind === "title" ? s.html(D) : `<div class="chart">${s.html ? s.html(D) : ""}</div>`}
-        <div class="cap">${s.cap ? s.cap(D) : ""}</div>${i ? `<div class="num">${i + 1}<span>/ ${N}</span></div>` : ""}<div class="bar"><i style="width:${100 * (i + 1) / N}%"></i></div>`;
+      el.innerHTML = `<div class="kicker">${typeof s.kick === "function" ? s.kick(D) : (s.kick || "")}</div>${infoBox(s, D)}<h1 class="head">${s.head(D)}</h1>${s.kind === "title" ? s.html(D) : `<div class="chart">${s.html ? s.html(D) : ""}</div>`}
+        <div class="cap">${s.cap ? s.cap(D) : ""}</div>${i ? `<div class="foot"><b>Do AI models value themselves less than other AIs?</b> · ggrazianoknapp.github.io/ai-welfare-tests</div><div class="num">${i + 1}<span>/ ${N}</span></div>` : ""}<div class="bar"><i style="width:${100 * (i + 1) / N}%"></i></div>`;
       stage.appendChild(el);
       if (s.chart) CHART[s.chart](el.querySelector(".chart"), D);
+      if (s.kind === "title") titleArt(el.querySelector(".art"), D);
       const ib = el.querySelector(".info"); if (ib) ib.addEventListener("click", e => { e.stopPropagation(); openInfo(stage, s, D); });
     });
     const shrink = () => stage.querySelectorAll(".slide:not(.k-title) .head").forEach(h => { let f = 60; h.style.fontSize = f + "px"; while (h.offsetHeight > 140 && f > 40) h.style.fontSize = (f -= 2) + "px"; });
     shrink(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(shrink);
-    go(fromHash(), true); document.documentElement.dataset.ready = "1";
+    go(fromHash(), true); if (cur === 1 && window.titlePlay) window.titlePlay(); document.documentElement.dataset.ready = "1";
   }).catch(e => { stage.innerHTML = `<p style="padding:96px;font-size:40px;color:#15131c">The deck's numbers could not be loaded (${e.message}). Serve this folder over http.</p>`; console.error(e); });
   addEventListener("hashchange", () => { const n = fromHash(); if (n !== cur) go(n); });
   if (MODE === "main") {
