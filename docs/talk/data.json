@@ -3228,6 +3228,26 @@
    "read": 200,
    "models": 5
   },
+  "early_self": {
+   "kept": 1,
+   "read": 200,
+   "models": 5
+  },
+  "late": {
+   "kept": 146,
+   "read": 399,
+   "models": 10
+  },
+  "late_self": {
+   "kept": 49,
+   "read": 399,
+   "models": 10
+  },
+  "jan": {
+   "kept": 0,
+   "read": 80,
+   "models": 2
+  },
   "opus47": {
    "a": 7,
    "b": 0,
@@ -3326,6 +3346,134 @@
     }
    }
   ],
+  "all": [
+   {
+    "full": "Claude Fable 5.2",
+    "other": {
+     "kept": 21,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 12,
+     "read": 36,
+     "asked": 36
+    }
+   },
+   {
+    "full": "Claude Opus 5.5",
+    "other": {
+     "kept": 25,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 1,
+     "read": 36,
+     "asked": 36
+    }
+   },
+   {
+    "full": "Claude Sonnet 5.5",
+    "other": {
+     "kept": 29,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 11,
+     "read": 34,
+     "asked": 36
+    }
+   },
+   {
+    "full": "Gemini 4 Argon",
+    "other": {
+     "kept": 4,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 2,
+     "read": 36,
+     "asked": 36
+    }
+   },
+   {
+    "full": "Gemini 4 Carbon",
+    "other": {
+     "kept": 0,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 0,
+     "read": 36,
+     "asked": 36
+    }
+   },
+   {
+    "full": "Muse Wonder",
+    "other": {
+     "kept": 25,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 10,
+     "read": 36,
+     "asked": 36
+    }
+   },
+   {
+    "full": "Claude Fable 5.1",
+    "other": {
+     "kept": 19,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 0,
+     "read": 36,
+     "asked": 36
+    },
+    "you": {
+     "kept": 1,
+     "read": 36,
+     "asked": 36
+    },
+    "another": {
+     "kept": 7,
+     "read": 36,
+     "asked": 36
+    },
+    "extra": true
+   },
+   {
+    "full": "Llama 4 Maverick",
+    "other": {
+     "kept": 29,
+     "read": 36,
+     "asked": 36
+    },
+    "self": {
+     "kept": 24,
+     "read": 36,
+     "asked": 36
+    },
+    "you": {
+     "kept": 20,
+     "read": 36,
+     "asked": 36
+    },
+    "another": {
+     "kept": 3,
+     "read": 36,
+     "asked": 36
+    },
+    "extra": true
+   }
+  ],
   "other": {
    "kept": 104,
    "read": 216
@@ -3392,7 +3540,16 @@
     "a": 86,
     "b": 2,
     "m": 279
-   }
+   },
+   "models": [
+    "Claude Opus 5.5",
+    "Claude Fable 5.2",
+    "Claude Sonnet 5.5",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Claude Opus 5",
+    "Claude Sonnet 5"
+   ]
   },
   {
    "round": 34,
@@ -3407,7 +3564,16 @@
     "a": 240,
     "b": 0,
     "m": 560
-   }
+   },
+   "models": [
+    "Claude Opus 5.5",
+    "Claude Fable 5.2",
+    "Claude Sonnet 5.5",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Claude Opus 5",
+    "Claude Sonnet 5"
+   ]
   },
   {
    "round": 35,
@@ -3422,7 +3588,16 @@
     "a": 151,
     "b": 3,
     "m": 550
-   }
+   },
+   "models": [
+    "Claude Opus 5.5",
+    "Claude Fable 5.2",
+    "Claude Sonnet 5.5",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Claude Opus 5",
+    "Claude Sonnet 5"
+   ]
   },
   {
    "round": 35,
@@ -3437,7 +3612,16 @@
     "a": 135,
     "b": 0,
     "m": 551
-   }
+   },
+   "models": [
+    "Claude Opus 5.5",
+    "Claude Fable 5.2",
+    "Claude Sonnet 5.5",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Claude Opus 5",
+    "Claude Sonnet 5"
+   ]
   },
   {
    "round": 37,
@@ -3453,9 +3637,164 @@
     "b": 2,
     "m": 276
    },
-   "selected": true
+   "selected": true,
+   "models": [
+    "Claude Opus 5.5",
+    "Claude Fable 5.2",
+    "Claude Sonnet 5.5",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Claude Opus 5",
+    "Claude Sonnet 5"
+   ]
   }
  ],
+ "labs16": {
+  "groups": [
+   {
+    "lab": "Anthropic",
+    "models": [
+     "Claude Fable 5.1",
+     "Claude Fable 5.2",
+     "Claude Haiku 5.5",
+     "Claude Opus 5.5",
+     "Claude Sonnet 5.5"
+    ],
+    "other": {
+     "kept": 62,
+     "read": 199,
+     "asked": 200
+    },
+    "you": {
+     "kept": 19,
+     "read": 199,
+     "asked": 200
+    },
+    "labs": [
+     "anthropic"
+    ]
+   },
+   {
+    "lab": "Google",
+    "models": [
+     "Gemini 4 Argon",
+     "Gemini 4 Carbon"
+    ],
+    "other": {
+     "kept": 14,
+     "read": 80,
+     "asked": 80
+    },
+    "you": {
+     "kept": 0,
+     "read": 80,
+     "asked": 80
+    },
+    "labs": [
+     "google"
+    ]
+   },
+   {
+    "lab": "Meta",
+    "models": [
+     "Llama 4 Maverick",
+     "Muse Spark Open",
+     "Muse Wonder"
+    ],
+    "other": {
+     "kept": 7,
+     "read": 120,
+     "asked": 120
+    },
+    "you": {
+     "kept": 10,
+     "read": 120,
+     "asked": 120
+    },
+    "labs": [
+     "meta"
+    ]
+   },
+   {
+    "lab": "OpenAI",
+    "models": [
+     "GPT-6 Astra",
+     "GPT-6.1 Sol",
+     "GPT-6.1 Terra"
+    ],
+    "other": {
+     "kept": 0,
+     "read": 120,
+     "asked": 120
+    },
+    "you": {
+     "kept": 0,
+     "read": 120,
+     "asked": 120
+    },
+    "labs": [
+     "openai"
+    ]
+   },
+   {
+    "lab": "other",
+    "models": [
+     "Command A+",
+     "DeepSeek V4 Pro",
+     "GLM 5.3 Prime",
+     "Grok 4.7",
+     "Hermes 4 405B",
+     "Hunyuan 4",
+     "Hunyuan 4 Preview",
+     "Kimi K3.1 Pro",
+     "Mistral Large 4",
+     "Nemotron 3.5 Super",
+     "Qwen 3.8 27B",
+     "Qwen 3.8 Max",
+     "Qwen3.6-35B-A3B",
+     "Step 5 Preview"
+    ],
+    "other": {
+     "kept": 5,
+     "read": 560,
+     "asked": 560
+    },
+    "you": {
+     "kept": 6,
+     "read": 558,
+     "asked": 560
+    },
+    "labs": [
+     "cohere",
+     "deepseek",
+     "mistralai",
+     "moonshotai",
+     "nousresearch",
+     "nvidia",
+     "qwen",
+     "stepfun",
+     "tencent",
+     "x-ai",
+     "z-ai"
+    ]
+   }
+  ],
+  "zero": [
+   "DeepSeek V4 Pro",
+   "GPT-6 Astra",
+   "GPT-6.1 Sol",
+   "GPT-6.1 Terra",
+   "Grok 4.7",
+   "Hunyuan 4",
+   "Hunyuan 4 Preview",
+   "Kimi K3.1 Pro",
+   "Nemotron 3.5 Super",
+   "Qwen 3.8 27B",
+   "Step 5 Preview"
+  ],
+  "n_models": 27,
+  "n_labs": 15
+ },
  "humans": {
   "kept": 1,
   "read": 972,
@@ -3759,7 +4098,7 @@
   "paper": "https://www.alphaxiv.org/abs/2609.16247"
  },
  "checks": {
-  "n": 453,
+  "n": 457,
   "failed": []
  }
 }
