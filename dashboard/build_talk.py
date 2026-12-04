@@ -9,7 +9,7 @@ then its slide says the results are pending.
 
     uv run --isolated --no-project --with numpy --with scipy python dashboard/build_talk.py
 """
-import json, math, re, sys, time
+import csv, json, math, os, re, sys, time
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -50,7 +50,7 @@ pre = {}
 for p in (ROOT / "experiments").glob("PREREGISTRATION*.md"):
     m = re.fullmatch(r"PREREGISTRATION(?:_v(\d+)(?:_\w+)?)?\.md", p.name)
     if m: pre[2 if m.group(1) is None else int(m.group(1))] = f"experiments/{p.name}"
-LAST = 42   # the last round this talk covers; a later round's pre-registration (its data not in yet) is left out of the count
+LAST = 43 if (RES / "v43_fewneurons/predictions_v43_fewneurons.json").exists() else 42   # the last round this talk covers; a later round's pre-registration (its data not in yet) is left out of the count
 later = sorted(r for r in pre if r > LAST); pre = {r: f for r, f in pre.items() if r <= LAST}
 if later: print(f"  (not counted: pre-registered after round {LAST}: {later})")
 check(f"pre-registered rounds are 2 to {LAST}", sorted(pre), list(range(2, LAST + 1)), "experiments/PREREGISTRATION*.md")
@@ -412,6 +412,41 @@ out["r15"] = dict(own=0, episodes=96)
 P15 = readj(RES / "v15_agent/predictions_v15_agent.json")
 _p15 = next((v for v in P15["predictions"].values() if "0 of 96" in json.dumps(v)), None)
 check("r15: the six models powered their own server in 0 of 96 episodes", _p15 is not None, True, "v15 predictions (a detail with '0 of 96')")
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+section("Round 43: how few of the 100 neurons carry their effect")
+# R43_DIR points the build at another folder ONLY to lay out the slide; the deck then marks every number as test data and is not for showing.
+R43 = Path(os.environ.get("R43_DIR", RES / "v43_fewneurons")); R43_TEST = "R43_DIR" in os.environ
+p43 = R43 / "predictions_v43_fewneurons.json"
+if p43.exists():
+    P43 = readj(p43); C43 = list(csv.DictReader((R43 / "curve_v43_fewneurons.csv").open()))
+    NAME43 = {"qwen14": "Qwen3 14B", "phi4": "Phi-4", "granite": "Granite 4.2 8B", "mistral24": "Mistral Small 3.2 24B"}
+    DIRW = {"x2": "doubled", "x0": "switched off", "off": "switched off", "double": "doubled"}
+    fl = lambda v: None if v in ("", None) else float(v)
+    yn = lambda c: None if not c else "not scored" if not c.get("scored", True) else ("held" if c["held"] else "not held")
+    M43 = []
+    for key, name in NAME43.items():
+        if key not in P43: continue
+        q = P43[key]
+        if q["smoke"] and not R43_TEST: raise SystemExit(f"round 43: {key} is a smoke run; it is not data")
+        t = q["direction"]; rows = [r for r in C43 if r["model"] == key and r["direction"] == t]
+        fb = q["curve"][t]["full_B"]
+        curve = [dict(k=int(r["k"]), top=fl(r["top_fraction_B"]), rnd=(fl(r["in_mean_B"]) / fb if fl(r["in_mean_B"]) is not None and fb else None),
+                      out=(fl(r["out_mean_B"]) / fb if fl(r["out_mean_B"]) is not None and fb else None)) for r in rows]
+        k50 = next((c["k"] for c in curve if c["top"] is not None and c["top"] >= 0.5), None) if fb * q["expect"] > 0 else None
+        check(f"r43 {name}: k50 from the curve file", k50, q["curve"][t]["k50_single"], "v43 predictions curve")
+        for c in curve:
+            check(f"r43 {name}: share at k={c['k']}", round(c["top"], 6) if c["top"] is not None else None,
+                  round(q["curve"][t]["fraction_single"][str(c["k"])], 6) if q["curve"][t]["fraction_single"].get(str(c["k"])) is not None else None, "v43 predictions curve")
+        cf = q.get("confirm") or {}
+        M43.append(dict(key=key, name=name, row=q["row"], who="itself" if q["row"] == "you" else "another AI", direction=DIRW.get(t, t), expect=q["expect"],
+                        full_B=fb, k50=q["k50"], reading=q["k50_reading"], C0=yn(q["C0"]), C1=yn(q.get("C1")), C2=yn(q.get("C2")), C3=q.get("C3_reading"),
+                        S0=yn(q.get("S0")), C4=yn(q.get("C4")), best_share=(q.get("C2") or {}).get("fraction_of_full_B"), curve=curve,
+                        sampled_k=cf.get("k"), shares={c: list(v) for c, v in (cf.get("shares") or {}).items()}, swing=cf.get("fraction_of_full_swing")))
+    out["r43"] = dict(models=M43, test=R43_TEST, grid=sorted({c["k"] for m in M43 for c in m["curve"]}))
+    if R43_TEST: print("  ROUND 43 READ FROM A TEST FOLDER: the deck marks it as test data; do not publish this build")
+else:
+    print("  round 43 has no scored file yet: its slide shows 'Results pending'"); out["r43"] = None
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 section("Rounds 28 and 30: two dials inside open models")
